@@ -293,8 +293,10 @@ See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
 automated — every workflow, script, and advisory file, what it does and how it
 works, plus the maintenance commands.
 
-The validation workflow runs the first two checks below; the weekly or manual
-freshness workflow runs the validator and the three advisory reports. The live
+The validation workflow runs the first two checks below. On PRs it scopes live
+repository lookups to added or changed entries; other validation runs scan the
+full list. The weekly or manual freshness workflow runs the validator and the
+three advisory reports. The live
 GitHub checks benefit from authentication; see the maintenance guide for setup,
 interpretation, and the complete gate.
 

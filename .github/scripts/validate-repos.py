@@ -18,6 +18,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 
+import pr_scope
 from gh_api import fetch_json, mask_token, resolve_token
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -390,20 +391,34 @@ def run_baseline_audit() -> int:
 
 
 def main() -> int:
-    if "--baseline-audit" in sys.argv[1:]:
+    if sys.argv[1:] == ["--baseline-audit"]:
         return run_baseline_audit()
+    args = sys.argv[1:]
+    if args and (len(args) != 2 or args[0] != "--pr-base"):
+        print("COULD NOT RUN: expected --pr-base <full base commit SHA>")
+        return 2
     unreadable = read_required_inputs((README_PATH, EXCEPTIONS_PATH, BASELINE_PATH))
     if unreadable:
         print(f"COULD NOT RUN: {unreadable}")
         return 2
-    repos = sorted(extract_repos(README_PATH))
+    all_repos = extract_repos(README_PATH)
+    if args:
+        try:
+            base_readme = pr_scope.read_base_readme(REPO_ROOT, args[1])
+            repos = sorted(pr_scope.changed_repositories(base_readme, README_PATH.read_text(encoding="utf-8")))
+        except (pr_scope.ScopeError, OSError, UnicodeError) as exc:
+            print(f"COULD NOT RUN: {exc}")
+            return 2
+    else:
+        repos = sorted(all_repos)
     exceptions, config_errors = load_exceptions(EXCEPTIONS_PATH)
     baseline, baseline_errors = load_advisory_baseline(BASELINE_PATH)
     config_errors.extend(baseline_errors)
-    unknown_repos = sorted(set(exceptions) - set(repos))
+    unknown_repos = sorted(set(exceptions) - all_repos)
     config_errors.extend(f"{repo}: exception refers to an unlisted repository" for repo in unknown_repos)
 
-    print(f"=== awesome-agent-trust validation: {len(repos)} repositories ===\n")
+    scope = "changed PR" if args else "all"
+    print(f"=== awesome-agent-trust validation: {len(repos)} {scope} repositories ===\n")
     token = resolve_token()
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         results = list(executor.map(lambda repo: check_repo(repo, token=token), repos))
@@ -431,7 +446,7 @@ def main() -> int:
     for flag, items in entry_flags_for(extract_entry_links(README_PATH)).items():
         active_flags.setdefault(flag, []).extend(items)
 
-    comparison_complete = not any("API_ERROR" in result["errors"] for result in results)
+    comparison_complete = not args and not any("API_ERROR" in result["errors"] for result in results)
     current_advisories, new_advisories, resolved_advisories = compare_advisories(
         active_flags, baseline, complete=comparison_complete
     )
@@ -448,7 +463,9 @@ def main() -> int:
             print(f"  {item}")
     if current_advisories:
         print(f"KNOWN ADVISORIES: {len(current_advisories) - len(new_advisories)}")
-    if not comparison_complete:
+    if args:
+        print("ADVISORY COMPARISON PARTIAL: PR-scoped scan does not resolve baseline entries")
+    elif not comparison_complete:
         print("ADVISORY COMPARISON SKIPPED: repository metadata was incomplete")
     if resolved_advisories:
         print(f"RESOLVED ADVISORIES: {len(resolved_advisories)} (update the baseline)")

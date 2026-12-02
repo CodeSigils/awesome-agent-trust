@@ -67,7 +67,8 @@ For line-only coverage, rerun without `--branch`.
 
 ## Baseline: 2026-10-30
 
-109 tests pass. Branch-mode measurement:
+At that date, 109 tests passed. This historical measurement predates the
+PR-scope module and does not measure its newer tests. Branch-mode measurement:
 
 | Script                          | Statements | Missed | Branches | Partial | Cover (branch mode) |
 | :------------------------------ | ---------: | -----: | -------: | ------: | ------------------: |
@@ -84,6 +85,15 @@ Line-only coverage is also 99% (665 of 671 statements). The six unexecuted
 statements are the `raise SystemExit(main())` entry points listed below. The
 eight partial branches are loop-exit and defensive paths; they are not hidden
 product failures.
+
+## PR-scope measurement: 2026-12-02
+
+The branch-mode command above passed 117 tests and measured 716 statements,
+8 missed statements, 284 branches, 10 partial branches, and 98% overall. The
+new `pr_scope.py` measured 29 statements, none missed, 10 branches, one partial
+branch, and 97%; `validate-repos.py` measured 358 statements, three missed,
+168 branches, three partial branches, and 99%. The older table remains the
+historical baseline; this measurement is not a CI coverage threshold.
 
 ## Remaining gaps and why
 
@@ -131,6 +141,7 @@ Current entries:
 | CC-006 | Entry-point `SystemExit` lines are not traced by in-process tests. | coverage.py documents subprocess measurement as a separate mode ([subprocess](https://coverage.readthedocs.io/en/latest/subprocess.html)). | Do not fake an entry point in-process. Use a subprocess smoke test where it is safe, and document the remaining lines as a measurement boundary. | active | Link-checker and triage subprocess tests; baseline notes. |
 | CC-007 | A set-based inventory test does not fail on duplicate mentions. | **Local observation:** `documented` is a set, so duplicates collapse; the real failure is a backticked `.github/scripts/<name>` that is not on disk. | Keep the set comparison and document its actual failure mode; do not claim duplicates fail. | implemented 2026-10-30 | `ScriptInventoryTests`. |
 | CC-008 | An unanchored `uses:` search can report commented-out or `run:` text. | GitHub's workflow syntax defines `uses` as a step key ([workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses)). **Local observation:** `re.search` matched any line containing the pattern. | Anchor `PINNED` to a step line (`^\s*(?:-\s*)?uses:`) and keep a regression test for comments and `run:` text. | implemented 2026-10-30 | `test_main_ignores_pins_that_are_not_action_step_lines`. |
+| CC-009 | Full-list live validation lets unrelated broken entries block contributor PRs. | **Local observation:** the scheduled validator reported an existing `NOT_FOUND`; GitHub documents that PR workflows normally test a merge commit ([events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)). | Compare the checked-out README to the exact event base SHA; fail closed if the base is unavailable. Keep full scans on main and schedules. | implemented 2026-12-02 | `tests/test_pr_scope.py`; scoped CLI smoke check. |
 
 ## Review protocol
 
@@ -146,6 +157,8 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-02: record PR-scoped validation and the 117-test, 98% branch-mode
+  measurement; retain the earlier measurement as a historical baseline.
 - 2026-10-30: create this register; move the coverage rationale out of
   MAINTENANCE; record the 109-test, 99% branch-mode baseline; add the
   research-first rule and issue register; link it from MAINTENANCE, AGENTS, and
