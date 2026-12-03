@@ -39,7 +39,7 @@ roadmap whenever automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | Job 1: `awesome-lint` (npm) checks list format/badges/TOC/relative links. Job 2: `validate-repos.py` checks every GitHub repo in the README (exists/archived/license/★/activity/description/ordering) with `GH_TOKEN`, and flags non-GitHub entry links as advisory `UNVALIDATED_HOST` / `UNVALIDATED_LINK`. Job 3: `gitleaks` scans every push/PR for accidentally committed secrets (SHA-pinned, `contents: read` only) |
+| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `gitleaks` scans for secrets. Non-GitHub entry links remain advisory. |
 | `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `validate-repos.py` reports advisory drift (`NEW_*` / `RESOLVED` / `ACCEPTED`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; soft findings are advisory, while hard validator failures still fail the workflow. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
@@ -81,6 +81,11 @@ into planned work means starting a new entry here, not reviving an old one.
   in the 2026-11-30 scheduled repository validation; a 404 does not establish
   why the repository is unavailable. Reconsider the listing if its public
   source or a verified successor becomes available.
+
+- 2026-12-02: scope pull-request GitHub repository checks to added or changed
+  entries and newly introduced URLs, comparing the exact event base SHA.
+  Existing broken links remain visible in full scheduled and main-branch scans
+  without blocking unrelated contributions; missing base data fails closed.
 
 - 2026-11-09: renew the `capiscio/capiscio-rfcs` exception for `LOW_STARS` and
   `NO_LICENSE` through 2027-05-09. The public, non-archived specification
@@ -289,6 +294,7 @@ Last reviewed: 2026-12-02.
 <!-- Revision history:
 - 2026-12-02: record removal of the unavailable GoPlus AgentGuard entry and
   the evidence boundary; automation and advisory state unchanged
+- 2026-12-02: record PR-scoped repository validation and retained full scans
 - 2026-10-30: create docs/CODE-COVERAGE.md as the research-first register for
   coverage evidence and test-quality decisions, link it from
   MAINTENANCE/AGENTS/contributing, and record the 109-test, 99% branch-mode

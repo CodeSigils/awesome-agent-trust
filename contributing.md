@@ -100,7 +100,10 @@ Every pull request is checked by three CI jobs:
 - Valid table of contents
 - Repository-relative Markdown links resolve
 
-**validate-repos** — checks every listed repository:
+**validate-repos** — checks added or changed entries and newly introduced
+GitHub URLs on pull requests; scheduled, main-branch, and default local runs
+check every listed GitHub repository. Ordering and configuration are always
+checked for the entire list:
 - Exists and is not archived (hard failure — blocks merge)
 - Has an open-source license (soft flag)
 - Has ≥5 stars (advisory soft flag)

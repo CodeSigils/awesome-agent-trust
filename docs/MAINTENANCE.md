@@ -108,6 +108,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/dependabot.yml`](../.github/dependabot.yml)                                           | Weekly dependency-update PRs for GitHub Actions and npm          |
 | [`.github/scripts/validate-repos.py`](../.github/scripts/validate-repos.py)                     | Core validator: checks every GitHub link in README.md live       |
 | [`.github/scripts/gh_api.py`](../.github/scripts/gh_api.py)                                     | Shared GitHub API client: token resolution, retry, token masking |
+| [`.github/scripts/pr_scope.py`](../.github/scripts/pr_scope.py)                                 | Selects changed PR repository links using the exact base README |
 | [`.github/scripts/verify-repository-settings.py`](../.github/scripts/verify-repository-settings.py) | Read-only check of `main` branch protection                      |
 | [`.github/scripts/check-markdown-links.py`](../.github/scripts/check-markdown-links.py)         | Offline check that every repository-relative `.md` link resolves |
 | [`.github/scripts/report-external-links.py`](../.github/scripts/report-external-links.py)       | Weekly advisory health report for non-GitHub README links        |
@@ -119,7 +120,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 10-item submission checklist                |
 | [`.env.example`](../.env.example)                                                              | Documents the `gh auth login` path and local token overrides     |
 | [`package.json`](../package.json)                                                               | npm scripts (`lint` -> awesome-lint, `test` -> unittest)         |
-| [`tests/test_validate_repos.py`](../tests/test_validate_repos.py)                               | 109 regression tests for validation, API helpers, and reporting  |
+| [`tests/test_validate_repos.py`](../tests/test_validate_repos.py), [`tests/test_pr_scope.py`](../tests/test_pr_scope.py) | Regression tests for validation, PR scope, API helpers, and reporting |
 | [`docs/CODE-COVERAGE.md`](CODE-COVERAGE.md)                                                     | Coverage baseline, research-first issue register, test-quality decisions |
 
 Governance documents the automation enforces:
@@ -148,7 +149,7 @@ regardless. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
 | Job              | Steps                                                                                                     | Fails on                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `awesome-lint`   | checkout -> setup-node (Node 24, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
-| `validate-repos` | checkout -> `npm test` (validator unit tests) -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos, ordering, config errors                |
+| `validate-repos` | full-history checkout -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
 | `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | An accidentally committed secret in the PR                     |
 
 All action references are SHA-pinned with a `# vN` comment. Repository
@@ -156,6 +157,16 @@ settings require SHA pinning and allow only `actions/checkout`,
 `actions/setup-node`, and `gitleaks/gitleaks-action`; adding another action
 requires an explicit maintainer policy update. The freshness workflow below
 reports when a pin falls behind its major tag.
+
+For `pull_request`, the validator compares the checked-out README to the exact
+event base SHA and checks GitHub repositories in added or changed list entries
+and newly introduced GitHub URLs. Missing base history or an invalid base SHA
+fails with exit 2. The check still runs when no repositories changed; ordering
+and configuration remain list-wide. PR-scoped scans do not report baseline
+advisories as resolved. Push, scheduled, manual, and default local runs retain
+the full live scan. The scheduled scan reports existing list debt independently
+of contributor PRs. This does not resolve a queued workflow or bypass required
+checks.
 
 ### dependency-freshness.yml — the weekly advisory report
 
@@ -308,6 +319,7 @@ baseline)`, `ACCEPTED EXCEPTIONS`, then a `SUMMARY` line and exit code.
 
 ```bash
 python3 .github/scripts/validate-repos.py                       # full validation
+python3 .github/scripts/validate-repos.py --pr-base <base-sha>  # changed PR entries
 python3 .github/scripts/validate-repos.py --baseline-audit      # LOW_STARS star audit
 ```
 
@@ -757,6 +769,8 @@ Last reviewed: 2026-12-02.
 - 2026-12-02: remove the unavailable GoPlus AgentGuard list entry after a
   confirmed GitHub 404 and unsuccessful successor search; no automation or
   advisory-baseline change
+- 2026-12-02: scope PR repository lookups to changed entries using the event
+  base commit; retain full scheduled/main checks and list-wide structural gates
 - 2026-11-09: renew the `capiscio/capiscio-rfcs` LOW_STARS and NO_LICENSE
   exception through 2027-05-09 after confirming its public, non-archived,
   standards-focused scope; licensing remains unresolved
