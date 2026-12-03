@@ -751,9 +751,12 @@ As of 2026-10-27:
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-11-09.
+Last reviewed: 2026-12-02.
 
 <!-- Revision history:
+- 2026-12-02: remove the unavailable GoPlus AgentGuard list entry after a
+  confirmed GitHub 404 and unsuccessful successor search; no automation or
+  advisory-baseline change
 - 2026-11-09: renew the `capiscio/capiscio-rfcs` LOW_STARS and NO_LICENSE
   exception through 2027-05-09 after confirming its public, non-archived,
   standards-focused scope; licensing remains unresolved

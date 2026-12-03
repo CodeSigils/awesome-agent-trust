@@ -76,6 +76,12 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-02: remove `GoPlusSecurity/agentguard` after GitHub returned 404 and
+  no public successor was verified. The unavailable entry caused a hard failure
+  in the 2026-11-30 scheduled repository validation; a 404 does not establish
+  why the repository is unavailable. Reconsider the listing if its public
+  source or a verified successor becomes available.
+
 - 2026-11-09: renew the `capiscio/capiscio-rfcs` exception for `LOW_STARS` and
   `NO_LICENSE` through 2027-05-09. The public, non-archived specification
   repository remains directly relevant through approved AGCP, trust-policy,
@@ -278,9 +284,11 @@ a current compromise or CI failure:
 | Quarterly                    | Full baseline audit (`validate-repos.py --baseline-audit`): clear from the advisory baseline entries that crossed ≥5 stars (observation-driven baseline hygiene — list entries are never removed on star count alone), re-check `review_after` dates in `repo-exceptions.json`, bump `reviewed` in `advisory-baseline.json` |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
-Last reviewed: 2026-10-30.
+Last reviewed: 2026-12-02.
 
 <!-- Revision history:
+- 2026-12-02: record removal of the unavailable GoPlus AgentGuard entry and
+  the evidence boundary; automation and advisory state unchanged
 - 2026-10-30: create docs/CODE-COVERAGE.md as the research-first register for
   coverage evidence and test-quality decisions, link it from
   MAINTENANCE/AGENTS/contributing, and record the 109-test, 99% branch-mode
