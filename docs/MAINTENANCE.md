@@ -735,7 +735,7 @@ did not establish the cause of each individual missing run.
 GitHub resolved the incident on December 2 and reported that some lost workflow
 events needed to be repeated. On December 3, reopening the PRs triggered fresh
 successful runs for [#79](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061425977)
-and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061621912),
+and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061457531),
 and both were merged. The stuck #72 run had no usable logs; its branch needs
 to be current with `main` and its required checks must pass before merge.
 For similar missing runs, check platform status, retrigger through normal PR
