@@ -37,3 +37,5 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
   real policy departures (no open license, standards-only doc site).
 - Do not edit `.github/advisory-baseline.json` or
   `.github/repo-exceptions.json` unless a maintainer explicitly asks.
+- For PR validation, distinguish changed-entry failures from existing list
+  debt in the full scheduled scan; missing base data must not pass as clean.

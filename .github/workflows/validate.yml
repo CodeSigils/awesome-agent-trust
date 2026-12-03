@@ -40,12 +40,21 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - name: Run validator regression tests
         run: npm test
-      - name: Validate all listed repos exist and are active
-        run: python3 .github/scripts/validate-repos.py
+      - name: Validate listed repositories
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            python3 .github/scripts/validate-repos.py --pr-base "$PR_BASE_SHA"
+          else
+            python3 .github/scripts/validate-repos.py
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
 
   secret-scan:
     runs-on: ubuntu-26.04

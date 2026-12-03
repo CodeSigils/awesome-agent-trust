@@ -140,7 +140,6 @@ Public registries, trust scoring, signed receipts, and verifiable attestation.
 
 - [agent-account-index](https://github.com/mycelium-being/agent-account-index) - Published snapshot and stdio MCP query tool for service account terms, recording relevant clauses, documented non-human account routes, and stated responsibility for account activity.
 - [agentattest](https://github.com/AuroraAeon/agentattest) - Verifiable provenance for AI coding agents. Binds agent runs, diffs, PRs, artifacts, and approvals into attestations.
-- [AgentGuard](https://github.com/GoPlusSecurity/agentguard) - Security guard for AI agents. Blocks malicious skills, prevents data leaks, protects secrets. 24 detection rules.
 - [agentregistry](https://github.com/agentregistry-dev/agentregistry) - Centralized, curated registry for AI agent skills.
 - [ai-trust](https://github.com/opena2a-org/ai-trust) - Package scanner that reports a 0–100 trust score through `ai-trust check <pkg>`.
 - [Attestix](https://github.com/VibeTensor/attestix) - Attestation infrastructure for AI agents. DID-based agent identity, W3C Verifiable Credentials, EU AI Act compliance.
@@ -295,8 +294,10 @@ See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
 automated — every workflow, script, and advisory file, what it does and how it
 works, plus the maintenance commands.
 
-The validation workflow runs the first two checks below; the weekly or manual
-freshness workflow runs the validator and the three advisory reports. The live
+The validation workflow runs the first two checks below. On PRs it scopes live
+repository lookups to added or changed entries; other validation runs scan the
+full list. The weekly or manual freshness workflow runs the validator and the
+three advisory reports. The live
 GitHub checks benefit from authentication; see the maintenance guide for setup,
 interpretation, and the complete gate.
 

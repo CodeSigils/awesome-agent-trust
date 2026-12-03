@@ -23,7 +23,11 @@ The project must directly address one of these domains:
 ## Quality Gates
 
 Projects listed on this index are checked by the repo validation script
-(`.github/scripts/validate-repos.py`). Two severity levels exist:
+(`.github/scripts/validate-repos.py`). On pull requests, live GitHub checks
+cover added or changed entries and newly introduced GitHub URLs; scheduled,
+main-branch, and default local runs check the full list. Ordering and state-file
+configuration remain list-wide. An unreadable PR base fails closed. Two
+severity levels exist:
 
 | Level            | Trigger                                                                   | Effect                                                                         |
 | ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -43,7 +47,9 @@ Projects listed on this index are checked by the repo validation script
 | External link              | Entry links a website or unrecognized host                               | Advisory soft flag; requires maintainer review of the destination                    |
 | Category ordering          | Display names are alphabetical within each category                       | **Hard failure**                                                               |
 
-**Hard failures** must be fixed before a PR can merge. If a repository is
+**Hard failures** in the PR's validation scope must be fixed before it can
+merge. Full scans also report existing list debt for maintainers to address.
+If a repository is
 deleted or archived, remove it or replace it with a verified successor. API,
 authentication, and network failures are reported separately and fail closed;
 they are not evidence that a project was deleted.
