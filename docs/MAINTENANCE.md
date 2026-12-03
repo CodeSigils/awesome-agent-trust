@@ -721,6 +721,27 @@ frequent maintenance merges.
 - **External contributor PRs are review-first, not auto-merged.** `--auto` is
   for PRs the maintainer has already triaged.
 
+## 2026-12-02 Actions incident
+
+During GitHub's [Webhooks and Actions incident](https://www.githubstatus.com/),
+the required validation checks did not report for PRs #72, #79, and #80. The
+approved fork run for [PR #72](https://github.com/CodeSigils/awesome-agent-trust/pull/72)
+remained [queued without jobs](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/46868897651),
+and attempts to rerun or cancel it failed. No validation runs appeared for
+the other two PR heads during the incident. Repository configuration and branch
+protection were not changed; the platform incident matched the symptoms but
+did not establish the cause of each individual missing run.
+
+GitHub resolved the incident on December 2 and reported that some lost workflow
+events needed to be repeated. On December 3, reopening the PRs triggered fresh
+successful runs for [#79](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061425977)
+and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061621912),
+and both were merged. The stuck #72 run had no usable logs; its branch needs
+to be current with `main` and its required checks must pass before merge.
+For similar missing runs, check platform status, retrigger through normal PR
+events after recovery, and escalate a persistently stuck run with its URL and
+timestamps. Do not bypass required checks.
+
 ## Review cadence
 
 The [Review Cadence](ROADMAP.md#review-cadence) table in ROADMAP.md is the
@@ -763,9 +784,11 @@ As of 2026-10-27:
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-12-02.
+Last reviewed: 2026-12-03.
 
 <!-- Revision history:
+- 2026-12-03: record the Actions incident, recovery evidence, and remaining
+  validation gate for the affected contributor PR
 - 2026-12-02: remove the unavailable GoPlus AgentGuard list entry after a
   confirmed GitHub 404 and unsuccessful successor search; no automation or
   advisory-baseline change
