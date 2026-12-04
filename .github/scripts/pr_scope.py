@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import re
 import subprocess
+from collections.abc import Iterable
 from pathlib import Path
+from urllib.parse import urlsplit
 
 GITHUB_URL = re.compile(r"https://github\.com/[^)\s]+")
 ENTRY = re.compile(r"^\s*- \[[^]]+\]\(https://github\.com/[^)\s]+\)")
@@ -10,6 +12,15 @@ ENTRY = re.compile(r"^\s*- \[[^]]+\]\(https://github\.com/[^)\s]+\)")
 
 class ScopeError(Exception):
     pass
+
+
+def repositories_from_urls(urls: Iterable[str]) -> set[str]:
+    repos: set[str] = set()
+    for url in urls:
+        parts = urlsplit(url.rstrip(".,)")).path.strip("/").split("/")
+        if len(parts) >= 2 and parts[0] and parts[1]:
+            repos.add(f"{parts[0]}/{parts[1]}")
+    return repos
 
 
 def read_base_readme(root: Path, base_sha: str) -> str:
@@ -32,9 +43,4 @@ def changed_repositories(base: str, current: str) -> set[str]:
     for line in current.splitlines():
         if ENTRY.match(line) and line.strip() not in base_entries:
             changed_urls.update(GITHUB_URL.findall(line))
-    repos: set[str] = set()
-    for url in changed_urls:
-        parts = url.rstrip(".,)").removeprefix("https://github.com/").split("/")
-        if len(parts) >= 2 and parts[0] and parts[1]:
-            repos.add(f"{parts[0]}/{parts[1]}")
-    return repos
+    return repositories_from_urls(changed_urls)

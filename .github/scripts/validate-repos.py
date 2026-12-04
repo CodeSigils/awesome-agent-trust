@@ -46,13 +46,7 @@ ENTRY_LINK_RE = re.compile(r"^- \[([^]]+)\]\((https?://[^)\s]+)")
 def extract_repos(path: Path) -> set[str]:
     """Extract normalized GitHub owner/repository pairs from Markdown links."""
     text = path.read_text(encoding="utf-8")
-    urls = re.findall(r"https://github\.com/[^)\s]+", text)
-    repos: set[str] = set()
-    for url in urls:
-        parts = url.rstrip(".,)").removeprefix("https://github.com/").split("/")
-        if len(parts) >= 2 and parts[0] and parts[1]:
-            repos.add(f"{parts[0]}/{parts[1]}")
-    return repos
+    return pr_scope.repositories_from_urls(pr_scope.GITHUB_URL.findall(text))
 
 
 def extract_entry_links(path: Path) -> list[tuple[int, str, str]]:
