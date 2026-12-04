@@ -26,6 +26,16 @@ SPEC.loader.exec_module(validator)
 
 
 class ChangedRepositoryTests(unittest.TestCase):
+    def test_fragment_and_query_do_not_change_repository_identity(self) -> None:
+        base = "- [RFCs](https://github.com/capiscio/capiscio-rfcs) - RFCs.\n"
+        for suffix in ("#readme", "?tab=readme-ov-file", "/?tab=readme-ov-file#readme"):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as directory:
+                current = base.replace("capiscio-rfcs)", f"capiscio-rfcs{suffix})")
+                readme = Path(directory) / "README.md"
+                readme.write_text(current, encoding="utf-8")
+                self.assertEqual(validator.extract_repos(readme), {"capiscio/capiscio-rfcs"})
+                self.assertEqual(pr_scope.changed_repositories(base, current), {"capiscio/capiscio-rfcs"})
+
     def test_selects_added_and_edited_entries_but_not_unchanged_or_removed(self) -> None:
         base = (
             "- [Old](https://github.com/acme/old) - Existing.\n"
@@ -69,6 +79,40 @@ class ChangedRepositoryTests(unittest.TestCase):
 
 
 class ScopedValidatorTests(unittest.TestCase):
+    def test_fragment_preserves_listed_exception_in_full_and_pr_scans(self) -> None:
+        original = "## Projects\n- [RFCs](https://github.com/acme/rfcs) - RFCs.\n"
+        updated = original.replace("acme/rfcs)", "acme/rfcs#readme)")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            readme = root / "README.md"
+            exceptions = root / "exceptions.json"
+            baseline = root / "baseline.json"
+            readme.write_text(updated, encoding="utf-8")
+            exceptions.write_text(json.dumps({"exceptions": [{
+                "repo": "acme/rfcs", "checks": ["NO_LICENSE"],
+                "reason": "A standards document with reviewed licensing.",
+                "review_after": "9999-12-31",
+            }]}), encoding="utf-8")
+            baseline.write_text(json.dumps({"reviewed": "2026-01-01", "advisories": {}}), encoding="utf-8")
+            for arguments in ([], ["--pr-base", "a" * 40]):
+                output = io.StringIO()
+                with (
+                    self.subTest(arguments=arguments),
+                    patch.object(validator, "README_PATH", readme),
+                    patch.object(validator, "EXCEPTIONS_PATH", exceptions),
+                    patch.object(validator, "BASELINE_PATH", baseline),
+                    patch.object(pr_scope, "read_base_readme", return_value=original),
+                    patch.object(validator, "resolve_token", return_value=None),
+                    patch.object(validator, "check_repo", side_effect=lambda repo, **_: {
+                        "repo": repo, "errors": ["NO_LICENSE"], "detail": "",
+                    }),
+                    patch.object(sys, "argv", ["validate-repos.py", *arguments]),
+                    redirect_stdout(output),
+                ):
+                    self.assertEqual(validator.main(), 0, output.getvalue())
+                    self.assertIn("ACCEPTED EXCEPTIONS: 1", output.getvalue())
+                    self.assertNotIn("exception refers to an unlisted repository", output.getvalue())
+
     def run_scoped(self, new_errors: list[str], *, base_available: bool = True) -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

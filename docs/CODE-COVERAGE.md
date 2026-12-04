@@ -142,6 +142,7 @@ Current entries:
 | CC-007 | A set-based inventory test does not fail on duplicate mentions. | **Local observation:** `documented` is a set, so duplicates collapse; the real failure is a backticked `.github/scripts/<name>` that is not on disk. | Keep the set comparison and document its actual failure mode; do not claim duplicates fail. | implemented 2026-10-30 | `ScriptInventoryTests`. |
 | CC-008 | An unanchored `uses:` search can report commented-out or `run:` text. | GitHub's workflow syntax defines `uses` as a step key ([workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses)). **Local observation:** `re.search` matched any line containing the pattern. | Anchor `PINNED` to a step line (`^\s*(?:-\s*)?uses:`) and keep a regression test for comments and `run:` text. | implemented 2026-10-30 | `test_main_ignores_pins_that_are_not_action_step_lines`. |
 | CC-009 | Full-list live validation lets unrelated broken entries block contributor PRs. | **Local observation:** the scheduled validator reported an existing `NOT_FOUND`; GitHub documents that PR workflows normally test a merge commit ([events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)). | Compare the checked-out README to the exact event base SHA; fail closed if the base is unavailable. Keep full scans on main and schedules. | implemented 2026-12-02 | `tests/test_pr_scope.py`; scoped CLI smoke check. |
+| CC-010 | Query strings and fragments were included in repository identities, breaking exception matching. | **Local reproduction:** adding `#readme` to an excepted repository caused a false unlisted-exception configuration error. | Parse URL paths consistently in full and PR-scoped scans. | implemented 2026-12-04 | `tests/test_pr_scope.py`; fragment and query regression cases. |
 
 ## Review protocol
 
@@ -157,6 +158,7 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-04: record URL identity regression coverage for full and PR scans.
 - 2026-12-02: record PR-scoped validation and the 117-test, 98% branch-mode
   measurement; retain the earlier measurement as a historical baseline.
 - 2026-10-30: create this register; move the coverage rationale out of

@@ -168,6 +168,9 @@ the full live scan. The scheduled scan reports existing list debt independently
 of contributor PRs. This does not resolve a queued workflow or bypass required
 checks.
 
+Both scan modes derive repository identities from URL paths, excluding query
+strings and fragments, so equivalent links continue to match their exceptions.
+
 ### dependency-freshness.yml — the weekly advisory report
 
 Triggers: weekly Monday 06:30 UTC and manual dispatch. Runs four reports and
@@ -784,9 +787,11 @@ As of 2026-10-27:
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-12-03.
+Last reviewed: 2026-12-04.
 
 <!-- Revision history:
+- 2026-12-04: normalize GitHub URL queries and fragments consistently for full
+  and PR-scoped validation, preserving exception matching
 - 2026-12-03: record the Actions incident, recovery evidence, and remaining
   validation gate for the affected contributor PR
 - 2026-12-02: remove the unavailable GoPlus AgentGuard list entry after a
