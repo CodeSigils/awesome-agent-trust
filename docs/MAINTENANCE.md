@@ -70,11 +70,11 @@ validate.yml: push / pull_request · weekly cron · manual dispatch
                         |
                         v
         +-- report-action-freshness.py -> Action SHA table
-        +-- validate-repos.py           -> advisory drift summary
         +-- report-external-links.py    -> README link health
+        +-- report-advisory-triage.py   -> advisory/exception triage
                         |
                         v
-            workflow summary (soft advisories do not fail)
+            workflow summary (report scripts fail only on incomplete execution)
 
   every week -> dependabot.yml -> PRs for stale Actions/npm deps
 
@@ -91,10 +91,12 @@ Three layers of automation exist, all maintained by the repository owner:
   itself does not merge changes or prevent an explicitly permitted direct
   push.
 - **Reporting** — `dependency-freshness.yml` runs every Monday and writes an
-  advisory-only summary (pinned Action SHA drift, advisory drift, external-link
-  health, and exception triage) to the
-  workflow summary page. Soft advisories do not fail the run; hard validation
-  failures and incomplete execution do. This workflow is not a required PR check.
+  advisory-only summary (pinned Action SHA freshness, external-link
+  health, and exception triage) to the workflow summary page. Soft findings are
+  reported but do not fail the run; incomplete execution (for example an
+  unreadable input) does. Full repository validation/advisory drift runs in
+  `validate.yml` (including its weekly schedule). This workflow is not a
+  required PR check.
 - **Maintainer tools** — the scripts in `.github/scripts/` run in CI but are
   designed to be run locally; `--baseline-audit` is the quarterly star
   audit.
@@ -104,7 +106,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | File                                                                                            | What it is                                                       |
 | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)                           | The CI gate: 3 jobs (awesome-lint, validate-repos, gitleaks)     |
-| [`.github/workflows/dependency-freshness.yml`](../.github/workflows/dependency-freshness.yml)   | Weekly advisory report (Action SHA, repo drift, links, and triage) |
+| [`.github/workflows/dependency-freshness.yml`](../.github/workflows/dependency-freshness.yml)   | Weekly advisory report (Action SHA, external-link health, and triage) |
 | [`.github/dependabot.yml`](../.github/dependabot.yml)                                           | Weekly dependency-update PRs for GitHub Actions and npm          |
 | [`.github/scripts/validate-repos.py`](../.github/scripts/validate-repos.py)                     | Core validator: checks every GitHub link in README.md live       |
 | [`.github/scripts/gh_api.py`](../.github/scripts/gh_api.py)                                     | Shared GitHub API client: token resolution, retry, token masking |
@@ -149,7 +151,7 @@ regardless. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
 | Job              | Steps                                                                                                     | Fails on                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `awesome-lint`   | checkout -> setup-node (Node 24, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
-| `validate-repos` | full-history checkout -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
+| `validate-repos` | checkout (`fetch-depth: 0` on PRs for base-SHA diff; shallow otherwise) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
 | `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | An accidentally committed secret in the PR                     |
 
 All action references are SHA-pinned with a `# vN` comment. Repository
@@ -173,29 +175,28 @@ strings and fragments, so equivalent links continue to match their exceptions.
 
 ### dependency-freshness.yml — the weekly advisory report
 
-Triggers: weekly Monday 06:30 UTC and manual dispatch. Runs four reports and
-appends them to the workflow summary page (`$GITHUB_STEP_SUMMARY`):
+Triggers: weekly Monday 06:30 UTC and manual dispatch. Runs three advisory
+reports and appends them to the workflow summary page (`$GITHUB_STEP_SUMMARY`):
 
 1. `report-action-freshness.py` — a "GitHub Action freshness" table of every
    pinned `uses: owner/repo@sha # vN` and whether the SHA matches the latest
    `vN` tag.
-2. `validate-repos.py` — full validation piped into a `text` block under
-   "Repository advisory drift", showing `NEW_*`, `KNOWN`, `RESOLVED`, and
-   `ACCEPTED` counts.
-3. `report-external-links.py` — checks non-GitHub `http(s)` Markdown links in
+2. `report-external-links.py` — checks non-GitHub `http(s)` Markdown links in
    `README.md` and appends their status to the workflow summary.
-4. `report-advisory-triage.py` — groups advisory signals and shows whether
+3. `report-advisory-triage.py` — groups advisory signals and shows whether
    each exception review date is current or overdue.
 
-Soft repository advisories remain non-blocking. The repository-report step
-uses Bash with `pipefail`, preserves the validator output in the summary even
-on failure, and re-raises the validator's own exit code, so a hard failure and
-an incomplete run fail the step for distinguishable reasons.
+Full repository validation and advisory-drift reporting are handled by
+`validate.yml` (including its weekly scheduled run), avoiding a duplicate full
+GitHub API scan.
+
 The action-freshness script reports unresolved lookups as `unknown`; these
 require follow-up and do not establish freshness. External-link results are
-also advisory: a remote outage, rate limit, redirect, or broken link does not
-fail the workflow. Triage output never edits state files. The workflow is not
-a required PR check.
+advisory: a remote outage, rate limit, redirect, or broken link does not fail
+the workflow. Triage output never edits state files. Report scripts exit 0 for
+findings and exit 2 when they cannot complete, so incomplete execution fails
+the step without masking crashes as findings. The workflow is not a required PR
+check.
 
 ### dependabot.yml — dependency updates
 

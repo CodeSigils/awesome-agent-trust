@@ -546,24 +546,16 @@ def extract_run_block(workflow: str, marker: str) -> str:
 
 
 class FreshnessWorkflowTests(unittest.TestCase):
-    def test_report_preserves_output_and_exit_status(self) -> None:
+    def test_workflow_runs_advisory_reports_without_duplicate_full_validation(self) -> None:
         workflow = (SCRIPTS_DIR.parent / "workflows" / "dependency-freshness.yml").read_text()
-        body = extract_run_block(workflow, "/tmp/validator.log")
-        for status in (0, 1, 2):
-            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
-                summary = Path(directory) / "summary.md"
-                script = body.replace("/tmp/validator.log", str(Path(directory) / "validator.log"))
-                stub = f'python3() {{ echo "validator output"; return {status}; }}\n'
-                result = subprocess.run(
-                    ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", stub + script],
-                    env={**os.environ, "GITHUB_STEP_SUMMARY": str(summary)},
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                )
-                self.assertEqual(result.returncode, status, result.stderr)
-                self.assertIn("validator output", summary.read_text())
-                self.assertEqual("Validation failed" in summary.read_text(), status != 0)
+        self.assertIn("report-action-freshness.py", workflow)
+        self.assertIn("report-external-links.py", workflow)
+        self.assertIn("report-advisory-triage.py", workflow)
+        self.assertNotIn("validate-repos.py", workflow)
+        self.assertNotIn("npm ci", workflow)
+        self.assertNotIn("setup-node", workflow)
+        self.assertIn("concurrency:", workflow)
+        self.assertIn("timeout-minutes:", workflow)
 
     def test_extracts_the_validator_block_when_another_run_block_exists(self) -> None:
         workflow = (
