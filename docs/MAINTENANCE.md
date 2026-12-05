@@ -228,8 +228,48 @@ request has opened; the `http-cache-semantics` advisory was fixed manually. A
 security alert without a pull request is a prompt to check, not evidence that
 no fix is needed.
 
-Every configuration key and default is documented in GitHub's Dependabot
-options reference.
+Every configuration key and default is documented in GitHub's
+[Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
+
+### Dependency and runtime update strategy
+
+The repository uses automated updates where GitHub supports them and
+maintainer review where it does not.
+
+**Automated (Dependabot / GitHub security):**
+- Version updates: `.github/dependabot.yml` monitors `github-actions` and
+  `npm` weekly (see [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+  and [Configuring Dependabot version updates](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates)).
+- Security updates: enabled at the repository level for Dependabot alerts;
+  security updates are not configured by `dependabot.yml` and may open pull
+  requests outside the weekly schedule (see [Dependabot security updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates)
+  and [Configuring Dependabot security updates](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-security-updates)).
+- Review rule: do not auto-merge dependency updates without human review; use
+  changelog/diff/maintainer checks and require the `validate.yml` gates before
+  merge (see [Managing dependency threats](https://learn.github.com/well-architected/library/application-security/recommendations/managing-dependency-threats/)).
+
+**Pinned but not Dependabot-managed (manual review):**
+- GitHub Actions runner label: workflows pin `ubuntu-26.04` (not
+  `ubuntu-latest`) for predictability. Review runner-label changes when GitHub
+  announces image deprecations/migrations; hosted images follow the
+  runner-images support/deprecation policy and `-latest` moves on GitHub's
+  schedule (see [actions/runner-images](https://github.com/actions/runner-images)
+  and [GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)).
+- Node.js major version: `validate.yml` pins `node-version: 24` via
+  `actions/setup-node`. Review this on Node LTS/support changes and when
+  tooling (for example `awesome-lint`) requires a newer runtime (see
+  [actions/setup-node](https://github.com/actions/setup-node)).
+- Python: scripts use the runner-provided `python3` standard library only; no
+  third-party Python runtime dependency is pinned. If a script gains a version
+  requirement, document and pin it explicitly.
+
+**When Dependabot cannot auto-fix an alert:**
+- If an alert has no compatible non-vulnerable update path (common for a
+  transitive dev dependency constrained by an upstream package), do not force a
+  breaking major override without a tested branch (`npm ci`, lint/tests, and
+  workflow checks). If exposure is low and no compatible fix exists, dismiss the
+  alert with a factual reason/comment and revisit when upstream updates (see
+  [Dependabot security updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates)).
 
 ## Scripts reference
 
