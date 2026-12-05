@@ -8,35 +8,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: dependency-freshness-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   report:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Report pinned action freshness
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/report-action-freshness.py
-      - name: Report repository advisory drift
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          validation_status=0
-          python3 .github/scripts/validate-repos.py 2>&1 | tee /tmp/validator.log || validation_status=$?
-          echo "### Repository advisory drift" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          cat /tmp/validator.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          if [ "$validation_status" -ne 0 ]; then
-            echo "Validation failed (exit $validation_status); inspect the report for hard failures or incomplete execution." >> "$GITHUB_STEP_SUMMARY"
-          fi
-          exit "$validation_status"
       - name: Report external README link health
         run: python3 .github/scripts/report-external-links.py
       - name: Report advisory triage

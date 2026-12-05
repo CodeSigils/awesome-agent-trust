@@ -101,7 +101,7 @@ historical baseline; this measurement is not a CI coverage threshold.
   `raise SystemExit(main())` / `sys.exit(main())` lines in
   `check-markdown-links.py` (56), `report-action-freshness.py` (78),
   `report-advisory-triage.py` (91), `report-external-links.py` (133),
-  `validate-repos.py` (474), and `verify-repository-settings.py` (61) are
+  `validate-repos.py` (485), and `verify-repository-settings.py` (61) are
   executed when CI runs the scripts, not when unittest imports them. coverage.py
   does not trace a plain subprocess unless it is started with coverage
   ([subprocess measurement](https://coverage.readthedocs.io/en/latest/subprocess.html)).
