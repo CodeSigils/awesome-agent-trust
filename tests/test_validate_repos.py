@@ -829,7 +829,7 @@ class ExternalLinkReportTests(unittest.TestCase):
 
 class AdvisoryTriageReportTests(unittest.TestCase):
     def test_reports_signal_counts_and_exception_status(self) -> None:
-        report = triage_reporter.render_report(
+        report, annotations = triage_reporter.render_report(
             baseline={"advisories": {"LOW_STARS": ["one/repo", "two/repo"], "NO_LICENSE": ["one/repo"]}},
             exceptions={"exceptions": [{"repo": "one/repo", "review_after": "2026-09-14"}, {"repo": "two/repo", "review_after": "2026-09-16"}]},
             today=date(2026, 9, 15),
@@ -837,11 +837,18 @@ class AdvisoryTriageReportTests(unittest.TestCase):
         self.assertIn("LOW_STARS` | 2", report)
         self.assertIn("Exception reviews overdue: **1**", report)
         self.assertIn("two/repo` | 2026-09-16 | current", report)
+        self.assertIn("**Action needed:**", report)
+        self.assertLess(report.index("one/repo` | 2026-09-14 | overdue"), report.index("two/repo` | 2026-09-16 | current"))
+        self.assertEqual(
+            annotations,
+            ["::warning title=Advisory triage::Exception one/repo review is overdue (review_after=2026-09-14); refresh evidence/review_after or remove the exception"],
+        )
 
     def test_malformed_inputs_are_reported_without_raising(self) -> None:
-        report = triage_reporter.render_report(baseline=None, exceptions={"exceptions": "bad"}, today=date(2026, 9, 15))
+        report, annotations = triage_reporter.render_report(baseline=None, exceptions={"exceptions": "bad"}, today=date(2026, 9, 15))
         self.assertIn("Unable to read advisory baseline", report)
         self.assertIn("`exceptions` is not a list", report)
+        self.assertEqual(annotations, [])
 
     def test_load_json_rejects_a_non_object_top_level_value(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -854,7 +861,7 @@ class AdvisoryTriageReportTests(unittest.TestCase):
         self.assertIn("top-level value must be an object", error or "")
 
     def test_render_report_marks_invalid_advisories_and_exception_entries(self) -> None:
-        report = triage_reporter.render_report(
+        report, annotations = triage_reporter.render_report(
             baseline={"advisories": []},
             exceptions={"exceptions": ["bad", {"repo": "owner/repo", "review_after": "not-a-date"}]},
             today=date(2026, 9, 15),
@@ -862,6 +869,9 @@ class AdvisoryTriageReportTests(unittest.TestCase):
         self.assertIn("`advisories` is not an object.", report)
         self.assertIn("*(invalid entry)*", report)
         self.assertIn("invalid date", report)
+        self.assertIn("**Action needed:**", report)
+        self.assertTrue(any("Invalid exception entry" in item for item in annotations))
+        self.assertTrue(any("owner/repo has invalid review_after" in item for item in annotations))
 
     def test_main_writes_the_step_summary_when_the_variable_is_set(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -878,7 +888,33 @@ class AdvisoryTriageReportTests(unittest.TestCase):
                 redirect_stdout(io.StringIO()),
             ):
                 self.assertEqual(triage_reporter.main(), 0)
-            self.assertIn("Advisory triage", summary.read_text(encoding="utf-8"))
+            summary_text = summary.read_text(encoding="utf-8")
+            self.assertIn("Advisory triage", summary_text)
+            self.assertNotIn("Action needed", summary_text)
+            self.assertNotIn("::warning", summary_text)
+
+    def test_main_emits_annotations_to_stdout_but_not_step_summary(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            baseline = root / "baseline.json"
+            exceptions = root / "exceptions.json"
+            summary = root / "summary.md"
+            baseline.write_text('{"advisories": {}}', encoding="utf-8")
+            exceptions.write_text('{"exceptions": [{"repo": "owner/repo", "review_after": "2020-01-01"}]}', encoding="utf-8")
+            output = io.StringIO()
+            with (
+                patch.object(triage_reporter, "BASELINE_PATH", baseline),
+                patch.object(triage_reporter, "EXCEPTIONS_PATH", exceptions),
+                patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}),
+                redirect_stdout(output),
+            ):
+                self.assertEqual(triage_reporter.main(), 0)
+            stdout = output.getvalue()
+            summary_text = summary.read_text(encoding="utf-8")
+            self.assertIn("::warning title=Advisory triage::Exception owner/repo review is overdue", stdout)
+            self.assertIn("**Action needed:**", stdout)
+            self.assertIn("**Action needed:**", summary_text)
+            self.assertNotIn("::warning", summary_text)
 
     def test_entry_point_exits_zero(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
