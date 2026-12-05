@@ -249,6 +249,12 @@ uncaught exception exits `1`, so a crash and a genuine finding would otherwise
 be indistinguishable. `2` therefore carries the environmental case, and matches
 the code `argparse` uses for a usage error.
 
+For `validate-repos.py`, `API_ERROR` is a hard failure and exits `1` even when
+an API timeout, access error, or response failure leaves repository metadata
+indeterminate. Read the error category and per-repository detail; exit `1`
+alone does not distinguish an unavailable lookup from a confirmed finding.
+Missing required inputs or an unreadable PR base still exit `2`.
+
 This contract governs the check scripts in `.github/scripts/`. The test suite
 keeps `unittest`'s own scheme and is not wrapped: it exits `0` on success, `1`
 on a failed assertion, `2` on a usage error, and also `1` on a module that will
@@ -740,8 +746,9 @@ GitHub resolved the incident on December 2 and reported that some lost workflow
 events needed to be repeated. On December 3, reopening the PRs triggered fresh
 successful runs for [#79](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061425977)
 and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061457531),
-and both were merged. The stuck #72 run had no usable logs; its branch needs
-to be current with `main` and its required checks must pass before merge.
+and both were merged. The stuck #72 run had no usable logs. After its branch
+was brought current and its required checks passed, [#72](https://github.com/CodeSigils/awesome-agent-trust/pull/72)
+merged on December 5, 2026.
 For similar missing runs, check platform status, retrigger through normal PR
 events after recovery, and escalate a persistently stuck run with its URL and
 timestamps. Do not bypass required checks.
