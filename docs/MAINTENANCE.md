@@ -151,7 +151,7 @@ regardless. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
 | Job              | Steps                                                                                                     | Fails on                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `awesome-lint`   | checkout -> setup-node (Node 24, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
-| `validate-repos` | checkout (`fetch-depth: 0` on PRs for base-SHA diff; shallow otherwise) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
+| `validate-repos` | full-history checkout (`fetch-depth: 0`, needed for PR base-SHA diff) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
 | `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | An accidentally committed secret in the PR                     |
 
 All action references are SHA-pinned with a `# vN` comment. Repository
