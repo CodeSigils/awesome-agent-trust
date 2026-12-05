@@ -317,8 +317,7 @@ review cadence for the list and its validation tooling.
 See [contributing.md](contributing.md) for submission guidelines, format
 requirements, and CI checks that run on every pull request.
 
-- Thanks to [piiiico](https://github.com/piiiico) for contributing AgentLair.
-- Thanks to [InsightFactoryAPP](https://github.com/InsightFactoryAPP) for contributing YYLO.
+See the [contributors graph](https://github.com/CodeSigils/awesome-agent-trust/graphs/contributors) for everyone who has contributed.
 
 See [CRITERIA.md](CRITERIA.md) for the full inclusion criteria —
 relevance domains, quality signals (star count, activity, and description are
