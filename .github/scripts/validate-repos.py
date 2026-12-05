@@ -40,6 +40,9 @@ SOFT_ERRORS = {
 }
 STAR_THRESHOLD = 5
 CODE_HOSTS = {"gitlab.com", "codeberg.org", "git.sr.ht", "bitbucket.org"}
+# Match awesome-list bullet entries only: `- [Name](https://...) ...`.
+# Intentionally narrow (not a general Markdown parser); assumes the controlled
+# README format uses inline http(s) destinations without titles/whitespace/`)`.
 ENTRY_LINK_RE = re.compile(r"^- \[([^]]+)\]\((https?://[^)\s]+)")
 
 
@@ -50,7 +53,11 @@ def extract_repos(path: Path) -> set[str]:
 
 
 def extract_entry_links(path: Path) -> list[tuple[int, str, str]]:
-    """Extract (line, display name, url) for each Markdown list entry link."""
+    """Extract (line, display name, url) for supported awesome-list entries.
+
+    Supports dash-bullet inline http(s) links after strip(); not a general
+    Markdown parser. Intended for the repository's controlled README format.
+    """
     entries: list[tuple[int, str, str]] = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         match = ENTRY_LINK_RE.match(line.strip())
