@@ -236,9 +236,26 @@ class ExceptionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "exceptions.json"
             path.write_text(json.dumps(payload), encoding="utf-8")
-            _, errors = validator.load_exceptions(path, today=date(2026, 1, 1))
+            exceptions, errors = validator.load_exceptions(path, today=date(2026, 1, 1))
+        self.assertEqual(exceptions, {})
         self.assertTrue(any("unsupported" in error for error in errors))
         self.assertTrue(any("expired" in error for error in errors))
+
+    def test_expired_exception_is_not_applied(self) -> None:
+        payload = {
+            "exceptions": [{
+                "repo": "owner/repo",
+                "checks": ["LOW_STARS"],
+                "reason": "This reason is long enough to be reviewed.",
+                "review_after": "2025-01-01",
+            }]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "exceptions.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+            exceptions, errors = validator.load_exceptions(path, today=date(2026, 1, 1))
+        self.assertEqual(exceptions, {})
+        self.assertEqual(errors, ["owner/repo: exception expired on 2025-01-01"])
 
     def test_rejects_invalid_top_level_shape(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -1275,7 +1292,8 @@ class ValidateReposMainTests(unittest.TestCase):
             comparison=(set(), {("LOW_STARS", "owner/repo")}, set()),
         )
         self.assertEqual(code, 1)
-        self.assertIn("ADVISORY COMPARISON SKIPPED", out)
+        self.assertIn("ADVISORY COMPARISON INCOMPLETE", out)
+        self.assertIn("resolution skipped; new advisories may be partial", out)
         self.assertIn("NEW_LOW_STARS (1):", out)
 
     def test_readme_quality_flags_are_reported(self) -> None:

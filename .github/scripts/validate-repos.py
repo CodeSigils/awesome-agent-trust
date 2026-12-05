@@ -118,6 +118,7 @@ def load_exceptions(path: Path, *, today: date | None = None) -> tuple[dict[str,
         reason = item.get("reason", "")
         review_after = item.get("review_after", "")
         label = repo or f"entry {index}"
+        entry_errors_before = len(errors)
 
         if not isinstance(repo, str) or not re.fullmatch(r"[^/\s]+/[^/\s]+", repo):
             errors.append(f"{label}: invalid repository name")
@@ -144,7 +145,7 @@ def load_exceptions(path: Path, *, today: date | None = None) -> tuple[dict[str,
         except (TypeError, ValueError):
             errors.append(f"{label}: review_after must be an ISO date")
 
-        if isinstance(repo, str):
+        if isinstance(repo, str) and len(errors) == entry_errors_before:
             exceptions[repo] = checks
     return exceptions, errors
 
@@ -467,7 +468,7 @@ def main() -> int:
     if args:
         print("ADVISORY COMPARISON PARTIAL: PR-scoped scan does not resolve baseline entries")
     elif not comparison_complete:
-        print("ADVISORY COMPARISON SKIPPED: repository metadata was incomplete")
+        print("ADVISORY COMPARISON INCOMPLETE: repository metadata incomplete; resolution skipped; new advisories may be partial")
     if resolved_advisories:
         print(f"RESOLVED ADVISORIES: {len(resolved_advisories)} (update the baseline)")
         for error, repo in sorted(resolved_advisories):
