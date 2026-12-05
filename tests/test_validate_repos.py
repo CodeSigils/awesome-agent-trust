@@ -934,6 +934,35 @@ class EntryLinkFlagsTests(unittest.TestCase):
             entries = validator.extract_entry_links(path)
         self.assertEqual(entries, [(1, "Trailing", "https://example.com/a")])
 
+    def test_extract_entry_links_matches_supported_entry_contract(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "README.md"
+            path.write_text(
+                "\n".join(
+                    [
+                        "- [Repo](https://github.com/org/repo) - Description.",
+                        "- [Site](https://example.org/docs)",
+                        "- [Anchor](#agent-identity--cryptographic-identity)",
+                        "* [Star](https://example.org/star)",
+                        "[No bullet](https://example.org/nobullet)",
+                        "- Not a link",
+                        "",
+                        "## Section",
+                    ]
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            entries = validator.extract_entry_links(path)
+
+        self.assertEqual(
+            entries,
+            [
+                (1, "Repo", "https://github.com/org/repo"),
+                (2, "Site", "https://example.org/docs"),
+            ],
+        )
+
     def test_classifies_github_code_hosts_and_external(self) -> None:
         self.assertEqual(validator.classify_entry_link("https://github.com/org/repo")[0], "github")
         for host in ("gitlab.com", "codeberg.org", "git.sr.ht", "bitbucket.org"):
