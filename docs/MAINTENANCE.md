@@ -198,6 +198,13 @@ findings and exit 2 when they cannot complete, so incomplete execution fails
 the step without masking crashes as findings. The workflow is not a required PR
 check.
 
+Maintainers should review the weekly `dependency-freshness` run’s step summary
+(Actions → `dependency-freshness` → `report` job → Summary) for the
+advisory-triage table. An `overdue` or `invalid` exception review date means
+the exception needs action: refresh its evidence and `review_after`, or remove
+the exception if it no longer applies, then update the state file in a reviewed
+PR. Overdue rows are reported but do not fail the workflow by themselves.
+
 ### dependabot.yml — dependency updates
 
 Two distinct GitHub systems produce dependency pull requests, and the
