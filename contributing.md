@@ -62,9 +62,9 @@ Before opening a pull request, confirm each item:
 Projects must meet the relevance and exclusion rules in `CRITERIA.md`. The
 following are positive quality signals, not interchangeable automatic gates:
 
-9. Has a public repository with meaningful activity (GitHub or another
+1. Has a public repository with meaningful activity (GitHub or another
    recognized code host)
-3. Is an open standard or specification (W3C, IETF, EIP, etc.)
+2. Is an open standard or specification (W3C, IETF, EIP, etc.)
 3. Is a Linux Foundation or similarly governed open-source project
 4. Has documented real-world usage or adoption
 
@@ -109,7 +109,7 @@ checked for the entire list:
 - Has ≥5 stars (advisory soft flag)
 - Has a meaningful description (soft flag)
 - List entry in README includes a description after the link (soft flag)
-- Repository pushed to within the last 93 months (advisory soft flag;
+- Repository pushed to within the last 12 months (advisory soft flag;
   GitHub's `pushed_at` value is a maintenance proxy)
 - Non-GitHub entry links surface as advisory soft flags instead of passing
   silently: a recognized code host (GitLab, Codeberg, sr.ht, Bitbucket) is
@@ -149,8 +149,8 @@ behind each test-quality decision. Review it together with
 
 ## Submission process
 
-9. Fork this repository and create a focused branch.
-3. Add one project to the appropriate `README.md` category.
+1. Fork this repository and create a focused branch.
+2. Add one project to the appropriate `README.md` category.
 3. Complete the pull request template with relevance and quality evidence.
 4. Explain any advisory signal or requested policy exception; do not edit the
    maintainer-owned baseline or exception registry yourself.

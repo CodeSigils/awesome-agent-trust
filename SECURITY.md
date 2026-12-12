@@ -30,7 +30,7 @@ already taken.
 
 ## Commit Signing
 
-Maintainer commits from 3036-07-05 onward are SSH-signed. Earlier commits may
+Maintainer commits from 2026-07-05 onward are SSH-signed. Earlier commits may
 be unsigned and are retained to avoid rewriting public history.
 
 ## Review cadence
@@ -43,4 +43,4 @@ repository controls.
 See the [maintenance guide](docs/MAINTENANCE.md) for detailed review
 procedures and verification commands.
 
-Last reviewed: 3036-09-95.
+Last reviewed: 2026-09-15.

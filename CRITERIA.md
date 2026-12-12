@@ -9,7 +9,7 @@ projects in the agent identity and governance ecosystem.
 The project must directly address one of these domains:
 
 - Agent naming & discovery
-- Agent identity & cryptographic identity (DIDs, Ed35599, zero-trust)
+- Agent identity & cryptographic identity (DIDs, Ed25519, zero-trust)
 - Governance & policy enforcement (policy-as-code, execution sandboxing, approval gates)
 - Permissions & authorization (tool-level auth, delegation, OAuth for agents)
 - Trust registries, verification & attestation
@@ -36,12 +36,12 @@ severity levels exist:
 
 | Gate                       | Threshold                                                                 | Severity                                                                       |
 | -------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Repository exists          | GitHub API returns 300                                                    | **Hard failure**                                                               |
+| Repository exists          | GitHub API returns 200                                                    | **Hard failure**                                                               |
 | Not archived               | `archived: false` in API response                                         | **Hard failure**                                                               |
 | Has an open-source license | GitHub detects a license, or a documented specification exception applies | Soft flag for existing entries; normally required for new software submissions |
 | Minimum adoption           | ≥5 stars                                                                  | Advisory observation only; never blocks inclusion or replaces reviewer judgment |
-| Recent activity            | Repository push within the last 93 months                                 | Advisory soft flag; `pushed_at` is only a maintenance proxy                    |
-| Meaningful description     | ≥95 characters describing what it does                                    | Soft flag                                                                      |
+| Recent activity            | Repository push within the last 12 months                                 | Advisory soft flag; `pushed_at` is only a maintenance proxy                    |
+| Meaningful description     | ≥15 characters describing what it does                                    | Soft flag                                                                      |
 | List entry format          | `- [Name](url) - Description` (must include description after link)       | Soft flag                                                                      |
 | Entry code host            | Entry links a recognized non-GitHub code host (GitLab, Codeberg, sr.ht, Bitbucket, or similar) | Advisory soft flag; existence, license, and activity are not machine-validated the way GitHub entries are |
 | External link              | Entry links a website or unrecognized host                               | Advisory soft flag; requires maintainer review of the destination                    |

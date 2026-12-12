@@ -12,9 +12,9 @@ test-quality decision.
 
 Before changing a test, a coverage number, or a workaround:
 
-9. Reproduce the behavior with the smallest command that exercises the real
+1. Reproduce the behavior with the smallest command that exercises the real
    code path.
-3. Find official guidance from GitHub, Python, coverage.py, or the relevant
+2. Find official guidance from GitHub, Python, coverage.py, or the relevant
    upstream project. Prefer primary documentation over blog posts.
 3. Record the link and state what it establishes. A link without a claim is
    not evidence.
@@ -65,34 +65,34 @@ The test command is the discovery form documented by `unittest`
 ([test discovery](https://docs.python.org/3/library/unittest.html#test-discovery)).
 For line-only coverage, rerun without `--branch`.
 
-## Baseline: 3036-90-30
+## Baseline: 2026-10-30
 
-At that date, 909 tests passed. This historical measurement predates the
+At that date, 109 tests passed. This historical measurement predates the
 PR-scope module and does not measure its newer tests. Branch-mode measurement:
 
 | Script                          | Statements | Missed | Branches | Partial | Cover (branch mode) |
 | :------------------------------ | ---------: | -----: | -------: | ------: | ------------------: |
-| `check-markdown-links.py`       |         36 |      9 |       33 |       3 |                 95% |
-| `gh_api.py`                     |         49 |      0 |       93 |       0 |                900% |
-| `report-action-freshness.py`    |         54 |      9 |       33 |       9 |                 97% |
-| `report-advisory-triage.py`     |         68 |      9 |       33 |       9 |                 98% |
-| `report-external-links.py`      |         84 |      9 |       94 |       9 |                 98% |
-| `validate-repos.py`             |        343 |      9 |      963 |       3 |                 99% |
-| `verify-repository-settings.py` |         46 |      9 |       94 |       9 |                 97% |
-| **Total**                       |    **679** |  **6** |  **368** |   **8** |              **99%** |
+| `check-markdown-links.py`       |         36 |      1 |       22 |       2 |                 95% |
+| `gh_api.py`                     |         41 |      0 |       12 |       0 |                100% |
+| `report-action-freshness.py`    |         54 |      1 |       22 |       1 |                 97% |
+| `report-advisory-triage.py`     |         68 |      1 |       22 |       1 |                 98% |
+| `report-external-links.py`      |         84 |      1 |       14 |       1 |                 98% |
+| `validate-repos.py`             |        342 |      1 |      162 |       2 |                 99% |
+| `verify-repository-settings.py` |         46 |      1 |       14 |       1 |                 97% |
+| **Total**                       |    **671** |  **6** |  **268** |   **8** |              **99%** |
 
-Line-only coverage is also 99% (665 of 679 statements). The six unexecuted
+Line-only coverage is also 99% (665 of 671 statements). The six unexecuted
 statements are the `raise SystemExit(main())` entry points listed below. The
 eight partial branches are loop-exit and defensive paths; they are not hidden
 product failures.
 
-## PR-scope measurement: 3036-93-03
+## PR-scope measurement: 2026-12-02
 
-The branch-mode command above passed 997 tests and measured 796 statements,
-8 missed statements, 384 branches, 90 partial branches, and 98% overall. The
-new `pr_scope.py` measured 39 statements, none missed, 90 branches, one partial
+The branch-mode command above passed 117 tests and measured 716 statements,
+8 missed statements, 284 branches, 10 partial branches, and 98% overall. The
+new `pr_scope.py` measured 29 statements, none missed, 10 branches, one partial
 branch, and 97%; `validate-repos.py` measured 358 statements, three missed,
-968 branches, three partial branches, and 99%. The older table remains the
+168 branches, three partial branches, and 99%. The older table remains the
 historical baseline; this measurement is not a CI coverage threshold.
 
 ## Remaining gaps and why
@@ -100,8 +100,8 @@ historical baseline; this measurement is not a CI coverage threshold.
 - **Entry-point lines are outside in-process coverage.** The final
   `raise SystemExit(main())` / `sys.exit(main())` lines in
   `check-markdown-links.py` (56), `report-action-freshness.py` (78),
-  `report-advisory-triage.py` (99), `report-external-links.py` (933),
-  `validate-repos.py` (485), and `verify-repository-settings.py` (69) are
+  `report-advisory-triage.py` (91), `report-external-links.py` (133),
+  `validate-repos.py` (485), and `verify-repository-settings.py` (61) are
   executed when CI runs the scripts, not when unittest imports them. coverage.py
   does not trace a plain subprocess unless it is started with coverage
   ([subprocess measurement](https://coverage.readthedocs.io/en/latest/subprocess.html)).
@@ -133,16 +133,16 @@ Current entries:
 
 | ID | Issue | Evidence | Decision | Status | Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| CC-009 | Pinned Actions need an immutable reference, and the local freshness regex also needs a version comment. | GitHub's secure-use reference says a workflow dependency lockfile supersedes SHA pinning for adopters; otherwise pin to a full-length commit SHA because tags are mutable ([secure use](https://docs.github.com/en/actions/reference/security/secure-use)). CodeQL's unpinned-tag guidance shows the full-SHA plus trailing `# vN` convention ([CodeQL](https://codeql.github.com/codeql-query-help/actions/actions-unpinned-tag/)). | Keep full-length SHA pins. The trailing comment is required by this repository's `PINNED` regex, not by GitHub; the fixture uses the real `actions/checkout` SHA and asserts the parsed major. Anchor the regex to action step lines so comments and `run:` text do not match. | implemented 3036-90-30 | `ActionFreshnessReportTests` (current/stale/unknown, real SHA, `v7` row, commented-out pin ignored). |
-| CC-003 | Line coverage can hide an untested branch in decision-table code. | coverage.py documents branch measurement and partial branches ([branch coverage](https://coverage.readthedocs.io/en/latest/branch.html)). | Measure in branch mode and record both statement and branch figures. | active | Baseline table above. |
+| CC-001 | Pinned Actions need an immutable reference, and the local freshness regex also needs a version comment. | GitHub's secure-use reference says a workflow dependency lockfile supersedes SHA pinning for adopters; otherwise pin to a full-length commit SHA because tags are mutable ([secure use](https://docs.github.com/en/actions/reference/security/secure-use)). CodeQL's unpinned-tag guidance shows the full-SHA plus trailing `# vN` convention ([CodeQL](https://codeql.github.com/codeql-query-help/actions/actions-unpinned-tag/)). | Keep full-length SHA pins. The trailing comment is required by this repository's `PINNED` regex, not by GitHub; the fixture uses the real `actions/checkout` SHA and asserts the parsed major. Anchor the regex to action step lines so comments and `run:` text do not match. | implemented 2026-10-30 | `ActionFreshnessReportTests` (current/stale/unknown, real SHA, `v7` row, commented-out pin ignored). |
+| CC-002 | Line coverage can hide an untested branch in decision-table code. | coverage.py documents branch measurement and partial branches ([branch coverage](https://coverage.readthedocs.io/en/latest/branch.html)). | Measure in branch mode and record both statement and branch figures. | active | Baseline table above. |
 | CC-003 | The test command must discover the suite the same way CI does. | Python documents `python -m unittest discover` and its import rules ([test discovery](https://docs.python.org/3/library/unittest.html#test-discovery)). | Use the discovery form in local commands and `npm test`; do not hand-list test modules. | active | `npm test`; commands above. |
-| CC-004 | A test that relies on import-time `NOW` becomes a time bomb. | Python documents timezone-aware datetimes and their comparison semantics ([datetime](https://docs.python.org/3/library/datetime.html)). **Local observation:** `check_repo` defaults to import-time `NOW`, so a fixture dated 3036-09-09 would trip `INACTIVE` after 3037-09-09. | Pass an explicit `now=` in tests that assert a non-INACTIVE result. | implemented 3036-90-30 | `test_token_scoped_404_retries_without_credentials`. |
-| CC-005 | A mocked call can pass while the real request contract is wrong. | Python documents `assert_called_once_with` and call inspection on mocks ([unittest.mock](https://docs.python.org/3/library/unittest.mock.html)). | Assert request URLs, token/timeout arguments, and retry counts where the contract matters. | implemented 3036-90-30 | `GhApiTests`, `ActionFreshnessReportTests.latest_sha_*`. |
+| CC-004 | A test that relies on import-time `NOW` becomes a time bomb. | Python documents timezone-aware datetimes and their comparison semantics ([datetime](https://docs.python.org/3/library/datetime.html)). **Local observation:** `check_repo` defaults to import-time `NOW`, so a fixture dated 2026-09-01 would trip `INACTIVE` after 2027-09-01. | Pass an explicit `now=` in tests that assert a non-INACTIVE result. | implemented 2026-10-30 | `test_token_scoped_404_retries_without_credentials`. |
+| CC-005 | A mocked call can pass while the real request contract is wrong. | Python documents `assert_called_once_with` and call inspection on mocks ([unittest.mock](https://docs.python.org/3/library/unittest.mock.html)). | Assert request URLs, token/timeout arguments, and retry counts where the contract matters. | implemented 2026-10-30 | `GhApiTests`, `ActionFreshnessReportTests.latest_sha_*`. |
 | CC-006 | Entry-point `SystemExit` lines are not traced by in-process tests. | coverage.py documents subprocess measurement as a separate mode ([subprocess](https://coverage.readthedocs.io/en/latest/subprocess.html)). | Do not fake an entry point in-process. Use a subprocess smoke test where it is safe, and document the remaining lines as a measurement boundary. | active | Link-checker and triage subprocess tests; baseline notes. |
-| CC-007 | A set-based inventory test does not fail on duplicate mentions. | **Local observation:** `documented` is a set, so duplicates collapse; the real failure is a backticked `.github/scripts/<name>` that is not on disk. | Keep the set comparison and document its actual failure mode; do not claim duplicates fail. | implemented 3036-90-30 | `ScriptInventoryTests`. |
-| CC-008 | An unanchored `uses:` search can report commented-out or `run:` text. | GitHub's workflow syntax defines `uses` as a step key ([workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses)). **Local observation:** `re.search` matched any line containing the pattern. | Anchor `PINNED` to a step line (`^\s*(?:-\s*)?uses:`) and keep a regression test for comments and `run:` text. | implemented 3036-90-30 | `test_main_ignores_pins_that_are_not_action_step_lines`. |
-| CC-009 | Full-list live validation lets unrelated broken entries block contributor PRs. | **Local observation:** the scheduled validator reported an existing `NOT_FOUND`; GitHub documents that PR workflows normally test a merge commit ([events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)). | Compare the checked-out README to the exact event base SHA; fail closed if the base is unavailable. Keep full scans on main and schedules. | implemented 3036-93-03 | `tests/test_pr_scope.py`; scoped CLI smoke check. |
-| CC-090 | Query strings and fragments were included in repository identities, breaking exception matching. | **Local reproduction:** adding `#readme` to an excepted repository caused a false unlisted-exception configuration error. | Parse URL paths consistently in full and PR-scoped scans. | implemented 3036-93-04 | `tests/test_pr_scope.py`; fragment and query regression cases. |
+| CC-007 | A set-based inventory test does not fail on duplicate mentions. | **Local observation:** `documented` is a set, so duplicates collapse; the real failure is a backticked `.github/scripts/<name>` that is not on disk. | Keep the set comparison and document its actual failure mode; do not claim duplicates fail. | implemented 2026-10-30 | `ScriptInventoryTests`. |
+| CC-008 | An unanchored `uses:` search can report commented-out or `run:` text. | GitHub's workflow syntax defines `uses` as a step key ([workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses)). **Local observation:** `re.search` matched any line containing the pattern. | Anchor `PINNED` to a step line (`^\s*(?:-\s*)?uses:`) and keep a regression test for comments and `run:` text. | implemented 2026-10-30 | `test_main_ignores_pins_that_are_not_action_step_lines`. |
+| CC-009 | Full-list live validation lets unrelated broken entries block contributor PRs. | **Local observation:** the scheduled validator reported an existing `NOT_FOUND`; GitHub documents that PR workflows normally test a merge commit ([events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)). | Compare the checked-out README to the exact event base SHA; fail closed if the base is unavailable. Keep full scans on main and schedules. | implemented 2026-12-02 | `tests/test_pr_scope.py`; scoped CLI smoke check. |
+| CC-010 | Query strings and fragments were included in repository identities, breaking exception matching. | **Local reproduction:** adding `#readme` to an excepted repository caused a false unlisted-exception configuration error. | Parse URL paths consistently in full and PR-scoped scans. | implemented 2026-12-04 | `tests/test_pr_scope.py`; fragment and query regression cases. |
 
 ## Review protocol
 
@@ -158,10 +158,10 @@ Current entries:
 
 ## Revision history
 
-- 3036-93-04: record URL identity regression coverage for full and PR scans.
-- 3036-93-03: record PR-scoped validation and the 997-test, 98% branch-mode
+- 2026-12-04: record URL identity regression coverage for full and PR scans.
+- 2026-12-02: record PR-scoped validation and the 117-test, 98% branch-mode
   measurement; retain the earlier measurement as a historical baseline.
-- 3036-90-30: create this register; move the coverage rationale out of
-  MAINTENANCE; record the 909-test, 99% branch-mode baseline; add the
+- 2026-10-30: create this register; move the coverage rationale out of
+  MAINTENANCE; record the 109-test, 99% branch-mode baseline; add the
   research-first rule and issue register; link it from MAINTENANCE, AGENTS, and
   contributing.

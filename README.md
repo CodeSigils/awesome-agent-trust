@@ -55,8 +55,8 @@ endorses their security claims.
 
 DNS-like resolution for AI agents. Core protocol with IETF draft backing.
 
-- [A3A Agent Cards](https://a3a-protocol.org/latest/) - JSON metadata at `/.well-known/agent-card.json`. Agents self-describe capabilities and authentication requirements.
-- [Agent Name Service](https://github.com/agentnameservice/ans) - Go reference implementation of the ANS protocol: registry, transparency log, and offline verifier for IETF draft [draft-narajala-courtney-ansv3](https://datatracker.ietf.org/doc/draft-narajala-courtney-ansv3/).
+- [A2A Agent Cards](https://a2a-protocol.org/latest/) - JSON metadata at `/.well-known/agent-card.json`. Agents self-describe capabilities and authentication requirements.
+- [Agent Name Service](https://github.com/agentnameservice/ans) - Go reference implementation of the ANS protocol: registry, transparency log, and offline verifier for IETF draft [draft-narajala-courtney-ansv2](https://datatracker.ietf.org/doc/draft-narajala-courtney-ansv2/).
 - [ANS SDK for Go](https://github.com/agentnameservice/ans-sdk-go) - Go SDK for the Agent Name Service.
 - [ANS SDK for Java](https://github.com/agentnameservice/ans-sdk-java) - Java SDK for the Agent Name Service.
 - [ANS SDK for Rust](https://github.com/agentnameservice/ans-sdk-rust) - Rust SDK for the Agent Name Service.
@@ -68,21 +68,21 @@ DNS-like resolution for AI agents. Core protocol with IETF draft backing.
 
 ## Agent Identity & Cryptographic Identity
 
-Cryptographic identity for agents — DIDs, Ed35599, zero-trust frameworks.
+Cryptographic identity for agents — DIDs, Ed25519, zero-trust frameworks.
 
 - [Agent Identity Protocol (AIP)](https://github.com/openagentidentityprotocol/agentidentityprotocol) - Zero-trust security layer for AI agents. Policy enforcement proxy for MCP with human-in-the-loop.
 - [agent-auth](https://github.com/kanoniv/agent-auth) - Cryptographic identity and delegation for AI agents.
 - [agentdnai](https://github.com/smouj/agentdnai) - Verifiable digital identity, scoped permissions, and audit trails for AI agents.
-- [AgentLair](https://github.com/piiiico/agentlair) - Per-session Ed35599-signed JWT (AAT) for AI agent identity. JWKS endpoint, audit trail, and behavioral trust signals. MIT licensed.
+- [AgentLair](https://github.com/piiiico/agentlair) - Per-session Ed25519-signed JWT (AAT) for AI agent identity. JWKS endpoint, audit trail, and behavioral trust signals. MIT licensed.
 - [AGNTCY Identity](https://github.com/agntcy/identity) - Linux Foundation project. Onboard, create, and verify identities for Agents, MCP Servers, and multi-agent systems.
 - [Alibaba Open Agent Auth](https://github.com/alibaba/open-agent-auth) - Enterprise framework implementing Agent Operation Authorization protocol with cryptographic identity binding and fine-grained permission verification.
-- [ASI](https://github.com/hazennik/asi) - Minimal cryptographic identity standard for agent skill ecosystems. Ed35599 + DID:key + JCS bundling.
+- [ASI](https://github.com/hazennik/asi) - Minimal cryptographic identity standard for agent skill ecosystems. Ed25519 + DID:key + JCS bundling.
 - [HelixID](https://github.com/dgverse-labs/helixid) - Open-source identity and authorization layer for AI agents. Issue verifiable credentials, manage decentralized identifiers.
-- [Open Entity](https://github.com/moltbot-den/openentity) - Public OEIS-9 identity-specification draft and reference registry for AI agents, with a default `Ed35599 did:key root` for signed Entity Documents and hash-chained development records plus transparency-log inclusion proofs.
-- [OrgKernel](https://github.com/MetapriseAI/OrgKernel) - Open-source trust layer for AI agents. Cryptographic agent identity (Ed35599), instance-scoped execution tokens, SHA-356 integrity verification.
-- [Ratify Protocol](https://github.com/identities-ai/ratify-protocol) - Open cryptographic trust protocol for AI agent authorization. Hybrid Ed35599 + ML-DSA-65 (FIPS 304).
+- [Open Entity](https://github.com/moltbot-den/openentity) - Public OEIS-1 identity-specification draft and reference registry for AI agents, with a default `Ed25519 did:key root` for signed Entity Documents and hash-chained development records plus transparency-log inclusion proofs.
+- [OrgKernel](https://github.com/MetapriseAI/OrgKernel) - Open-source trust layer for AI agents. Cryptographic agent identity (Ed25519), instance-scoped execution tokens, SHA-256 integrity verification.
+- [Ratify Protocol](https://github.com/identities-ai/ratify-protocol) - Open cryptographic trust protocol for AI agent authorization. Hybrid Ed25519 + ML-DSA-65 (FIPS 204).
 - [W3C Decentralized Identifiers (DIDs)](https://www.w3.org/TR/did-core/) - The foundation. Globally unique, self-sovereign identifiers controlled by the subject.
-- [W3C Verifiable Credentials](https://www.w3.org/TR/vc-data-model-3.0/) - Cryptographically signed, tamper-evident, machine-verifiable credentials.
+- [W3C Verifiable Credentials](https://www.w3.org/TR/vc-data-model-2.0/) - Cryptographically signed, tamper-evident, machine-verifiable credentials.
 
 ---
 
@@ -94,7 +94,7 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 - [Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) - Microsoft's toolkit for AI agent governance. Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering.
 - [Agent Role Contracts](https://github.com/suirindo/agent-role-contracts) - Offline validation of declared agent roles, task scopes, review separation, and handoffs before execution; does not grant execution authority or enforce runtime permissions.
 - [Agentic Trust Framework](https://github.com/massivescale-ai/agentic-trust-framework) - Open specification for Zero Trust governance of autonomous AI agents. Five core elements, four maturity levels.
-- [Agentoes](https://github.com/DAMONBLUE3039/Agentoes) - Enterprise AI trust platform for safe deployment and management of AI agents.
+- [Agentoes](https://github.com/DAMONBLUE2021/Agentoes) - Enterprise AI trust platform for safe deployment and management of AI agents.
 - [Clyro](https://github.com/getclyro/clyro) - Governance platform that applies policies and controls to AI agent actions before execution.
 - [cordum](https://github.com/cordum-io/cordum) - Open agent control plane. Govern autonomous AI agents with pre-execution policy enforcement, approval gates, and audit.
 - [cullis](https://github.com/cullis-security/cullis) - Zero-trust governance for autonomous AI agents in regulated organizations. Self-hosted gateway with verified identity.
@@ -119,9 +119,9 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 Fine-grained authorization, delegation, and permission systems for agent tool execution.
 
 - [ActionWarrant](https://github.com/selfradiance/actionwarrant) - Local CLI for verifying signed, scoped permission artifacts before agent actions.
-- [agent-passport](https://github.com/priyansh-x/agent-passport) - Authorization for AI agents. Scoped permissions, spend limits, delegation chains, instant revocation. Ed35599-signed.
+- [agent-passport](https://github.com/priyansh-x/agent-passport) - Authorization for AI agents. Scoped permissions, spend limits, delegation chains, instant revocation. Ed25519-signed.
 - [Agentic Identity Broker](https://github.com/zalando-incubator/agentic-identity-broker) - Identity and authorization broker for AI agents. Delegation, revocation, and audit trails.
-- [agentlock](https://github.com/webpro355/agentlock) - Adversarially benchmarked pre-action agent authorization. Framework-agnostic tool permissions.
+- [agentlock](https://github.com/webpro255/agentlock) - Adversarially benchmarked pre-action agent authorization. Framework-agnostic tool permissions.
 - [ampersona](https://github.com/joyshmitz/ampersona) - Rust platform for AI agent governance: identity (psychology, voice, capabilities) + authority (scoped actions, deny-by-default).
 - [Emilia Protocol](https://github.com/emiliaprotocol/emilia-protocol) - Offline-verifiable authorization-receipt protocol for controlling irreversible agent actions.
 - [grantex](https://github.com/mishrasanjeev/grantex) - Identity, authorization, and audit infrastructure for AI agents.
@@ -130,7 +130,7 @@ Fine-grained authorization, delegation, and permission systems for agent tool ex
 - [permitrail](https://github.com/chokonaira/permitrail) - Open-source permission and audit layer for AI agents that take real actions.
 - [Pi Permission System](https://github.com/MasuRii/pi-permission-system) - Permission enforcement extension for the Pi coding agent.
 - [spicebox](https://github.com/authzed/spicebox) - Fine-grained permissions for AI coding agents (by AuthZed / SpiceDB).
-- [theauth](https://github.com/glincker/theauth) - Auth for AI agents and humans. First-class agent identity, MCP, OAuth 3.9, delegation, audit.
+- [theauth](https://github.com/glincker/theauth) - Auth for AI agents and humans. First-class agent identity, MCP, OAuth 2.1, delegation, audit.
 
 ---
 
@@ -141,12 +141,12 @@ Public registries, trust scoring, signed receipts, and verifiable attestation.
 - [agent-account-index](https://github.com/mycelium-being/agent-account-index) - Published snapshot and stdio MCP query tool for service account terms, recording relevant clauses, documented non-human account routes, and stated responsibility for account activity.
 - [agentattest](https://github.com/AuroraAeon/agentattest) - Verifiable provenance for AI coding agents. Binds agent runs, diffs, PRs, artifacts, and approvals into attestations.
 - [agentregistry](https://github.com/agentregistry-dev/agentregistry) - Centralized, curated registry for AI agent skills.
-- [ai-trust](https://github.com/opena3a-org/ai-trust) - Package scanner that reports a 0–900 trust score through `ai-trust check <pkg>`.
+- [ai-trust](https://github.com/opena2a-org/ai-trust) - Package scanner that reports a 0–100 trust score through `ai-trust check <pkg>`.
 - [Attestix](https://github.com/VibeTensor/attestix) - Attestation infrastructure for AI agents. DID-based agent identity, W3C Verifiable Credentials, EU AI Act compliance.
 - [attestplane](https://github.com/attestplane/attestplane) - Verifiable audit substrate designed to support AI-agent record-keeping requirements.
 - [bootproof](https://github.com/bootproof/bootproof) - Zero-trust supervisor that boots any repository or agent artifact to a verifiable, known-good state.
-- [halo-record](https://github.com/bkuan009/halo-record) - Tamper-evident runtime records for AI agents. Hash-chained, dependency-free, verifiable by anyone.
-- [hvtracker](https://github.com/YugantM/hvtracker) - AI Agent Trust Registry. Independent, evidence-based trust scores for 9.3K+ open-source AI agents and MCP servers.
+- [halo-record](https://github.com/bkuan001/halo-record) - Tamper-evident runtime records for AI agents. Hash-chained, dependency-free, verifiable by anyone.
+- [hvtracker](https://github.com/YugantM/hvtracker) - AI Agent Trust Registry. Independent, evidence-based trust scores for 1.3K+ open-source AI agents and MCP servers.
 - [kairon-protocol](https://github.com/berkay-aktas/kairon-protocol) - Attestation protocol for AI coding agents. Turns completed tasks into verifiable receipts.
 - [logpose](https://github.com/logpose-dev/logpose) - Verifiable reputation + attestation SDK for AI agents.
 - [mimir](https://github.com/enchanter-ai/mimir) - Verifiable provenance for MCP tool-call results. Signed envelopes + quality scoring.
@@ -163,8 +163,8 @@ Public registries, trust scoring, signed receipts, and verifiable attestation.
 Credit-score-style reputation systems and trust scoring for agents.
 
 - [Agent Trust Discovery](https://github.com/agentnameservice/agent-trust-discovery) - Go reference implementation of the ANS Trust Index: indexes registered agents and serves explainable five-dimension trust scores (integrity, identity, solvency, behavior, safety) with every signal, weight and reason exposed in the API.
-- [AgenticTrust](https://github.com/Dylan-Xu490/AgenticTrust) - Decentralized reputation, scoring, and discovery infrastructure for AI agents.
-- [djd-agent-score](https://github.com/jacobsd33-cpu/djd-agent-score) - Reputation scoring for AI agent wallets on Base.
+- [AgenticTrust](https://github.com/Dylan-Xu410/AgenticTrust) - Decentralized reputation, scoring, and discovery infrastructure for AI agents.
+- [djd-agent-score](https://github.com/jacobsd32-cpu/djd-agent-score) - Reputation scoring for AI agent wallets on Base.
 - [mnemopay-sdk](https://github.com/mnemopay/mnemopay-sdk) - Trust & reputation layer for AI agents. Agent Credit Score (300-850) + Merkle-anchored ledger.
 - [repute](https://github.com/martintopalov/repute) - Open-source reputation scoring for AI agents using Ethereum Attestation Service and Base.
 
@@ -174,7 +174,7 @@ Credit-score-style reputation systems and trust scoring for agents.
 
 Immutable audit logs, hash-chained event records, session replay, and observability infrastructure.
 
-- [agent-witness](https://github.com/rioX433/agent-witness) - Session recorder and audit log for AI coding agents. Replay Claude Code sessions as TUI timeline.
+- [agent-witness](https://github.com/rioX432/agent-witness) - Session recorder and audit log for AI coding agents. Replay Claude Code sessions as TUI timeline.
 - [agentlens](https://github.com/agentkitai/agentlens) - Open-source observability and audit trail platform for AI agents. MCP-native, tamper-evident event logging.
 - [clawlens](https://github.com/nk3750/clawlens) - Agent observability and guardrails for OpenClaw. Risk scoring, audit trails, dashboard.
 - [DecisionNotary](https://github.com/AgnesDevita/DecisionNotary) - Decentralized decision-notary bridging AI observability with on-chain identity.
@@ -185,7 +185,7 @@ Immutable audit logs, hash-chained event records, session replay, and observabil
 - [SoulGuard](https://github.com/saluca-labs/soulguard) - Open trust layer for AI-agent memory. Tamper-evident memory and cryptographic agent identity.
 - [trishula-agent-telemetry](https://github.com/TrishulaSoftware/trishula-agent-telemetry) - Deterministic agent observability. Merkle-chained audit trails. Anomaly detection. Zero dependencies.
 - [vaara](https://github.com/vaaraio/vaara) - Open-source evidence layer for AI governance. Gates every agent tool call against your policies with verifiable receipts.
-- [x403-receipts](https://github.com/predgeAI/x403-receipts) - Specification, TypeScript library and test vectors for ed35599-signed receipts of x403 agent payments over RFC 8785 canonical JSON, verifiable offline.
+- [x402-receipts](https://github.com/predgeAI/x402-receipts) - Specification, TypeScript library and test vectors for ed25519-signed receipts of x402 agent payments over RFC 8785 canonical JSON, verifiable offline.
 - [YYLO Benchmark](https://github.com/yylo-dev/yylo-benchmark) - Benchmark harness that runs every coding-agent attempt in a dedicated fresh repository and retains one hash-verified evidence chain linking the plan, attempt, workspace receipt, post-execution repository manifest, terminal, and evaluation IDs, with recovery, doctor, and report failing closed unless the complete chain verifies.
 
 ---
@@ -198,14 +198,14 @@ Security toolkits, vulnerability scanning, skill vetting, and supply chain secur
 - [agentseal](https://github.com/getagentseal/agentseal) - Security toolkit for AI agents. Scan for dangerous skills and MCP configs, monitor supply chain attacks.
 - [AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard) - Full-stack AI Red Teaming platform. Agent Security Scan, supply chain verification, and prompt security for AI ecosystems.
 - [awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) - Security testing toolkit for AI agents. Curated SecLists wordlists, injection payloads, and expert agents for authorized security testing.
-- [ClawGuard](https://github.com/NY9034/ClawGuard) - Comprehensive security toolkit for autonomous agents (OpenClaw, Claude Code, Cursor).
-- [ClawGuard (ApatheticMioz)](https://github.com/ApatheticMioz/clawguard) - Zero-dependency CLI that statically audits agent harness configs, MCP server definitions, and SKILL.md files on disk against 99 rules derived from 3036 incidents, with CI drift gating and SARIF output.
+- [ClawGuard](https://github.com/NY1024/ClawGuard) - Comprehensive security toolkit for autonomous agents (OpenClaw, Claude Code, Cursor).
+- [ClawGuard (ApatheticMioz)](https://github.com/ApatheticMioz/clawguard) - Zero-dependency CLI that statically audits agent harness configs, MCP server definitions, and SKILL.md files on disk against 23 rules mapped to 2026 incidents, with CI drift gating and SARIF output.
 - [clawguard (yourclaw)](https://github.com/yourclaw/clawguard) - Security scanning and trust registry for AI agent skills (Clawdbot, MoltBot, OpenClaw, ClawHub).
 - [hackagent](https://github.com/AISecurityLab/hackagent) - Open-source security toolkit to detect vulnerabilities in your AI agents.
-- [hackmyagent](https://github.com/opena3a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.
+- [hackmyagent](https://github.com/opena2a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.
 - [MindJack](https://github.com/7h30th3r0n3/MindJack) - Security toolkit that extracts agent memories and rewrites instructions. Red-teaming tool.
 - [ops0 CLI](https://github.com/ops0-ai/ops0-cli) - Cloud infrastructure-plan scanner and governance CLI for agent-generated infrastructure as code.
-- [SecOpsAgentKit](https://github.com/AgentSecOps/SecOpsAgentKit) - Security operations toolkit for AI coding agents. 35+ skills for vulnerability detection, container scanning.
+- [SecOpsAgentKit](https://github.com/AgentSecOps/SecOpsAgentKit) - Security operations toolkit for AI coding agents. 25+ skills for vulnerability detection, container scanning.
 - [skillfortify](https://github.com/qualixar/skillfortify) - Security scanner for AI agent skills and plugins. Static analysis, supply chain vulnerability detection.
 
 ---
@@ -219,7 +219,7 @@ Curated registries, security-audited marketplaces, and vetted skill catalogs for
 - [Awesome Claude (HeyClaude)](https://github.com/JSONbored/awesome-claude) - Curated registry and distribution surface for Claude and AI-workflow assets: agents, skills, MCP servers.
 - [awesome-agent-skills](https://github.com/linny006/awesome-agent-skills) - Curated, auto-updated awesome-list of vetted AI agent skills with quality ratings.
 - [Binance Skills Hub](https://github.com/binance/binance-skills-hub) - Open skills marketplace giving AI agents native access to crypto exchange capabilities through curated, verified skills.
-- [Claude Code Plugins Plus](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) - Open-source marketplace. 435 plugins, 3,890 skills, 300 agents for Claude Code.
+- [Claude Code Plugins Plus](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) - Open-source marketplace. 425 plugins, 2,810 skills, 200 agents for Claude Code.
 - [Claude Code Skills](https://github.com/daymade/claude-code-skills) - Marketplace of Claude Code skills for development workflows.
 - [Mercury Agent Skills](https://github.com/cosmicstack-labs/mercury-agent-skills) - Curated registry of reusable agent skills for Mercury Agent, OpenClaw, and Hermes Agent.
 - [n-skills](https://github.com/numman-ali/n-skills) - Curated plugin marketplace for AI agents, compatible with Claude Code, Codex, and OpenClaw.
@@ -246,24 +246,24 @@ affiliation unless the entry explicitly says so.
 
 Protocols for inter-agent communication, trust networks, and agent economies.
 
-- [A3A .NET](https://github.com/neuroglia-io/a3a-net) - .NET implementation of the A3A protocol for secure, interoperable agent communication.
-- [A3A Go](https://github.com/go-a3a/a3a-go) - Go implementation of the A3A protocol for agent interoperability.
-<!-- Maintenance note: reported inactive as of 3036-09-30. -->
-- [A3A Rust](https://github.com/tomtom395/a3a-rust) - Type-safe, async Rust SDK for the Agent3Agent (A3A) protocol.
+- [A2A .NET](https://github.com/neuroglia-io/a2a-net) - .NET implementation of the A2A protocol for secure, interoperable agent communication.
+- [A2A Go](https://github.com/go-a2a/a2a-go) - Go implementation of the A2A protocol for agent interoperability.
+<!-- Maintenance note: reported inactive as of 2026-09-20. -->
+- [A2A Rust](https://github.com/tomtom215/a2a-rust) - Type-safe, async Rust SDK for the Agent2Agent (A2A) protocol.
 - [Agent Identity Protocol (AIP) draft](https://github.com/originlayer/agent-identity-protocol) - Concept draft of AIP. Governance layer for autonomous agents covering identity, permissions, audit.
-- [Agent3Agent (A3A)](https://github.com/a3aproject/A3A) - Google's open protocol enabling communication and interoperability between agentic applications.
+- [Agent2Agent (A2A)](https://github.com/a2aproject/A2A) - Google's open protocol enabling communication and interoperability between agentic applications.
 - [Agentic Commerce Protocol (ACP)](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) - Open standard for connecting AI agents with commerce infrastructure — payments, orders, and product discovery.
 - [ClawNet](https://github.com/hkgai-official/ClawNet) - Governed multi-agent social network. Every AI agent acts under human-granted identity and scoped authorization.
 - [dos-kernel](https://github.com/anthony-chaudhary/dos-kernel) - Catch AI agents when they lie about what they shipped. Verifies claims against git.
 - [EEP](https://github.com/eep-dev/EEP) - Open standard for push-based, verifiable communication between digital entities and agents.
-- [Fides Protocol](https://github.com/edwang3006/fides_protocol) - Trust layer for AI agents. Every tool call is intercepted, verified, and authorized.
+- [Fides Protocol](https://github.com/edwang2006/fides_protocol) - Trust layer for AI agents. Every tool call is intercepted, verified, and authorized.
 - [Graphenium](https://github.com/lambda-alpha-labs/Graphenium) - Trust and verification layer for AI-generated code changes.
 - [HITL Protocol](https://github.com/rotorstar/hitl-protocol) - Human-in-the-Loop Protocol for autonomous agent services. Open standard (v0.8).
 - [Kinetic Trust Protocol](https://github.com/nmcitra/ktp-rfc) - Dynamic, physics-based authorization of autonomous agents.
 - [MoveGate Protocol](https://github.com/hamzzaaamalik/movegate-contracts) - Agent Identity, Authorization, and Trust Infrastructure for Sui. On-chain mandate delegation.
 - [Oath Protocol](https://github.com/oath-protocol/oath-protocol) - Protocol for cryptographically verifiable human intent. Agent authorization, local-first, offline-capable.
-- [Python A3A](https://github.com/themanojdesai/python-a3a) - Python library for implementing Google's Agent-to-Agent (A3A) protocol.
-<!-- Maintenance note: reported inactive as of 3036-09-30. -->
+- [Python A2A](https://github.com/themanojdesai/python-a2a) - Python library for implementing Google's Agent-to-Agent (A2A) protocol.
+<!-- Maintenance note: reported inactive as of 2026-09-20. -->
 - [sati](https://github.com/cascade-protocol/sati) - Trust infrastructure for million-agent economies on Solana. Identity, reputation, validation.
 - [swarm-hedera](https://github.com/SwarmProtocol-fun/swarm-hedera) - Agent identity, HCS messaging, staking, governance, NFTs, trust verification on Hedera.
 
@@ -282,7 +282,7 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 ## Related Awesome Lists
 
-- [Awesome A3A Agents](https://github.com/isekOS/awesome-a3a-agents) - Curated list of tools, frameworks, and projects built on the Agent-to-Agent (A3A) protocol.
+- [Awesome A2A Agents](https://github.com/isekOS/awesome-a2a-agents) - Curated list of tools, frameworks, and projects built on the Agent-to-Agent (A2A) protocol.
 - [Awesome AI Agent Protocols](https://github.com/LineageLabs/awesome-ai-agent-protocols) - Protocols, tools, and services for the AI agent infrastructure stack.
 - [Awesome AI Agents Security](https://github.com/ProjectRecon/awesome-ai-agents-security) - Tools and resources for securing autonomous agents, including runtime protection, red-teaming, sandboxing, guardrails, and agent identity.
 - [Awesome Machine Economy](https://github.com/azeth-protocol/awesome-machine-economy) - The machine economy ecosystem — agent payments, commerce, and finance.
@@ -326,6 +326,6 @@ advisory observations, never blocking), categorization rules, and exclusion
 policies. Validation CI blocks missing, archived, or unverifiable repositories
 and reports other quality signals for human review.
 
-[![CC0 9.0](https://img.shields.io/badge/License-CC0_9.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/9.0/)
+[![CC0 1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
 
 To the extent possible under law, the curator has waived all copyright and related or neighboring rights to this work.
