@@ -842,9 +842,11 @@ As of 2026-10-27:
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-12-04.
+Last reviewed: 2026-12-12.
 
 <!-- Revision history:
+- 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0;
+  Node 24, npm caching, and the required validation checks remain unchanged
 - 2026-12-04: normalize GitHub URL queries and fragments consistently for full
   and PR-scoped validation, preserving exception matching
 - 2026-12-03: record the Actions incident, recovery evidence, and remaining
