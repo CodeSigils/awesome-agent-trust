@@ -6,6 +6,6 @@
     "test": "python3 -m unittest discover -s tests -v"
   },
   "devDependencies": {
-    "awesome-lint": "2.3.0"
+    "awesome-lint": "3.3.0"
   }
 }

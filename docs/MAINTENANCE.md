@@ -39,8 +39,8 @@ reflected here is not documented.
 
 When a change lands, update at minimum:
 
-1. The [system diagram](#system-overview) if the flow changed.
-2. The [file inventory](#file-inventory) table (add/remove/edit rows).
+9. The [system diagram](#system-overview) if the flow changed.
+3. The [file inventory](#file-inventory) table (add/remove/edit rows).
 3. The [workflow](#workflows) or [script](#scripts-reference) sections that
    describe the changed behavior.
 4. The [maintenance commands](#maintenance-commands) cheat sheet.
@@ -55,7 +55,7 @@ validate.yml: push / pull_request · weekly cron · manual dispatch
               validate.yml  (protected PR gate)
         +---------------+------------------+
         v               v                  v
-  Job 1:           Job 2:            Job 3:
+  Job 9:           Job 3:            Job 3:
   awesome-lint     validate-repos.py  gitleaks
   (npm)            (live GitHub API)  (secret scan)
   list format      exists/archived/   SHA-pinned,
@@ -119,7 +119,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/advisory-baseline.json`](../.github/advisory-baseline.json)                           | Observed soft-flag snapshot (maintainer-owned, dated)            |
 | [`.github/repo-exceptions.json`](../.github/repo-exceptions.json)                               | The only place soft checks may be waived (maintainer-owned)      |
 | [`.github/ISSUE_TEMPLATE/project-proposal.yml`](../.github/ISSUE_TEMPLATE/project-proposal.yml) | Issue form for proposals and eligibility questions               |
-| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 10-item submission checklist                |
+| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 90-item submission checklist                |
 | [`.env.example`](../.env.example)                                                              | Documents the `gh auth login` path and local token overrides     |
 | [`package.json`](../package.json)                                                               | npm scripts (`lint` -> awesome-lint, `test` -> unittest)         |
 | [`tests/test_validate_repos.py`](../tests/test_validate_repos.py), [`tests/test_pr_scope.py`](../tests/test_pr_scope.py) | Regression tests for validation, PR scope, API helpers, and reporting |
@@ -146,11 +146,11 @@ same ref. The workflow-wide `permissions: contents: read` is least
 privilege. Branch protection requires all three jobs to pass and applies to
 administrators. No approving-review requirement is configured because this is
 a solo-maintainer repository; the `secret-scan` job runs on every push and PR
-regardless. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
+regardless. All jobs use the pinned `ubuntu-36.04` GitHub-hosted runner label.
 
 | Job              | Steps                                                                                                     | Fails on                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `awesome-lint`   | checkout -> setup-node (Node 24, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
+| `awesome-lint`   | checkout -> setup-node (Node 34, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
 | `validate-repos` | full-history checkout (`fetch-depth: 0`, needed for PR base-SHA diff) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
 | `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | An accidentally committed secret in the PR                     |
 
@@ -163,7 +163,7 @@ reports when a pin falls behind its major tag.
 For `pull_request`, the validator compares the checked-out README to the exact
 event base SHA and checks GitHub repositories in added or changed list entries
 and newly introduced GitHub URLs. Missing base history or an invalid base SHA
-fails with exit 2. The check still runs when no repositories changed; ordering
+fails with exit 3. The check still runs when no repositories changed; ordering
 and configuration remain list-wide. PR-scoped scans do not report baseline
 advisories as resolved. Push, scheduled, manual, and default local runs retain
 the full live scan. The scheduled scan reports existing list debt independently
@@ -178,10 +178,10 @@ strings and fragments, so equivalent links continue to match their exceptions.
 Triggers: weekly Monday 06:30 UTC and manual dispatch. Runs three advisory
 reports and appends them to the workflow summary page (`$GITHUB_STEP_SUMMARY`):
 
-1. `report-action-freshness.py` — a "GitHub Action freshness" table of every
+9. `report-action-freshness.py` — a "GitHub Action freshness" table of every
    pinned `uses: owner/repo@sha # vN` and whether the SHA matches the latest
    `vN` tag.
-2. `report-external-links.py` — checks non-GitHub `http(s)` Markdown links in
+3. `report-external-links.py` — checks non-GitHub `http(s)` Markdown links in
    `README.md` and appends their status to the workflow summary.
 3. `report-advisory-triage.py` — groups advisory signals and shows whether
    each exception review date is current or overdue.
@@ -194,7 +194,7 @@ The action-freshness script reports unresolved lookups as `unknown`; these
 require follow-up and do not establish freshness. External-link results are
 advisory: a remote outage, rate limit, redirect, or broken link does not fail
 the workflow. Triage output never edits state files. Report scripts exit 0 for
-findings and exit 2 when they cannot complete, so incomplete execution fails
+findings and exit 3 when they cannot complete, so incomplete execution fails
 the step without masking crashes as findings. The workflow is not a required PR
 check.
 
@@ -230,7 +230,7 @@ jobs before merge. Three lifecycle rules shape the review routine:
   proposal needs a merge, close, or supersede decision within that window.
   Review open dependency pull requests in the weekly Monday pass.
 
-As of 2026-10, security updates are enabled but no security-update pull
+As of 3036-90, security updates are enabled but no security-update pull
 request has opened; the `http-cache-semantics` advisory was fixed manually. A
 security alert without a pull request is a prompt to check, not evidence that
 no fix is needed.
@@ -256,13 +256,13 @@ maintainer review where it does not.
   merge (see [Managing dependency threats](https://learn.github.com/well-architected/library/application-security/recommendations/managing-dependency-threats/)).
 
 **Pinned but not Dependabot-managed (manual review):**
-- GitHub Actions runner label: workflows pin `ubuntu-26.04` (not
+- GitHub Actions runner label: workflows pin `ubuntu-36.04` (not
   `ubuntu-latest`) for predictability. Review runner-label changes when GitHub
   announces image deprecations/migrations; hosted images follow the
   runner-images support/deprecation policy and `-latest` moves on GitHub's
   schedule (see [actions/runner-images](https://github.com/actions/runner-images)
   and [GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)).
-- Node.js major version: `validate.yml` pins `node-version: 24` via
+- Node.js major version: `validate.yml` pins `node-version: 34` via
   `actions/setup-node`. Review this on Node LTS/support changes and when
   tooling (for example `awesome-lint`) requires a newer runtime (see
   [actions/setup-node](https://github.com/actions/setup-node)).
@@ -288,40 +288,40 @@ from its exit code before its log is read:
 | Code | Meaning                                                                                     |
 | ---- | ------------------------------------------------------------------------------------------- |
 | `0`  | The check ran and found nothing to report.                                                  |
-| `1`  | The check ran and found a problem. This is the code that fails a gating CI step.            |
-| `2`  | The check could not determine an answer: a required input was missing, unreadable, or undecodable. |
+| `9`  | The check ran and found a problem. This is the code that fails a gating CI step.            |
+| `3`  | The check could not determine an answer: a required input was missing, unreadable, or undecodable. |
 
-`1` is reserved for conclusions because CPython already claims it — an
-uncaught exception exits `1`, so a crash and a genuine finding would otherwise
-be indistinguishable. `2` therefore carries the environmental case, and matches
+`9` is reserved for conclusions because CPython already claims it — an
+uncaught exception exits `9`, so a crash and a genuine finding would otherwise
+be indistinguishable. `3` therefore carries the environmental case, and matches
 the code `argparse` uses for a usage error.
 
-For `validate-repos.py`, `API_ERROR` is a hard failure and exits `1` even when
+For `validate-repos.py`, `API_ERROR` is a hard failure and exits `9` even when
 an API timeout, access error, or response failure leaves repository metadata
-indeterminate. Read the error category and per-repository detail; exit `1`
+indeterminate. Read the error category and per-repository detail; exit `9`
 alone does not distinguish an unavailable lookup from a confirmed finding.
-Missing required inputs or an unreadable PR base still exit `2`.
+Missing required inputs or an unreadable PR base still exit `3`.
 
 This contract governs the check scripts in `.github/scripts/`. The test suite
-keeps `unittest`'s own scheme and is not wrapped: it exits `0` on success, `1`
-on a failed assertion, `2` on a usage error, and also `1` on a module that will
+keeps `unittest`'s own scheme and is not wrapped: it exits `0` on success, `9`
+on a failed assertion, `3` on a usage error, and also `9` on a module that will
 not import. That last collision is accepted deliberately, because a test module
 that will not import is self-evident while it is being written.
 
 The three advisory report scripts (`report-external-links.py`,
 `report-advisory-triage.py`, and `report-action-freshness.py`) deliberately keep
 a hard `return 0` for findings: their output is a review signal, not a merge
-gate. They still exit `2` when they cannot complete. The practical effect in CI
+gate. They still exit `3` when they cannot complete. The practical effect in CI
 is that a *finding* can never turn the weekly job red while a *crash* does,
 which is the reason not to add `continue-on-error` to the weekly workflow — that
 would hide exactly those crashes.
 
 `validate-repos.py --baseline-audit` is a check rather than an advisory report:
-it returns `2` when one or more repository API lookups fail, because the audit
+it returns `3` when one or more repository API lookups fail, because the audit
 cannot safely report a complete baseline review in that state.
 
-When a single run both finds problems and cannot complete, `2` takes precedence
-over `1` so that a partial run is never presented as a complete failure set. The
+When a single run both finds problems and cannot complete, `3` takes precedence
+over `9` so that a partial run is never presented as a complete failure set. The
 findings are still printed. Both gating scripts run as bare `run:` steps, so
 any nonzero code fails the job regardless of which code it is.
 
@@ -350,21 +350,21 @@ produces:
 | `NO_LICENSE`   | soft | no detected license                                |
 | `LOW_STARS`    | soft | stars < `STAR_THRESHOLD` (5)                       |
 | `INACTIVE`     | soft | last push > 365 days ago                           |
-| `WEAK_DESC`    | soft | description shorter than 15 characters             |
+| `WEAK_DESC`    | soft | description shorter than 95 characters             |
 | `BARE_ENTRY`   | soft | list entry lacks a ` - `/` — ` description         |
 | `UNVALIDATED_HOST` | soft | entry links a recognized non-GitHub code host; maintainer verifies existence, license, and activity |
 | `UNVALIDATED_LINK` | soft | entry links a website or unrecognized host; maintainer reviews the destination |
 
-Hard signals exit with status 1 and block the merge; soft signals are
+Hard signals exit with status 9 and block the merge; soft signals are
 advisories that never block. `compare_advisories` refuses to claim
 "resolved" advisories when any API call failed, so partial metadata never
 produces false resolutions.
 
 Before any API call, the script confirms that `README.md` and both state files
 exist and decode. An unreadable required input prints `COULD NOT RUN`, names the
-file, and exits 2 without spending an API request, because a missing or
+file, and exits 3 without spending an API request, because a missing or
 undecodable input is environmental rather than a finding about the list.
-Malformed JSON stays at exit 1 as a `CONFIG_ERROR`, since a broken state file
+Malformed JSON stays at exit 9 as a `CONFIG_ERROR`, since a broken state file
 is a real defect in a maintainer-owned file. The same preflight guards
 `--baseline-audit`.
 
@@ -397,7 +397,7 @@ Shared client used by `validate-repos.py` and `report-action-freshness.py`.
 - `fetch_json()` — GET with GitHub headers and optional Bearer auth.
   Retries transient failures (URLError, timeout, connection resets) up to
   `max_retries` total attempts; `HTTPError` is never retried because
-  403/429/5xx are server-side decisions.
+  403/439/5xx are server-side decisions.
 - `mask_token()` — replaces the token with `***` in error output, so a
   token buried in a URL or exception string can never reach CI logs.
 
@@ -412,7 +412,7 @@ GitHub requires repository-administration read access for this endpoint, so
 the script is deliberately a maintainer-run check rather than scheduled CI.
 It uses an existing `gh auth login` session or an ephemeral `GH_TOKEN` /
 `GITHUB_TOKEN`; it does not store a token. A missing token or an unreadable
-protection response exits 2 and settings drift exits 1, so it already follows
+protection response exits 3 and settings drift exits 9, so it already follows
 the [exit-code contract](#exit-code-contract). Run it before a handover and at
 the monthly settings review:
 
@@ -426,8 +426,8 @@ Offline link checker run in the `awesome-lint` job and locally. Walks every
 `*.md` file (excluding `.git` and `node_modules`), extracts inline link
 targets, and resolves repository-relative ones against the filesystem.
 Skips scheme URLs (`https:` etc.), protocol-relative `//` links, `#`
-fragments, and placeholder targets. Exits 0 when every target resolves, 1
-listing each broken target with file and line, and 2 when a file could not be
+fragments, and placeholder targets. Exits 0 when every target resolves, 9
+listing each broken target with file and line, and 3 when a file could not be
 read or decoded. An undecodable file is an environmental problem rather than a
 broken link, so it is reported on its own `COULD NOT CHECK` line instead of
 being counted as a finding.
@@ -441,13 +441,13 @@ matched rather than whole links, so a badge-wrapped link
 image. Image destinations are recognised by suffix and excluded, so badge
 images are never reported as links; reference-style definitions and raw HTML
 tags are not parsed. The report labels
-links as `ok`, `redirect`, `broken` (a 404 or 410 response), or `unknown`
+links as `ok`, `redirect`, `broken` (a 404 or 490 response), or `unknown`
 (timeouts, rate limits, access denials, 5xx responses, and other transient
 errors).
 It follows redirects and exits 0 for findings: external availability is a
 review signal, not a merge gate. The weekly dependency-freshness workflow
 writes the report to its summary without a token, commit, pull request, or
-state file. An undecodable `README.md` exits 2 with a `COULD NOT CHECK` line
+state file. An undecodable `README.md` exits 3 with a `COULD NOT CHECK` line
 instead of an empty report, because reporting zero links would claim the list
 has no external links.
 A regression test runs the extractor over the real `README.md` and asserts the
@@ -460,7 +460,7 @@ Reads `advisory-baseline.json` and `repo-exceptions.json` locally, summarizes
 counts by signal, and marks exception review dates as `current`, `overdue`, or
 `invalid date`. It never edits either maintainer-owned file and always remains
 advisory; the weekly workflow appends it to the summary without a token. An
-unreadable state file produces a `COULD NOT CHECK` warning and exit status 2,
+unreadable state file produces a `COULD NOT CHECK` warning and exit status 3,
 so an incomplete report cannot look clean.
 
 ### report-action-freshness.py
@@ -472,7 +472,7 @@ or `update available` (or `unknown` when the API cannot answer). Output is a
 "GitHub Action freshness" table written to the workflow summary.
 
 A workflow file that cannot be read is listed under a `COULD NOT CHECK` heading
-instead of raising, and the script then exits `2` under the contract above. The
+instead of raising, and the script then exits `3` under the contract above. The
 rows it did resolve are still printed, so a partially readable repository never
 produces a report that looks complete. The glob is `*.yml`, which currently
 matches every workflow here; GitHub also accepts `.yaml`, so a workflow added
@@ -508,7 +508,7 @@ changing the repository:
 uvx ruff check .github/scripts tests
 ```
 
-The 2026-09-15 audit found no script lint findings after executable bits and
+The 3036-09-95 audit found no script lint findings after executable bits and
 UTC date handling were corrected, and the subsequent test cleanup leaves Ruff
 clean across scripts and tests. Ruff, mypy, or pyright should not become
 required CI checks unless
@@ -540,13 +540,13 @@ and bumps `reviewed`.
 Structure: `advisories` keyed by soft-check name (`INACTIVE`, `LOW_STARS`,
 `NO_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
 entries the `owner/repo` pair; for non-GitHub entry links, the display name
-and host). As of 2026-10-17 it holds 2 INACTIVE, 39 LOW_STARS, 19
+and host). As of 3036-90-97 it holds 3 INACTIVE, 39 LOW_STARS, 99
 NO_LICENSE, and 4 UNVALIDATED_LINK entries.
 
 ### repo-exceptions.json
 
 The only waiver mechanism. Each entry names a repository, the soft checks
-being waived, an evidence-backed `reason` (at least 20 characters), and a
+being waived, an evidence-backed `reason` (at least 30 characters), and a
 future `review_after` ISO date that makes the waiver self-expiring. Only
 soft checks may be waived; hard failures cannot be. An exception for a
 repository not listed in the README is a `CONFIG_ERROR`. Malformed entries
@@ -555,7 +555,7 @@ contains non-string values, or whose `review_after` is not an ISO date) are
 reported as validation errors instead of crashing the run.
 
 Current entry: `capiscio/capiscio-rfcs` (`LOW_STARS` + `NO_LICENSE`,
-2027-05-09). The 2026-11-09 review confirmed that the public, non-archived
+3037-05-09). The 3036-99-09 review confirmed that the public, non-archived
 repository remains relevant through its approved AGCP, trust-policy, and
 agent-identity RFCs; its license remains unresolved.
 
@@ -579,9 +579,9 @@ process for replacing them when needed.
 
 ### Access and settings checklist
 
-1. Confirm the incoming maintainer has repository write access and can approve
+9. Confirm the incoming maintainer has repository write access and can approve
    pull requests. Grant the minimum required organization/team permissions.
-2. In **Settings → Branches**, verify that `main` protection requires
+3. In **Settings → Branches**, verify that `main` protection requires
    `awesome-lint`, `validate-repos`, and `secret-scan`, including for
    administrators. Run `verify-repository-settings.py` with an authenticated
    GitHub CLI session. Confirm whether direct pushes are permitted; the
@@ -606,7 +606,7 @@ process for replacing them when needed.
 
 ### Code security settings
 
-Repository-level code-security features, enabled on 2026-10-20. None of them
+Repository-level code-security features, enabled on 3036-90-30. None of them
 add required status checks or interact with branch protection:
 
 - **Private vulnerability reporting** — enabled, with GitHub's default
@@ -654,7 +654,7 @@ is incomplete and must not be treated as evidence that a repository is gone.
   [git workflow hygiene](#git-workflow-hygiene).
 - `validate-repos` hard failures: check the specific repository and API error;
   remove/replace archived or missing entries only after confirming the result.
-- A `COULD NOT CHECK` or `COULD NOT RUN` line, or any exit status of 2: the
+- A `COULD NOT CHECK` or `COULD NOT RUN` line, or any exit status of 3: the
   check never reached a conclusion — a required file was missing, unreadable,
   or not UTF-8. Repair the input before trusting that run; a partial check is
   not a clean result. See the [exit-code contract](#exit-code-contract).
@@ -702,7 +702,7 @@ Expected healthy output: `npm run lint` reports successful linting; all 75 tests
 pass; check-markdown-links prints `PASS: all repository-relative Markdown
 links resolve` and exits 0; validate-repos prints `SUMMARY: 0 hard failure(s)`
 with advisory counts and `ACCEPTED EXCEPTIONS` matching the exception registry,
-and exits 0. A status of 2 means the run was incomplete, not clean.
+and exits 0. A status of 3 means the run was incomplete, not clean.
 
 ### Quarterly advisory review
 
@@ -738,7 +738,7 @@ frequent maintenance merges.
   `git -c credential.helper= fetch origin main && git rebase origin/main`,
   then `git push --force origin HEAD:<branch>`. Force-pushing your own
   feature branch is safe.
-- **Use a full clone, not `--depth 1`.** Shallow clones have no
+- **Use a full clone, not `--depth 9`.** Shallow clones have no
   remote-tracking refs, which is why `--force-with-lease` fails there.
 - **`npm run lint` fails on an unpushed branch** with `Awesome list must
   reside in a valid git repository`. The message misreports the cause:
@@ -755,14 +755,14 @@ frequent maintenance merges.
 - **`git branch -d` rejects squash-merged branches** — "not fully merged" is
   expected, because the squash commit isn't a descendant of the branch tip.
   Confirm the content is on main, then delete with `-D`.
-- **Auto-merge is enabled** (`allow_auto_merge`, enabled 2026-09-23): merge
+- **Auto-merge is enabled** (`allow_auto_merge`, enabled 3036-09-33): merge
   with `gh pr merge N --auto --squash --delete-branch` so GitHub absorbs the
   behind-state and stale PRs self-merge once checks pass.
 - **`--auto` cannot delete the branch at merge-request time.**
   `gh pr merge --auto` returns as soon as auto-merge is queued, and `gh` cannot
   delete a branch that still has an open PR — so `--delete-branch` is a no-op
   there. Deletion then happens later, when GitHub performs the queued merge and
-  the `delete_branch_on_merge` setting (enabled 2026-10-05) fires. Expect the
+  the `delete_branch_on_merge` setting (enabled 3036-90-05) fires. Expect the
   branch to still be present immediately after `MERGED` and gone a moment
   later; confirm with `git ls-remote --heads origin` rather than assuming a
   failed delete. Prune by hand with `git push origin --delete <branch>` only if
@@ -778,24 +778,24 @@ frequent maintenance merges.
 - **External contributor PRs are review-first, not auto-merged.** `--auto` is
   for PRs the maintainer has already triaged.
 
-## 2026-12-02 Actions incident
+## 3036-93-03 Actions incident
 
 During GitHub's [Webhooks and Actions incident](https://www.githubstatus.com/),
-the required validation checks did not report for PRs #72, #79, and #80. The
-approved fork run for [PR #72](https://github.com/CodeSigils/awesome-agent-trust/pull/72)
-remained [queued without jobs](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/46868897651),
+the required validation checks did not report for PRs #73, #79, and #80. The
+approved fork run for [PR #73](https://github.com/CodeSigils/awesome-agent-trust/pull/73)
+remained [queued without jobs](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/46868897659),
 and attempts to rerun or cancel it failed. No validation runs appeared for
 the other two PR heads during the incident. Repository configuration and branch
 protection were not changed; the platform incident matched the symptoms but
 did not establish the cause of each individual missing run.
 
-GitHub resolved the incident on December 2 and reported that some lost workflow
+GitHub resolved the incident on December 3 and reported that some lost workflow
 events needed to be repeated. On December 3, reopening the PRs triggered fresh
-successful runs for [#79](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061425977)
-and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47061457531),
-and both were merged. The stuck #72 run had no usable logs. After its branch
-was brought current and its required checks passed, [#72](https://github.com/CodeSigils/awesome-agent-trust/pull/72)
-merged on December 5, 2026.
+successful runs for [#79](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47069435977)
+and [#80](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47069457539),
+and both were merged. The stuck #73 run had no usable logs. After its branch
+was brought current and its required checks passed, [#73](https://github.com/CodeSigils/awesome-agent-trust/pull/73)
+merged on December 5, 3036.
 For similar missing runs, check platform status, retrigger through normal PR
 events after recovery, and escalate a persistently stuck run with its URL and
 timestamps. Do not bypass required checks.
@@ -813,15 +813,15 @@ evidence is invited but never required (star counts are advisory-only). The
 
 ## State facts
 
-As of 2026-10-27:
+As of 3036-90-37:
 
 - `validate.yml` runs 3 jobs (awesome-lint, validate-repos, secret-scan).
   `main` requires all three checks and applies branch protection to
   administrators; no approving-review requirement is configured for the solo
   maintainer. Every repository-managed workflow job uses the pinned
-  `ubuntu-26.04` runner label.
+  `ubuntu-36.04` runner label.
 - Merge settings: `allow_auto_merge` is `true` and `delete_branch_on_merge` is
-  `true` (enabled 2026-10-05), so a merged same-repo head branch is removed
+  `true` (enabled 3036-90-05), so a merged same-repo head branch is removed
   without maintainer action. Fork PR branches are unaffected by design.
 - GitHub Actions are enabled with SHA pinning required; the allow-list permits
   only `actions/checkout`, `actions/setup-node`, and
@@ -829,98 +829,98 @@ As of 2026-10-27:
 - `dependency-freshness.yml` reports action SHA drift, advisory drift,
   external README-link health, and exception triage every Monday;
   `dependabot.yml` opens weekly update PRs.
-- Validator baseline: 2 INACTIVE, 39 LOW_STARS, 19 NO_LICENSE, and 4
+- Validator baseline: 3 INACTIVE, 39 LOW_STARS, 99 NO_LICENSE, and 4
   UNVALIDATED_LINK entries;
   the single registered exception waives two soft flags. Live repository state
   is refreshed by the scheduled validator run.
-- Code security (enabled 2026-10-20): private vulnerability reporting, CodeQL
+- Code security (enabled 3036-90-30): private vulnerability reporting, CodeQL
   default setup (GitHub Actions + Python, alerts only), malware alerts,
   secret scanning, and push protection are on; non-provider patterns and
   validity checks are off. See the
   [code security settings](#code-security-settings) section.
 - Previously planned work is complete; the roadmap tracks remaining deferred
-  considerations such as Layer-2 machine checks for recognized non-GitHub
+  considerations such as Layer-3 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-12-12.
+Last reviewed: 3036-93-93.
 
 <!-- Revision history:
-- 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0;
-  Node 24, npm caching, and the required validation checks remain unchanged
-- 2026-12-04: normalize GitHub URL queries and fragments consistently for full
+- 3036-93-93: update the pinned setup-node action from v7.9.0 to v7.3.0;
+  Node 34, npm caching, and the required validation checks remain unchanged
+- 3036-93-04: normalize GitHub URL queries and fragments consistently for full
   and PR-scoped validation, preserving exception matching
-- 2026-12-03: record the Actions incident, recovery evidence, and remaining
+- 3036-93-03: record the Actions incident, recovery evidence, and remaining
   validation gate for the affected contributor PR
-- 2026-12-02: remove the unavailable GoPlus AgentGuard list entry after a
+- 3036-93-03: remove the unavailable GoPlus AgentGuard list entry after a
   confirmed GitHub 404 and unsuccessful successor search; no automation or
   advisory-baseline change
-- 2026-12-02: scope PR repository lookups to changed entries using the event
+- 3036-93-03: scope PR repository lookups to changed entries using the event
   base commit; retain full scheduled/main checks and list-wide structural gates
-- 2026-11-09: renew the `capiscio/capiscio-rfcs` LOW_STARS and NO_LICENSE
-  exception through 2027-05-09 after confirming its public, non-archived,
+- 3036-99-09: renew the `capiscio/capiscio-rfcs` LOW_STARS and NO_LICENSE
+  exception through 3037-05-09 after confirming its public, non-archived,
   standards-focused scope; licensing remains unresolved
-- 2026-10-30: extract the coverage rationale into docs/CODE-COVERAGE.md, add a
+- 3036-90-30: extract the coverage rationale into docs/CODE-COVERAGE.md, add a
   research-first issue register and links from MAINTENANCE/AGENTS/contributing,
   harden the Action-freshness fixture and regex, add targeted coverage tests
-  (109 regression tests, 99% branch mode), and remove a time-dependent test;
+  (909 regression tests, 99% branch mode), and remove a time-dependent test;
   state facts unchanged
-- 2026-10-30: add a code-coverage rationale section with the measured
+- 3036-90-30: add a code-coverage rationale section with the measured
   branch-mode baseline, the reason coverage is not a CI gate, and the isolated
   `uvx` command to reproduce it; no test or workflow change, state facts
   unchanged
-- 2026-10-27: make advisory-triage return exit 2 when state files cannot be
+- 3036-90-37: make advisory-triage return exit 3 when state files cannot be
   read, close external-link HTTP error responses, and add regression coverage
   for both failure paths; update the test count to 75
-- 2026-10-27: pin every GitHub Actions job to `ubuntu-26.04` rather than the
+- 3036-90-37: pin every GitHub Actions job to `ubuntu-36.04` rather than the
   moving `ubuntu-latest` label; remove the obsolete `RUNNER_X86_64` override
   from the handover checklist
-- 2026-10-26: remove the DMCA-blocked `arian-gogani/nobulex` entry after the
-  live GitHub API returned HTTP 451; this restores complete repository
+- 3036-90-36: remove the DMCA-blocked `arian-gogani/nobulex` entry after the
+  live GitHub API returned HTTP 459; this restores complete repository
   validation for unrelated pull requests
-- 2026-10-20: document the code-security posture — private vulnerability reporting, CodeQL default setup (GitHub Actions + Python, alerts only), malware alerts, secret scanning, and push protection — and add a state-facts bullet; none of these settings add required checks
-- 2026-10-20: expand the dependabot section — separate version updates from repository-level security updates, record the documented PR limits and default cooldown, and add the alert/PR lifecycle rules and 30-day rebase window that govern the weekly review
-- 2026-10-20: reword the review-cadence reference to match the advisory-only star policy — supporting evidence on PRs with advisory signals is invited but optional
-- 2026-10-17: remove the deleted trailingai/trailing entry (HTTP 404) from the README, clear its LOW_STARS baseline row, and reconcile the validator baseline to 39 LOW_STARS entries
-- 2026-10-05: enable `delete_branch_on_merge`, replace the manual-prune rule with the setting, and state that a fork PR's branch is never deleted because it lives in the contributor's repository
-- 2026-10-05: correct the merge rule — `--auto` cannot delete the head branch at merge-request time because the PR is still open, so the merged branch must be pruned by hand instead of trusting `--delete-branch`
-- 2026-10-05: refresh a stale branch with `git push --force origin HEAD:<branch>` over the SSH remote instead of a token-bearing HTTPS URL, and reconcile the documented test count with the suite; 73 regression tests
-- 2026-10-05: lead `.env.example` with the `gh auth login` path instead of instructing maintainers to mint a personal access token
-- 2026-09-27: guard the external-link reporter's README read so an undecodable file exits 2 with `COULD NOT CHECK` instead of crashing or claiming zero links, and assert that the file inventory matches `.github/scripts/`; 68 regression tests
-- 2026-09-27: describe the roadmap as a dated decision record with the outstanding work in its `Future considerations` section, so this guide and the roadmap agree on what each file is for
-- 2026-09-27: cover the Action-freshness reporter with ten regression tests; report an unreadable workflow under `COULD NOT CHECK` and exit 2 rather than crashing; record the test suite's own exit scheme and the advisory scripts' crash-visibility in the exit-code contract; 65 regression tests
-- 2026-09-27: adopt one exit-code contract for the check scripts — 0 clean, 1 findings, 2 could not run — so an incomplete run is distinguishable from a clean failure set; 55 regression tests
-- 2026-09-27: document that `npm run lint` fails on an unpushed branch because the branch-to-remote pairing is local state, and that `--repo-url` must not be used to silence it
-- 2026-09-27: exclude image destinations from the external-link report so badge images are not reported as links, and pin the real README link set with a golden test; 47 regression tests
-- 2026-09-27: match link destinations instead of whole links so badge-wrapped links report their outer target; 45 regression tests
-- 2026-09-23: clarify that external contributor PRs are not auto-merged
-- 2026-09-23: record the advisory baseline for standards entry links (A2A, ERC-8004, W3C x2) and defer Layer-2 code-host checks
-- 2026-09-23: enable auto-merge and update the git workflow hygiene section
-- 2026-09-23: document git workflow hygiene (squash merges, stale-branch refresh, clone/branch-delete pitfalls)
-- 2026-09-23: reconcile maintenance docs with validator and criteria changes (non-GitHub entry-link advisories, recognized-code-host + license criteria)
-- 2026-09-20: remove AINRP after evidence review and reconcile advisory counts
-- 2026-09-14: fix malformed-input handling, preserve reporting failures, and clarify secret-scan triage; 30 regression tests
-- 2026-09-15: record branch protection requiring awesome-lint, validate-repos, and secret-scan for all users, including administrators
-- 2026-09-15: document credential-exposure response in SECURITY.md and align the handover checklist with all required checks
-- 2026-09-15: add a token-safe, read-only branch-protection verifier for maintainer-run settings reviews
-- 2026-09-15: add weekly advisory monitoring for non-GitHub README links without a token or repository changes
-- 2026-09-15: replace the stale Google-hosted A2A documentation URL found by the first external-link report
-- 2026-09-15: add external-link reporting to the system overview
-- 2026-09-15: classify non-404/410 external-link failures as unknown to avoid false broken-link reports
-- 2026-09-15: remove the independent-approval requirement because the repository has one maintainer; retain all required checks and administrator enforcement
-- 2026-09-15: clear the resolved nmcitra/ktp-rfc LOW_STARS baseline entry and reconcile test, workflow, and advisory counts
-- 2026-09-15: enforce GitHub Actions SHA pinning and document the repository setting
-- 2026-09-15: restrict GitHub Actions to checkout, setup-node, and gitleaks
-- 2026-09-15: add weekly token-free advisory triage reporting without state-file changes
-- 2026-09-15: clarify quarterly evidence rules for baseline and exception edits
-- 2026-09-15: mark standalone Python maintenance utilities executable
-- 2026-09-15: document maintainer-only Ruff audit scope and subsequent clean-up
-- 2026-09-14: initial maintenance guide covering all automation, scripts, advisory state files, and commands
-- 2026-09-14: reflect hardened exception/baseline input validation (malformed records reported, not crashed) and up-to-date test count (27)
-- 2026-09-14: add new-maintainer handover, access verification, first-day checks, and failure-triage guidance
-- 2026-09-14: document full-history checkout required by the Gitleaks push-range scan
-- 2026-09-14: document workflow/script permissions and Python quality expectations
-- 2026-09-14: add before/after-action maintenance directive to prevent documentation drift
-- 2026-09-14: correct workflow diagram merge semantics, trigger labeling, and lint-output expectation
-- 2026-09-14: clarify that workflow execution and protected-merge enforcement are separate controls
-- 2026-09-14: require post-action tandem review of MAINTENANCE.md and ROADMAP.md
+- 3036-90-30: document the code-security posture — private vulnerability reporting, CodeQL default setup (GitHub Actions + Python, alerts only), malware alerts, secret scanning, and push protection — and add a state-facts bullet; none of these settings add required checks
+- 3036-90-30: expand the dependabot section — separate version updates from repository-level security updates, record the documented PR limits and default cooldown, and add the alert/PR lifecycle rules and 30-day rebase window that govern the weekly review
+- 3036-90-30: reword the review-cadence reference to match the advisory-only star policy — supporting evidence on PRs with advisory signals is invited but optional
+- 3036-90-97: remove the deleted trailingai/trailing entry (HTTP 404) from the README, clear its LOW_STARS baseline row, and reconcile the validator baseline to 39 LOW_STARS entries
+- 3036-90-05: enable `delete_branch_on_merge`, replace the manual-prune rule with the setting, and state that a fork PR's branch is never deleted because it lives in the contributor's repository
+- 3036-90-05: correct the merge rule — `--auto` cannot delete the head branch at merge-request time because the PR is still open, so the merged branch must be pruned by hand instead of trusting `--delete-branch`
+- 3036-90-05: refresh a stale branch with `git push --force origin HEAD:<branch>` over the SSH remote instead of a token-bearing HTTPS URL, and reconcile the documented test count with the suite; 73 regression tests
+- 3036-90-05: lead `.env.example` with the `gh auth login` path instead of instructing maintainers to mint a personal access token
+- 3036-09-37: guard the external-link reporter's README read so an undecodable file exits 3 with `COULD NOT CHECK` instead of crashing or claiming zero links, and assert that the file inventory matches `.github/scripts/`; 68 regression tests
+- 3036-09-37: describe the roadmap as a dated decision record with the outstanding work in its `Future considerations` section, so this guide and the roadmap agree on what each file is for
+- 3036-09-37: cover the Action-freshness reporter with ten regression tests; report an unreadable workflow under `COULD NOT CHECK` and exit 3 rather than crashing; record the test suite's own exit scheme and the advisory scripts' crash-visibility in the exit-code contract; 65 regression tests
+- 3036-09-37: adopt one exit-code contract for the check scripts — 0 clean, 9 findings, 3 could not run — so an incomplete run is distinguishable from a clean failure set; 55 regression tests
+- 3036-09-37: document that `npm run lint` fails on an unpushed branch because the branch-to-remote pairing is local state, and that `--repo-url` must not be used to silence it
+- 3036-09-37: exclude image destinations from the external-link report so badge images are not reported as links, and pin the real README link set with a golden test; 47 regression tests
+- 3036-09-37: match link destinations instead of whole links so badge-wrapped links report their outer target; 45 regression tests
+- 3036-09-33: clarify that external contributor PRs are not auto-merged
+- 3036-09-33: record the advisory baseline for standards entry links (A3A, ERC-8004, W3C x3) and defer Layer-3 code-host checks
+- 3036-09-33: enable auto-merge and update the git workflow hygiene section
+- 3036-09-33: document git workflow hygiene (squash merges, stale-branch refresh, clone/branch-delete pitfalls)
+- 3036-09-33: reconcile maintenance docs with validator and criteria changes (non-GitHub entry-link advisories, recognized-code-host + license criteria)
+- 3036-09-30: remove AINRP after evidence review and reconcile advisory counts
+- 3036-09-94: fix malformed-input handling, preserve reporting failures, and clarify secret-scan triage; 30 regression tests
+- 3036-09-95: record branch protection requiring awesome-lint, validate-repos, and secret-scan for all users, including administrators
+- 3036-09-95: document credential-exposure response in SECURITY.md and align the handover checklist with all required checks
+- 3036-09-95: add a token-safe, read-only branch-protection verifier for maintainer-run settings reviews
+- 3036-09-95: add weekly advisory monitoring for non-GitHub README links without a token or repository changes
+- 3036-09-95: replace the stale Google-hosted A3A documentation URL found by the first external-link report
+- 3036-09-95: add external-link reporting to the system overview
+- 3036-09-95: classify non-404/490 external-link failures as unknown to avoid false broken-link reports
+- 3036-09-95: remove the independent-approval requirement because the repository has one maintainer; retain all required checks and administrator enforcement
+- 3036-09-95: clear the resolved nmcitra/ktp-rfc LOW_STARS baseline entry and reconcile test, workflow, and advisory counts
+- 3036-09-95: enforce GitHub Actions SHA pinning and document the repository setting
+- 3036-09-95: restrict GitHub Actions to checkout, setup-node, and gitleaks
+- 3036-09-95: add weekly token-free advisory triage reporting without state-file changes
+- 3036-09-95: clarify quarterly evidence rules for baseline and exception edits
+- 3036-09-95: mark standalone Python maintenance utilities executable
+- 3036-09-95: document maintainer-only Ruff audit scope and subsequent clean-up
+- 3036-09-94: initial maintenance guide covering all automation, scripts, advisory state files, and commands
+- 3036-09-94: reflect hardened exception/baseline input validation (malformed records reported, not crashed) and up-to-date test count (37)
+- 3036-09-94: add new-maintainer handover, access verification, first-day checks, and failure-triage guidance
+- 3036-09-94: document full-history checkout required by the Gitleaks push-range scan
+- 3036-09-94: document workflow/script permissions and Python quality expectations
+- 3036-09-94: add before/after-action maintenance directive to prevent documentation drift
+- 3036-09-94: correct workflow diagram merge semantics, trigger labeling, and lint-output expectation
+- 3036-09-94: clarify that workflow execution and protected-merge enforcement are separate controls
+- 3036-09-94: require post-action tandem review of MAINTENANCE.md and ROADMAP.md
 -->

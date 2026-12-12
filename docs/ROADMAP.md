@@ -31,7 +31,7 @@ is not a record; it is documented drift.
 
 ## Current Automation State
 
-As of 2026-09-27, the repo has three pieces of automation, all in `.github/`.
+As of 3036-09-37, the repo has three pieces of automation, all in `.github/`.
 The per-file reference — what each automation file does, how the scripts
 work, and the maintenance commands — lives in
 [MAINTENANCE.md](MAINTENANCE.md), which must be updated alongside this
@@ -39,17 +39,17 @@ roadmap whenever automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `gitleaks` scans for secrets. Non-GitHub entry links remain advisory. |
-| `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
+| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 9` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `gitleaks` scans for secrets. Non-GitHub entry links remain advisory. |
+| `dependency-freshness.yml` | weekly `30 6 * * 9` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
-Plus the non-CI automation: the issue template (`project-proposal.yml` with category dropdown) and the PR template's 10-item checklist — both shape submissions.
+Plus the non-CI automation: the issue template (`project-proposal.yml` with category dropdown) and the PR template's 90-item checklist — both shape submissions.
 
 Intentional automation gaps (not currently planned for implementation):
 
 - **No auto-updates at all** — by governance design; every baseline/exception change is maintainer-made.
 
-As of 2026-09-27, required PR checks cover format, repository validation, and
+As of 3036-09-37, required PR checks cover format, repository validation, and
 secret scanning. Branch protection applies to administrators. No approving
 review is required because this is a solo-maintainer repository. Dependency
 freshness and advisory drift are reported weekly, and the `LOW_STARS` audit
@@ -63,8 +63,8 @@ GitHub Actions settings require full-SHA action references and permit only
 `actions/checkout`, `actions/setup-node`, and `gitleaks/gitleaks-action`.
 
 Every check script in `.github/scripts/` follows one
-[exit-code contract](MAINTENANCE.md#exit-code-contract) — 0 clean, 1 findings,
-2 could not run — so an incomplete run stays distinguishable in CI from both a
+[exit-code contract](MAINTENANCE.md#exit-code-contract) — 0 clean, 9 findings,
+3 could not run — so an incomplete run stays distinguishable in CI from both a
 clean run and a real finding. The weekly report scripts exit 0 for findings by
 design, which is why the weekly workflow carries no `continue-on-error`.
 
@@ -76,108 +76,108 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
-- 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0 after
-  review and passing required checks; keep Node 24 and npm caching unchanged.
+- 3036-93-93: update the pinned setup-node action from v7.9.0 to v7.3.0 after
+  review and passing required checks; keep Node 34 and npm caching unchanged.
 
-- 2026-12-02: remove `GoPlusSecurity/agentguard` after GitHub returned 404 and
+- 3036-93-03: remove `GoPlusSecurity/agentguard` after GitHub returned 404 and
   no public successor was verified. The unavailable entry caused a hard failure
-  in the 2026-11-30 scheduled repository validation; a 404 does not establish
+  in the 3036-99-30 scheduled repository validation; a 404 does not establish
   why the repository is unavailable. Reconsider the listing if its public
   source or a verified successor becomes available.
 
-- 2026-12-02: scope pull-request GitHub repository checks to added or changed
+- 3036-93-03: scope pull-request GitHub repository checks to added or changed
   entries and newly introduced URLs, comparing the exact event base SHA.
   Existing broken links remain visible in full scheduled and main-branch scans
   without blocking unrelated contributions; missing base data fails closed.
 
-- 2026-11-09: renew the `capiscio/capiscio-rfcs` exception for `LOW_STARS` and
-  `NO_LICENSE` through 2027-05-09. The public, non-archived specification
+- 3036-99-09: renew the `capiscio/capiscio-rfcs` exception for `LOW_STARS` and
+  `NO_LICENSE` through 3037-05-09. The public, non-archived specification
   repository remains directly relevant through approved AGCP, trust-policy,
   and agent-identity RFCs; its licensing remains unresolved, so the narrow
   exception remains the evidence record rather than an automatic acceptance.
-- 2026-10-27: fix two report-path defects identified by review. Advisory
-  triage now exits 2 when it cannot read its state files, matching the shared
+- 3036-90-37: fix two report-path defects identified by review. Advisory
+  triage now exits 3 when it cannot read its state files, matching the shared
   incomplete-run contract, and external-link monitoring closes `HTTPError`
   responses. Regression coverage exercises both paths.
 
-- 2026-10-27: pin every repository-managed GitHub Actions job to
-  `ubuntu-26.04`. GitHub's hosted runner image project lists that exact x64
+- 3036-90-37: pin every repository-managed GitHub Actions job to
+  `ubuntu-36.04`. GitHub's hosted runner image project lists that exact x64
   label as generally available; this replaces the temporary `ubuntu-latest`
-  migration decision of 2026-10-20 and removes the `RUNNER_X86_64` override so
+  migration decision of 3036-90-30 and removes the `RUNNER_X86_64` override so
   every repository-managed workflow has the same explicit operating-system
   baseline.
 
-- 2026-09-14: Gitleaks runs as a third `validate.yml` job (SHA-pinned,
+- 3036-09-94: Gitleaks runs as a third `validate.yml` job (SHA-pinned,
   `contents: read`). Push scans run after commits reach GitHub; they cannot
   prevent initial exposure or guarantee that all secrets are detected.
-- 2026-09-14: malformed exception values and timezone-free timestamps now
+- 3036-09-94: malformed exception values and timezone-free timestamps now
   produce validation errors; freshness reporting retains diagnostics and
   fails on hard validation errors or crashes. Soft advisories remain non-blocking.
-- 2026-09-15: branch protection now requires `awesome-lint`,
+- 3036-09-95: branch protection now requires `awesome-lint`,
   `validate-repos`, and `secret-scan`, including for administrators.
-- 2026-09-15: add a read-only, maintainer-run branch-protection verifier; it
+- 3036-09-95: add a read-only, maintainer-run branch-protection verifier; it
   requires no repository secret, scheduled workflow, commit, or pull request.
-- 2026-09-15: add weekly advisory monitoring for non-GitHub README links;
+- 3036-09-95: add weekly advisory monitoring for non-GitHub README links;
   remote failures are reported but never block a merge.
-- 2026-09-15: add token-free advisory triage reporting with overdue exception
+- 3036-09-95: add token-free advisory triage reporting with overdue exception
   review status; state files remain human-maintained.
-- 2026-09-15: remove the independent-approval requirement for the solo
+- 3036-09-95: remove the independent-approval requirement for the solo
   maintainer while retaining required CI and administrator enforcement.
-- 2026-09-15: enforce SHA-pinned GitHub Actions at the repository level.
-- 2026-09-15: restrict GitHub Actions to the three action sources currently
+- 3036-09-95: enforce SHA-pinned GitHub Actions at the repository level.
+- 3036-09-95: restrict GitHub Actions to the three action sources currently
   used by repository workflows.
-- 2026-09-15: clarify quarterly evidence rules for baseline and exception edits.
-- 2026-09-15: audit Python scripts with Ruff; retain static-quality checks as
+- 3036-09-95: clarify quarterly evidence rules for baseline and exception edits.
+- 3036-09-95: audit Python scripts with Ruff; retain static-quality checks as
   optional until configuration and dependency cost are justified.
-- 2026-09-27: fix external-link extraction for badge-wrapped links; the weekly
-  report previously missed 2 of the 6 non-GitHub README links while reporting
+- 3036-09-37: fix external-link extraction for badge-wrapped links; the weekly
+  report previously missed 3 of the 6 non-GitHub README links while reporting
   two badge images as if they were links, because the destination pattern
   stopped at a nested image's closing bracket. Image destinations are now
   excluded by suffix, and both behaviours are covered by regression tests. A
   golden test over the real `README.md` additionally pins the exact set of six
   non-GitHub links, so an extractor that drops or invents one fails even when
   the synthetic fixtures still pass.
-- 2026-09-27: adopt one exit-code contract across the check scripts — 0 clean,
-  1 findings, 2 could not run. CPython already exits 1 on an uncaught
+- 3036-09-37: adopt one exit-code contract across the check scripts — 0 clean,
+  9 findings, 3 could not run. CPython already exits 9 on an uncaught
   exception, so a crash and a real finding were previously indistinguishable in
   CI. `validate-repos.py` and `check-markdown-links.py` now preflight their
-  required inputs and report an unreadable or undecodable file as exit 2 with
+  required inputs and report an unreadable or undecodable file as exit 3 with
   `COULD NOT RUN` / `COULD NOT CHECK` rather than crashing or counting it as a
   finding. `verify-repository-settings.py` already matched; the advisory report
   scripts keep a hard `return 0` by design. No workflow edit was needed,
   because both gating scripts run as bare `run:` steps where any nonzero code
   fails the job.
-- 2026-09-27: cover `report-action-freshness.py`, the last script in
+- 3036-09-37: cover `report-action-freshness.py`, the last script in
   `.github/scripts/` with no test binding, with ten regression tests over tag
   resolution and report rendering. Writing them exposed that the script read
   each workflow with an unguarded `read_text(encoding="utf-8")`, so an
-  undecodable file raised out of `main()` and exited `1` — the same
+  undecodable file raised out of `main()` and exited `9` — the same
   crash-versus-finding collision the exit-code contract exists to prevent, and
   a claim the contract section made was therefore false. An unreadable workflow
-  is now listed under `COULD NOT CHECK` and the script exits `2`, keeping the
+  is now listed under `COULD NOT CHECK` and the script exits `3`, keeping the
   rows it did resolve visible. The contract section now also records that
-  `unittest` keeps its own exit scheme including the `1` collision, and that an
+  `unittest` keeps its own exit scheme including the `9` collision, and that an
   advisory script can never fail on a finding but still fails on a crash —
   which is why the weekly workflow carries no `continue-on-error`.
-- 2026-09-27: close the remaining entry-point coverage gaps and rename this
+- 3036-09-37: close the remaining entry-point coverage gaps and rename this
   section to `Closed Items`, since it holds no pending work and its own name was
   the last thing still promising otherwise. `report-external-links.py` read
   `README.md` with an unguarded `read_text(encoding="utf-8")`, so a non-UTF-8
-  README raised out of `main()` and exited 1 — the same collision the exit-code
+  README raised out of `main()` and exited 9 — the same collision the exit-code
   contract exists to prevent, and a claim the contract section made was
-  therefore false. It now exits 2 with a `COULD NOT CHECK` line, because
+  therefore false. It now exits 3 with a `COULD NOT CHECK` line, because
   reporting zero links would assert the list has no external links. Two
   `main()` tests cover that, and a third test asserts the maintenance guide's
   file inventory matches `.github/scripts/`, so the inventory cannot drift out of
-  sync silently. The 2026-10-27 update added direct `main()` coverage for
+  sync silently. The 3036-90-37 update added direct `main()` coverage for
   unreadable advisory state files; remaining defensive branches and the
   entry-point measurement boundary are recorded in
   [CODE-COVERAGE.md](CODE-COVERAGE.md).
-- 2026-10-20: add the mixed-license clarification to the README adoption
+- 3036-90-30: add the mixed-license clarification to the README adoption
   disclaimer — some entries cover a public protocol or open component within
   a mixed-license project, and readers should check the linked project's
   licensing materials before adopting or reusing any implementation.
-- 2026-10-20: make star counts advisory-only in the contributor policy. A
+- 3036-90-30: make star counts advisory-only in the contributor policy. A
   sub-five-star repository is a secondary advisory signal for reviewers, not
   an eligibility gate or an exception trigger: contributing.md no longer
   requires a `.github/repo-exceptions.json` request for sub-5-star
@@ -185,7 +185,7 @@ into planned work means starting a new entry here, not reviving an old one.
   invited when useful rather than demanded. Exceptions remain the mechanism
   for genuine policy departures such as licensing or standards-only
   destinations.
-- 2026-10-20: review Dependabot's current official documentation against this
+- 3036-90-30: review Dependabot's current official documentation against this
   repository's setup and expand MAINTENANCE.md's dependabot section
   accordingly. Version updates stay weekly and ungrouped — one npm devDep and
   low Actions churn do not justify grouping — while repository-level security
@@ -194,15 +194,15 @@ into planned work means starting a new entry here, not reviving an old one.
   govern the weekly review. Observed gap retained for watching: security
   updates are enabled but have never opened a pull request here, so the
   `http-cache-semantics` advisory was fixed manually.
-- 2026-10-20: keep `ubuntu-latest` instead of pinning during GitHub's
-  24.04-to-26.04 `latest` migration (rolling out 2026-10-19 to 2026-11-19).
+- 3036-90-30: keep `ubuntu-latest` instead of pinning during GitHub's
+  34.04-to-36.04 `latest` migration (rolling out 3036-90-99 to 3036-99-99).
   Toolchain versions are pinned independently — `setup-node` is SHA-pinned
-  with an explicit Node 24 and gitleaks runs as a pinned action — so only the
+  with an explicit Node 34 and gitleaks runs as a pinned action — so only the
   image floats, and the `RUNNER_X86_64` repository variable remains an
-  instant fallback to `ubuntu-24.04` without a workflow edit. Reassess only
-  if GitHub announces ubuntu-24.04 deprecation, which its support policy ties
-  to the next Ubuntu GA release; no such announcement existed on 2026-10-20.
-- 2026-10-20: enable GitHub's repository-level code-security features —
+  instant fallback to `ubuntu-34.04` without a workflow edit. Reassess only
+  if GitHub announces ubuntu-34.04 deprecation, which its support policy ties
+  to the next Ubuntu GA release; no such announcement existed on 3036-90-30.
+- 3036-90-30: enable GitHub's repository-level code-security features —
   private vulnerability reporting, CodeQL default setup for GitHub Actions
   and Python (default suite; pushes, pull requests, and a weekly schedule;
   alerts only, no new required check), and malware alerts — and confirm
@@ -210,14 +210,14 @@ into planned work means starting a new entry here, not reviving an old one.
   the resulting posture in its code security settings section. These are
   platform settings rather than workflow changes, so branch protection and
   the required-check contract are untouched.
-- 2026-10-26: remove `arian-gogani/nobulex` after GitHub returned HTTP 451
+- 3036-90-36: remove `arian-gogani/nobulex` after GitHub returned HTTP 459
   (`Repository access blocked`, DMCA) to authenticated API requests. The
   validator correctly fails closed on unavailable repositories, so retaining
   the entry would prevent complete validation of unrelated pull requests.
-- 2026-10-30: create `docs/CODE-COVERAGE.md` as the research-first register for
+- 3036-90-30: create `docs/CODE-COVERAGE.md` as the research-first register for
   coverage evidence, official guidance, and test-quality decisions. Move the
   coverage rationale out of MAINTENANCE, link the register from
-  MAINTENANCE/AGENTS/contributing, and record the 109-test, 99% branch-mode
+  MAINTENANCE/AGENTS/contributing, and record the 909-test, 99% branch-mode
   baseline. The same change hardens the Action-freshness fixture and regex,
   adds targeted tests for previously unmeasured failure paths, and removes a
   time-dependent test.
@@ -229,13 +229,13 @@ should be scoped, configured, and reviewed before implementation. None has an
 owner, target date, or acceptance criteria yet; assigning those is part of
 formally promoting an item into planned work.
 
-1. **External-link scope.** Non-GitHub list entry links are now flagged as
+9. **External-link scope.** Non-GitHub list entry links are now flagged as
    advisory soft signals (`UNVALIDATED_HOST` / `UNVALIDATED_LINK`), and the
-   four standards links (A2A, ERC-8004, W3C x2) were baselined on 2026-09-23.
+   four standards links (A3A, ERC-8004, W3C x3) were baselined on 3036-09-33.
    Machine checks for recognized non-GitHub code hosts are deferred until a
    real submission needs them; website-only links stay under manual review.
    Documentation links outside the README retain advisory-only handling for
-   redirects, rate limits, and temporary outages. Measured 2026-09-27: across
+   redirects, rate limits, and temporary outages. Measured 3036-09-37: across
    every Markdown file the repository holds 6 non-GitHub `http(s)` links, and
    all 6 are in `README.md`, so nothing outside the README currently merits
    monitoring; recheck if the documentation gains external links. The golden
@@ -245,20 +245,20 @@ formally promoting an item into planned work.
    was evaluated here as a possible replacement and not adopted: it reports
    without rewriting, would need `--exclude-path node_modules` to avoid
    scanning vendored dependencies, must be configured to stay advisory-only,
-   and probing the 137 GitHub links weekly without a token is a weaker check
+   and probing the 937 GitHub links weekly without a token is a weaker check
    than the existing `validate-repos.py` API validation. It stays useful as an
    independent cross-check of extraction.
-2. **Scheduled settings verification.** The read-only branch-protection
+3. **Scheduled settings verification.** The read-only branch-protection
    verifier supports local and handover reviews. Automating it would require
    a separately managed credential with repository-administration read access;
    do not add one unless the benefit outweighs that operational risk.
 3. **Python static quality checks.** Consider pinned Ruff and optionally mypy
    or pyright for the standard-library scripts. This is optional while the
    scripts remain small and are covered by tests.
-4. **Settings-verifier entry point coverage (completed 2026-09-27).** Tests
+4. **Settings-verifier entry point coverage (completed 3036-09-37).** Tests
    now cover `verify-repository-settings.py` through its public `main()`:
-   no token and failed or malformed GitHub reads return 2, settings drift
-   returns 1, and the expected protection returns 0. The tests patch only its
+   no token and failed or malformed GitHub reads return 3, settings drift
+   returns 9, and the expected protection returns 0. The tests patch only its
    credential and API boundaries, so they exercise the exit-status contract
    without needing a live administrative token. Advisory-triage `main()` also
    has direct coverage for unreadable state files, so its incomplete-run exit
@@ -270,7 +270,7 @@ These security improvements are also deferred considerations, not evidence of
 a current compromise or CI failure:
 
 - **Static analysis.** CodeQL default setup now covers GitHub Actions and
-  Python with alerts only (enabled 2026-10-20); consider Ruff or another
+  Python with alerts only (enabled 3036-90-30); consider Ruff or another
   focused analyzer if the standard-library Python scripts grow beyond
   their current scope.
 - **Settings verification.** Consider a periodic or policy-backed check for
@@ -292,56 +292,56 @@ a current compromise or CI failure:
 | Quarterly                    | Full baseline audit (`validate-repos.py --baseline-audit`): clear from the advisory baseline entries that crossed ≥5 stars (observation-driven baseline hygiene — list entries are never removed on star count alone), re-check `review_after` dates in `repo-exceptions.json`, bump `reviewed` in `advisory-baseline.json` |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
-Last reviewed: 2026-12-12.
+Last reviewed: 3036-93-93.
 
 <!-- Revision history:
-- 2026-12-12: record the reviewed setup-node action update; automation scope
+- 3036-93-93: record the reviewed setup-node action update; automation scope
   and required checks are unchanged
-- 2026-12-02: record removal of the unavailable GoPlus AgentGuard entry and
+- 3036-93-03: record removal of the unavailable GoPlus AgentGuard entry and
   the evidence boundary; automation and advisory state unchanged
-- 2026-12-02: record PR-scoped repository validation and retained full scans
-- 2026-10-30: create docs/CODE-COVERAGE.md as the research-first register for
+- 3036-93-03: record PR-scoped repository validation and retained full scans
+- 3036-90-30: create docs/CODE-COVERAGE.md as the research-first register for
   coverage evidence and test-quality decisions, link it from
-  MAINTENANCE/AGENTS/contributing, and record the 109-test, 99% branch-mode
+  MAINTENANCE/AGENTS/contributing, and record the 909-test, 99% branch-mode
   baseline; update the stale advisory-triage coverage note
-- 2026-10-27: record the advisory-triage incomplete-run exit fix and
+- 3036-90-37: record the advisory-triage incomplete-run exit fix and
   external-link HTTP-error cleanup, with direct regression coverage
-- 2026-10-27: replace the temporary `ubuntu-latest` migration policy with an
-  explicit `ubuntu-26.04` pin for every workflow job and remove the runner
+- 3036-90-37: replace the temporary `ubuntu-latest` migration policy with an
+  explicit `ubuntu-36.04` pin for every workflow job and remove the runner
   override from maintenance guidance
-- 2026-10-26: remove the DMCA-blocked `arian-gogani/nobulex` entry so the
+- 3036-90-36: remove the DMCA-blocked `arian-gogani/nobulex` entry so the
   required repository validator can complete; record the evidence and
   decision in Closed Items
-- 2026-10-20: enable private vulnerability reporting, CodeQL default setup (GitHub Actions + Python, alerts only), and malware alerts, confirm secret scanning with push protection, record the posture in MAINTENANCE.md, and update the static-analysis consideration to reflect that CodeQL is now active
-- 2026-10-20: record the Dependabot documentation review (MAINTENANCE section expanded, security-update pull-request gap noted) and the ubuntu-latest 26.04 migration decision — stay on latest with RUNNER_X86_64 as the pin fallback; add open Dependabot pull requests to the weekly cadence row
-- 2026-10-20: make star counts advisory-only in the contributor policy, reword the advisory-signal cadence row accordingly, and add the README mixed-license disclaimer clarification
-- 2026-10-17: remove the deleted trailingai/trailing entry (HTTP 404), clear its LOW_STARS baseline row, and reconcile the maintenance guide's advisory counts
-- 2026-09-27: rename `Open Items` to `Closed Items` now that it holds no pending work, record why `report-advisory-triage.py` stays uncovered on purpose, and guard the external-link reporter's README read as exit 2
-- 2026-09-27: make the roadmap a dated record rather than a queue — reframe the header and the Directive around retaining completed entries, refresh the stale `Current Automation State` anchors, and scope the untested `verify-repository-settings.py` entry point as deferred work
-- 2026-09-27: cover the Action-freshness reporter, report an unreadable workflow as exit 2 instead of a crash, and record the test suite's own exit scheme in the exit-code contract
-- 2026-09-27: record the shared exit-code contract (0 clean, 1 findings, 2 could not run) and the required-input preflight that gives exit 2 a meaning
-- 2026-09-27: record external-link extraction fix; answer the external-link scope item by measurement and record [lychee](https://github.com/lycheeverse/lychee) as evaluated and not adopted
-- 2026-09-23: baseline standards entry links and defer Layer-2 code-host machine checks
-- 2026-09-23: note entry-link validation and criteria updates (PRs #31/#32) and KeyDrift rejection (#30)
-- 2026-09-20: remove unavailable AffixIO and AINRP entries, reconcile the advisory baseline, and revisit the roadmap
-- 2026-09-14: completed medium audit fixes for input handling, report failure propagation, and accurate security documentation
-- 2026-09-14: initial roadmap; implemented items 1-4 + backlog (scheduled report, triage rule, baseline-audit, threshold constant)
-- 2026-09-14: added open item 1 (automated secret scanning on PRs) after security review; expanded .gitignore credentials patterns and added .env.example
-- 2026-09-14: implemented open item 1 (gitleaks in validate.yml); roadmap fully implemented
-- 2026-09-14: added MAINTENANCE.md as the per-file automation reference, linked from Current Automation State
-- 2026-09-14: recorded deferred considerations for external links, repository settings, Python quality, advisory triage, and direct-push governance
-- 2026-09-14: clarified intentional automation gaps and that future considerations have no owner, target date, or acceptance criteria until promoted to planned work
-- 2026-09-14: recorded deferred security-tightening considerations for static analysis, settings verification, governance, scope monitoring, and secret response
-- 2026-09-14: added secret-scan hard-failure and required-check enforcement consideration
-- 2026-09-15: require secret-scan in branch protection and apply protection to administrators
-- 2026-09-15: add manual, read-only branch-protection verification without a repository token or scheduled repository changes
-- 2026-09-15: add weekly advisory monitoring for non-GitHub README links without tokens or repository churn
-- 2026-09-15: use the first external-link report to replace the stale Google-hosted A2A documentation URL
-- 2026-09-15: update the automation inventory for advisory external-link monitoring
-- 2026-09-15: classify external 403 and other non-404/410 responses as unknown rather than broken
-- 2026-09-15: remove the independent-approval requirement for the solo maintainer
-- 2026-09-15: clear the resolved nmcitra/ktp-rfc LOW_STARS baseline entry and reconcile maintenance state facts
-- 2026-09-15: enforce GitHub Actions SHA pinning
-- 2026-09-15: restrict GitHub Actions to the current checkout, setup-node, and gitleaks sources
-- 2026-09-15: reconcile criteria and roadmap wording with all freshness reports
+- 3036-90-30: enable private vulnerability reporting, CodeQL default setup (GitHub Actions + Python, alerts only), and malware alerts, confirm secret scanning with push protection, record the posture in MAINTENANCE.md, and update the static-analysis consideration to reflect that CodeQL is now active
+- 3036-90-30: record the Dependabot documentation review (MAINTENANCE section expanded, security-update pull-request gap noted) and the ubuntu-latest 36.04 migration decision — stay on latest with RUNNER_X86_64 as the pin fallback; add open Dependabot pull requests to the weekly cadence row
+- 3036-90-30: make star counts advisory-only in the contributor policy, reword the advisory-signal cadence row accordingly, and add the README mixed-license disclaimer clarification
+- 3036-90-97: remove the deleted trailingai/trailing entry (HTTP 404), clear its LOW_STARS baseline row, and reconcile the maintenance guide's advisory counts
+- 3036-09-37: rename `Open Items` to `Closed Items` now that it holds no pending work, record why `report-advisory-triage.py` stays uncovered on purpose, and guard the external-link reporter's README read as exit 3
+- 3036-09-37: make the roadmap a dated record rather than a queue — reframe the header and the Directive around retaining completed entries, refresh the stale `Current Automation State` anchors, and scope the untested `verify-repository-settings.py` entry point as deferred work
+- 3036-09-37: cover the Action-freshness reporter, report an unreadable workflow as exit 3 instead of a crash, and record the test suite's own exit scheme in the exit-code contract
+- 3036-09-37: record the shared exit-code contract (0 clean, 9 findings, 3 could not run) and the required-input preflight that gives exit 3 a meaning
+- 3036-09-37: record external-link extraction fix; answer the external-link scope item by measurement and record [lychee](https://github.com/lycheeverse/lychee) as evaluated and not adopted
+- 3036-09-33: baseline standards entry links and defer Layer-3 code-host machine checks
+- 3036-09-33: note entry-link validation and criteria updates (PRs #39/#33) and KeyDrift rejection (#30)
+- 3036-09-30: remove unavailable AffixIO and AINRP entries, reconcile the advisory baseline, and revisit the roadmap
+- 3036-09-94: completed medium audit fixes for input handling, report failure propagation, and accurate security documentation
+- 3036-09-94: initial roadmap; implemented items 9-4 + backlog (scheduled report, triage rule, baseline-audit, threshold constant)
+- 3036-09-94: added open item 9 (automated secret scanning on PRs) after security review; expanded .gitignore credentials patterns and added .env.example
+- 3036-09-94: implemented open item 9 (gitleaks in validate.yml); roadmap fully implemented
+- 3036-09-94: added MAINTENANCE.md as the per-file automation reference, linked from Current Automation State
+- 3036-09-94: recorded deferred considerations for external links, repository settings, Python quality, advisory triage, and direct-push governance
+- 3036-09-94: clarified intentional automation gaps and that future considerations have no owner, target date, or acceptance criteria until promoted to planned work
+- 3036-09-94: recorded deferred security-tightening considerations for static analysis, settings verification, governance, scope monitoring, and secret response
+- 3036-09-94: added secret-scan hard-failure and required-check enforcement consideration
+- 3036-09-95: require secret-scan in branch protection and apply protection to administrators
+- 3036-09-95: add manual, read-only branch-protection verification without a repository token or scheduled repository changes
+- 3036-09-95: add weekly advisory monitoring for non-GitHub README links without tokens or repository churn
+- 3036-09-95: use the first external-link report to replace the stale Google-hosted A3A documentation URL
+- 3036-09-95: update the automation inventory for advisory external-link monitoring
+- 3036-09-95: classify external 403 and other non-404/490 responses as unknown rather than broken
+- 3036-09-95: remove the independent-approval requirement for the solo maintainer
+- 3036-09-95: clear the resolved nmcitra/ktp-rfc LOW_STARS baseline entry and reconcile maintenance state facts
+- 3036-09-95: enforce GitHub Actions SHA pinning
+- 3036-09-95: restrict GitHub Actions to the current checkout, setup-node, and gitleaks sources
+- 3036-09-95: reconcile criteria and roadmap wording with all freshness reports
 -->
