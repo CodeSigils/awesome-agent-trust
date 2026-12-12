@@ -126,6 +126,7 @@ Fine-grained authorization, delegation, and permission systems for agent tool ex
 - [Emilia Protocol](https://github.com/emiliaprotocol/emilia-protocol) - Offline-verifiable authorization-receipt protocol for controlling irreversible agent actions.
 - [grantex](https://github.com/mishrasanjeev/grantex) - Identity, authorization, and audit infrastructure for AI agents.
 - [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - Authorization gatekeeper for OpenClaw agents. Scoped grants, time-bound permissions, skill scanning.
+- [Openbuy](https://github.com/borjasolerme/Openbuy) - Merchant-side SDK that verifies a buying agent's signature, applies per-agent spending limits, asks the buyer for approval when needed, and signs a receipt for each payment.
 - [permguard](https://github.com/permguard/permguard) - Authorization engine for today's systems and tomorrow's agentic world.
 - [permitrail](https://github.com/chokonaira/permitrail) - Open-source permission and audit layer for AI agents that take real actions.
 - [Pi Permission System](https://github.com/MasuRii/pi-permission-system) - Permission enforcement extension for the Pi coding agent.
