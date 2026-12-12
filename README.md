@@ -199,6 +199,7 @@ Security toolkits, vulnerability scanning, skill vetting, and supply chain secur
 - [AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard) - Full-stack AI Red Teaming platform. Agent Security Scan, supply chain verification, and prompt security for AI ecosystems.
 - [awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) - Security testing toolkit for AI agents. Curated SecLists wordlists, injection payloads, and expert agents for authorized security testing.
 - [ClawGuard](https://github.com/NY1024/ClawGuard) - Comprehensive security toolkit for autonomous agents (OpenClaw, Claude Code, Cursor).
+- [ClawGuard (ApatheticMioz)](https://github.com/ApatheticMioz/clawguard) - Zero-dependency CLI that statically audits agent harness configs, MCP server definitions, and SKILL.md files on disk against 19 rules derived from 2026 incidents, with CI drift gating and SARIF output.
 - [clawguard (yourclaw)](https://github.com/yourclaw/clawguard) - Security scanning and trust registry for AI agent skills (Clawdbot, MoltBot, OpenClaw, ClawHub).
 - [hackagent](https://github.com/AISecurityLab/hackagent) - Open-source security toolkit to detect vulnerabilities in your AI agents.
 - [hackmyagent](https://github.com/opena2a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.
