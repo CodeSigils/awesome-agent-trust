@@ -23,8 +23,8 @@ def evaluate_protection(protection: dict[str, Any]) -> list[str]:
         found = ", ".join(sorted(str(context) for context in contexts)) if isinstance(contexts, list) else "invalid value"
         expected = ", ".join(sorted(REQUIRED_CHECKS))
         errors.append(f"required checks differ (expected: {expected}; found: {found})")
-    if not isinstance(checks, dict) or checks.get("strict") is not True:
-        errors.append("branch must be up to date before merging (strict status checks)")
+    if not isinstance(checks, dict) or checks.get("strict") is not False:
+        errors.append("required checks must not require up-to-date branches (strict status checks must be disabled)")
 
     admins = protection.get("enforce_admins", {})
     if not isinstance(admins, dict) or admins.get("enabled") is not True:
@@ -53,7 +53,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print("PASS: main protection requires awesome-lint, validate-repos, and secret-scan; administrators are included.")
+    print("PASS: main protection requires awesome-lint, validate-repos, and secret-scan (not strict/up-to-date); administrators are included.")
     return 0
 
 

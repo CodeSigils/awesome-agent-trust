@@ -404,9 +404,10 @@ Shared client used by `validate-repos.py` and `report-action-freshness.py`.
 ### verify-repository-settings.py
 
 Reads `main` branch protection and verifies that `awesome-lint`,
-`validate-repos`, and `secret-scan` are required, strict status checks are
-enabled, and protection applies to administrators. It never changes a
-repository setting, creates a commit, or opens a pull request.
+`validate-repos`, and `secret-scan` are required status checks, strict
+up-to-date-before-merge is disabled, and protection applies to administrators.
+It never changes a repository setting, creates a commit, or opens a pull
+request.
 
 GitHub requires repository-administration read access for this endpoint, so
 the script is deliberately a maintainer-run check rather than scheduled CI.
@@ -728,16 +729,19 @@ frequent maintenance merges.
   setting, so both paths end with one branch on the remote — see the `--auto`
   and fork caveats below for what the setting cannot reach.
 - **Start new branches from a synced main**: `git checkout main && git pull`
-  first. Any merge to main instantly makes other open PR branches go stale.
-- **Merge related PRs oldest-first**, then refresh the later branch. A PR
-  merged second always lands behind the first (branch protection requires
-  checks on the latest commit) — this is the "second PR goes stale" pattern.
-- **Refreshing a stale branch** (auto-merge is enabled for this repo; the
-  local recipe below covers fork PRs and cases where `--auto` was not set,
-  since `gh pr update-branch` / the update-branch API are unavailable):
+  first. A merge to main can leave other open PR branches behind (and
+  sometimes conflicting), even though strict up-to-date is disabled.
+- **Merge related PRs oldest-first**, and prefer ready contributor PRs before
+  routine Dependabot PRs when practical. This reduces avoidable BEHIND/conflict
+  churn and review disruption.
+- **Refreshing a stale/conflicting branch** (auto-merge is enabled for this
+  repo; the local recipe below covers fork PRs and cases where `--auto` was
+  not set, since `gh pr update-branch` / the update-branch API are unavailable
+  and `allow_update_branch` is false):
   `git -c credential.helper= fetch origin main && git rebase origin/main`,
   then `git push --force origin HEAD:<branch>`. Force-pushing your own
-  feature branch is safe.
+  feature branch is safe. Refresh when there is a conflict, when CI context
+  depends on latest `main`, or when an exact merge-result review is needed.
 - **Use a full clone, not `--depth 1`.** Shallow clones have no
   remote-tracking refs, which is why `--force-with-lease` fails there.
 - **`npm run lint` fails on an unpushed branch** with `Awesome list must
