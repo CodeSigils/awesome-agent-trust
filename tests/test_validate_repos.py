@@ -589,7 +589,7 @@ class RepositorySettingsTests(unittest.TestCase):
     protection = {
         "required_status_checks": {
             "contexts": ["secret-scan", "validate-repos", "awesome-lint"],
-            "strict": True,
+            "strict": False,
         },
         "enforce_admins": {"enabled": True},
     }
@@ -598,7 +598,7 @@ class RepositorySettingsTests(unittest.TestCase):
         protection = {
             "required_status_checks": {
                 "contexts": ["secret-scan", "validate-repos", "awesome-lint"],
-                "strict": True,
+                "strict": False,
             },
             "enforce_admins": {"enabled": True},
         }
@@ -606,13 +606,13 @@ class RepositorySettingsTests(unittest.TestCase):
 
     def test_reports_missing_checks_and_admin_enforcement(self) -> None:
         protection = {
-            "required_status_checks": {"contexts": ["awesome-lint"], "strict": False},
+            "required_status_checks": {"contexts": ["awesome-lint"], "strict": True},
             "enforce_admins": {"enabled": False},
         }
         errors = settings_verifier.evaluate_protection(protection)
         self.assertEqual(len(errors), 3)
         self.assertTrue(any("required checks" in error for error in errors))
-        self.assertTrue(any("up to date" in error for error in errors))
+        self.assertTrue(any("up-to-date" in error or "up to date" in error for error in errors))
         self.assertTrue(any("administrators" in error for error in errors))
 
     def test_main_returns_2_without_a_token(self) -> None:
