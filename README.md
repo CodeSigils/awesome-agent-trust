@@ -95,6 +95,7 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 - [Agent Role Contracts](https://github.com/suirindo/agent-role-contracts) - Offline validation of declared agent roles, task scopes, review separation, and handoffs before execution; does not grant execution authority or enforce runtime permissions.
 - [Agentic Trust Framework](https://github.com/massivescale-ai/agentic-trust-framework) - Open specification for Zero Trust governance of autonomous AI agents. Five core elements, four maturity levels.
 - [Agentoes](https://github.com/DAMONBLUE2021/Agentoes) - Enterprise AI trust platform for safe deployment and management of AI agents.
+- [AIGov Core](https://github.com/AIGovDev/aigov-core) - Self-hosted AGPL-3.0 runtime for policy-gated evidence admission and verification of exported audit records.
 - [Clyro](https://github.com/getclyro/clyro) - Governance platform that applies policies and controls to AI agent actions before execution.
 - [cordum](https://github.com/cordum-io/cordum) - Open agent control plane. Govern autonomous AI agents with pre-execution policy enforcement, approval gates, and audit.
 - [cullis](https://github.com/cullis-security/cullis) - Zero-trust governance for autonomous AI agents in regulated organizations. Self-hosted gateway with verified identity.
