@@ -108,6 +108,7 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 - [lunar.dev](https://github.com/TheLunarCompany/lunar) - Agent-native MCP Gateway for governance and security.
 - [pattern8](https://github.com/Aquifer-sea/pattern8) - AI Agent Governance Framework. Constrain how AI agents behave in your project. `pip install pattern8`.
 - [Preventra](https://github.com/Preventra/preventra) - Governance, trust, and identity for the agentic economy. Public infrastructure.
+- [Soloknuckle](https://github.com/z99wE/soloknuckle) - Local CLI and MCP server that checks staged AI-agent changes for leaked secrets, risky patterns, and missing quality gates, with an optional shell wrapper for policy-enforced command routing.
 - [superagentX](https://github.com/superagentxai/superagentx) - Policy-driven autonomous AI agents. Unified Control Plane with centralized tools, identity, and governance.
 - [veldt-kya](https://github.com/veldtlabs/veldt-kya) - KYA (Know Your Agents). Open-source trust, governance, and evidentiary assurance for autonomous systems.
 - [YYLO](https://github.com/yylo-dev/yylo) - Coding-agent orchestrator with isolated task worktrees, validation receipts, and guarded Git integration.
