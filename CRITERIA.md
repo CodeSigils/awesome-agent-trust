@@ -32,13 +32,13 @@ severity levels exist:
 | Level            | Trigger                                                                   | Effect                                                                         |
 | ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | **Hard failure** | Repository is missing, non-public or archived, or validation cannot complete reliably | CI fails — fix the entry or rerun after the infrastructure problem is resolved |
-| **Soft flag**    | Below star threshold, no detected license, inactive, or weak description  | Advisory signal for human review — never blocks a pull request                 |
+| **Soft flag**    | Below star threshold, missing or unidentified license, inactive, or weak description  | Advisory signal for human review — never blocks a pull request                 |
 
 | Gate                       | Threshold                                                                 | Severity                                                                       |
 | -------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Public repository          | GitHub returns 200 with public visibility and `private: false`             | **Hard failure**                                                               |
 | Not archived               | `archived: false` in API response                                         | **Hard failure**                                                               |
-| License detection          | GitHub detects a license, or a documented specification exception applies | Missing detection is advisory. Reviewers verify software licensing manually. |
+| License detection          | GitHub detects a license, or a documented specification exception applies | Missing or inconclusive detection is advisory. Reviewers verify software licensing manually. |
 | Star count                 | Below five stars                                                          | Advisory observation only. Never blocks inclusion or replaces reviewer judgment. |
 | Recent activity            | Repository push within the last 12 months                                 | Advisory soft flag; `pushed_at` is only a maintenance proxy                    |
 | Meaningful description     | ≥15 characters describing what it does                                    | Soft flag                                                                      |
@@ -55,6 +55,11 @@ also block validation. Confirm the repository's status before removing it.
 
 **License detection.** Reviewers [verify the license](#software-licensing)
 for every software entry, even when GitHub supplies a license label.
+A null or empty license object in GitHub metadata triggers
+`NO_LICENSE`. A populated object with a null, blank or `NOASSERTION` SPDX
+identifier triggers `UNKNOWN_LICENSE`. Both prompt manual review. If the
+populated object omits the identifier field or supplies an invalid type,
+validation reports an API error. This says nothing about eligibility.
 
 **Soft flags** do not block pull requests. They identify projects that may be
 early-stage, dormant, underspecified, or missing machine-detectable licensing.

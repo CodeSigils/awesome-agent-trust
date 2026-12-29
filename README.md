@@ -126,7 +126,7 @@ Fine-grained authorization, delegation, and permission systems for agent tool ex
 - [ampersona](https://github.com/joyshmitz/ampersona) - Rust platform for AI agent governance: identity (psychology, voice, capabilities) + authority (scoped actions, deny-by-default).
 - [Emilia Protocol](https://github.com/emiliaprotocol/emilia-protocol) - Offline-verifiable authorization-receipt protocol for controlling irreversible agent actions.
 - [grantex](https://github.com/mishrasanjeev/grantex) - Identity, authorization, and audit infrastructure for AI agents.
-- [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - Authorization gatekeeper for OpenClaw agents. Scoped grants, time-bound permissions, skill scanning.
+- [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - OpenClaw skill that describes scoped, time-limited permissions and includes scripts for scanning skills and exporting audit logs.
 - [Openbuy](https://github.com/borjasolerme/Openbuy) - Merchant-side SDK that verifies agent signatures, applies spending limits, supports buyer approval, and can issue signed payment receipts.
 - [permguard](https://github.com/permguard/permguard) - Authorization engine for today's systems and tomorrow's agentic world.
 - [permitrail](https://github.com/chokonaira/permitrail) - Open-source permission and audit layer for AI agents that take real actions.
@@ -207,7 +207,7 @@ Security toolkits, vulnerability scanning, skill vetting, and supply chain secur
 - [hackagent](https://github.com/AISecurityLab/hackagent) - Open-source security toolkit to detect vulnerabilities in your AI agents.
 - [hackmyagent](https://github.com/opena2a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.
 - [MindJack](https://github.com/7h30th3r0n3/MindJack) - Security toolkit that extracts agent memories and rewrites instructions. Red-teaming tool.
-- [ops0 CLI](https://github.com/ops0-ai/ops0-cli) - Cloud infrastructure-plan scanner and governance CLI for agent-generated infrastructure as code.
+- [ops0 CLI](https://github.com/ops0-ai/ops0-cli) - Sends infrastructure code to the ops0 service for validation and reports policy violations, security findings and cost estimates.
 - [SecOpsAgentKit](https://github.com/AgentSecOps/SecOpsAgentKit) - Security operations toolkit for AI coding agents. 25+ skills for vulnerability detection, container scanning.
 - [skillfortify](https://github.com/qualixar/skillfortify) - Security scanner for AI agent skills and plugins. Static analysis, supply chain vulnerability detection.
 
@@ -221,7 +221,7 @@ Curated registries, security-audited marketplaces, and vetted skill catalogs for
 - [AI Skill Store](https://github.com/aiskillstore/marketplace) - Marketplace of security-reviewed skills for Claude, Codex, and Claude Code.
 - [Awesome Claude (HeyClaude)](https://github.com/JSONbored/awesome-claude) - Curated registry and distribution surface for Claude and AI-workflow assets: agents, skills, MCP servers.
 - [awesome-agent-skills](https://github.com/linny006/awesome-agent-skills) - Curated, auto-updated awesome-list of vetted AI agent skills with quality ratings.
-- [Binance Skills Hub](https://github.com/binance/binance-skills-hub) - Open skills marketplace giving AI agents native access to crypto exchange capabilities through curated, verified skills.
+- [Binance Skills Hub](https://github.com/binance/binance-skills-hub) - Skill catalog with contribution rules for code and dependencies. Its MIT-licensed Binance CLI skill instructs agents to request confirmation before production transactions.
 - [Claude Code Plugins Plus](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) - Open-source marketplace. 425 plugins, 2,810 skills, 200 agents for Claude Code.
 - [Claude Code Skills](https://github.com/daymade/claude-code-skills) - Marketplace of Claude Code skills for development workflows.
 - [Mercury Agent Skills](https://github.com/cosmicstack-labs/mercury-agent-skills) - Curated registry of reusable agent skills for Mercury Agent, OpenClaw, and Hermes Agent.
@@ -238,8 +238,8 @@ Open standards and specifications, including work hosted by foundations and
 community-led efforts. Inclusion does not imply endorsement or foundation
 affiliation unless the entry explicitly says so.
 
-- [Agentic AI Foundation](https://github.com/api-evangelist/agentic-ai-foundation) - Independent API Evangelist index linking to profiles of foundation projects, schemas and authentication resources on APIs.io.
 - [CapiscIO RFCs](https://github.com/capiscio/capiscio-rfcs) - Request for Comments for CapiscIO protocols and standards. AGCP, trust policies, agent identity.
+- [Model Context Protocol Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) - Defines how MCP clients obtain and use access tokens to reach protected HTTP servers on behalf of resource owners.
 - [Trust Index Specification](https://github.com/agentnameservice/trust-index-spec) - Open specification for scoring AI agents from Transparency Log data as a five-dimension Trust Vector, a recommended delegation profile and named risk factors, delivered as a signed W3C Verifiable Credential.
 - [Universal Trust Adapter protocol](https://github.com/alicelabs-llc/universal-trust-adapter) - A public proposal for interoperable agent-trust credentials, pairing ATC v3 and UTS draft specifications with a documented 36-vector conformance corpus. The repository also contains implementation packages and separately licensed source-available product layers; this entry covers the protocol materials, not the repository's full licensing model.
 
@@ -259,7 +259,7 @@ Protocols for inter-agent communication, trust networks, and agent economies.
 - [ClawNet](https://github.com/hkgai-official/ClawNet) - Governed multi-agent social network. Every AI agent acts under human-granted identity and scoped authorization.
 - [dos-kernel](https://github.com/anthony-chaudhary/dos-kernel) - Catch AI agents when they lie about what they shipped. Verifies claims against git.
 - [EEP](https://github.com/eep-dev/EEP) - Open standard for push-based, verifiable communication between digital entities and agents.
-- [Fides Protocol](https://github.com/edwang2006/fides_protocol) - Trust layer for AI agents. Every tool call is intercepted, verified, and authorized.
+- [Fides Protocol](https://github.com/edwang2006/fides_protocol/tree/main/protocol) - Rust SDK for checking tool names and content against user-defined restrictions.
 - [Graphenium](https://github.com/lambda-alpha-labs/Graphenium) - Trust and verification layer for AI-generated code changes.
 - [HITL Protocol](https://github.com/rotorstar/hitl-protocol) - Human-in-the-Loop Protocol for autonomous agent services. Open standard (v0.8).
 - [Kinetic Trust Protocol](https://github.com/nmcitra/ktp-rfc) - Dynamic, physics-based authorization of autonomous agents.
@@ -284,7 +284,7 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 ## Related Awesome Lists
 
-- [Awesome A2A Agents](https://github.com/isekOS/awesome-a2a-agents) - Curated list of tools, frameworks, and projects built on the Agent-to-Agent (A2A) protocol.
+- [Awesome A2A Agents](https://github.com/isekOS/awesome-a2a-agents) - Historical collection of Agent2Agent (A2A) resources and agent projects grouped by framework.
 - [Awesome AI Agent Protocols](https://github.com/LineageLabs/awesome-ai-agent-protocols) - Protocols, tools, and services for the AI agent infrastructure stack.
 - [Awesome AI Agents Security](https://github.com/ProjectRecon/awesome-ai-agents-security) - Tools and resources for securing autonomous agents, including runtime protection, red-teaming, sandboxing, guardrails, and agent identity.
 - [Awesome Machine Economy](https://github.com/azeth-protocol/awesome-machine-economy) - The machine economy ecosystem — agent payments, commerce, and finance.
@@ -293,19 +293,36 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 ## Maintaining
 
-See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
-automated — every workflow, script, and advisory file, what it does and how it
-works, plus the maintenance commands.
+Use the [maintenance guide](docs/MAINTENANCE.md#workflows) for workflow details
+and the [review calendar](docs/ROADMAP.md#review-cadence) for maintainer tasks.
+For code growth, dependency costs and CodeQL timings, see the
+[engineering assessment](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md).
 
-Use Python 3.11 or newer. See the [test and coverage guide](docs/CODE-COVERAGE.md)
-for the regression suite and how to reproduce coverage measurements.
+The times below are scheduled start times in UTC.
 
-The validation workflow runs the first two checks below. On pull requests,
-live GitHub lookups cover added or changed entries and newly linked projects.
-Pushes to `main`, scheduled runs and manual validation scan the full list.
-The separate weekly or manual freshness workflow runs the last three reports.
-See the maintenance guide for authentication, interpretation and the complete
-set of checks.
+| Check                                                              | Schedule                                                             | What to review                                                                  |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Validation](.github/workflows/validate.yml)                       | Monday 06:17, pushes to `main`, PRs targeting `main` and manual runs | List format, tests, links, repository status, advisory changes and secret scans |
+| [Dependency freshness](.github/workflows/dependency-freshness.yml) | Monday 06:30 and manual runs                                         | Pinned Actions, external links, advisory counts and exception review dates      |
+| [Dependabot version updates](.github/dependabot.yml)               | Monday 06:00 for Actions and 06:15 for npm                           | Dependency update PRs                                                           |
+| CodeQL                                                             | Weekly, pushes and PRs to `main`                                     | Code scanning alerts                                                            |
+
+PR validation limits live GitHub lookups to added or changed entries and
+newly linked projects. Other validation runs scan the full list.
+[Check the run history](docs/MAINTENANCE.md#check-scheduled-runs) if a report is missing.
+
+Maintainers decide [eligibility](CRITERIA.md#quality-gates). Check the
+[register](docs/reviews/README.md#eligibility-register) for outstanding
+questions. When a maintainer replies or a license changes,
+[verify the affected release](docs/MAINTENANCE.md#recheck-replies-and-license-changes)
+and record the outcome. The weekly reports do not send contributor reminders.
+
+The [script inventory](docs/MAINTENANCE.md#file-inventory) covers six
+executable scripts and two helper modules. Use Python 3.11 or newer from the
+repository root. See the [command guide](docs/MAINTENANCE.md#maintenance-commands)
+for authentication and the [test guide](docs/CODE-COVERAGE.md) for coverage.
+
+These commands reproduce the two Python checks and three reports used by the workflows.
 
 ```bash
 python3 .github/scripts/check-markdown-links.py
@@ -315,8 +332,23 @@ python3 .github/scripts/report-external-links.py
 python3 .github/scripts/report-advisory-triage.py
 ```
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned maintenance work and the
-review cadence for the list and its validation tooling.
+Once a month, verify branch protection with an authenticated account that has
+repository administration read access. This check is read-only.
+
+```bash
+python3 .github/scripts/verify-repository-settings.py
+```
+
+For the [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review),
+also check which low-star entries have crossed the threshold or left the list.
+
+```bash
+python3 .github/scripts/validate-repos.py --baseline-audit
+```
+
+The commands import two helpers as needed. [`gh_api.py`](.github/scripts/gh_api.py)
+handles GitHub requests and [`pr_scope.py`](.github/scripts/pr_scope.py)
+selects changed repository links for PR validation.
 
 ## Contributing
 

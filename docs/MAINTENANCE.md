@@ -14,37 +14,17 @@ measured scripts change.
 
 ### Maintenance directive
 
-This guide MUST be revisited before and after every relevant repository
-action — including a merge, removal, baseline or exception edit, CI/workflow
-change, dependency change, policy adjustment, or maintainer handover. Each
-revisit must tighten the guide and prevent documented drift: correct stale
-facts, update affected diagrams/inventories/commands, record changed review
-dates, and add a revision-history entry. A change is not fully maintained
-until its implementation, roadmap status, and this guide agree.
+Review this guide and the [roadmap](ROADMAP.md#directive) before and after
+every relevant action, including merges, removals, policy or automation
+changes, registry edits and handovers. Review [coverage evidence](CODE-COVERAGE.md)
+when scripts or tests change. Correct drift in the same change.
 
-After each post-action revisit, the maintainer MUST read
-[ROADMAP.md](ROADMAP.md) in tandem with this guide, and
-[CODE-COVERAGE.md](CODE-COVERAGE.md) when tests or measured scripts changed.
-Reconcile these files: move completed considerations out of the deferred
-section, record new gaps or policy decisions in the roadmap, and ensure all
-revision histories and "as-of" facts describe the same repository state. Treat
-disagreement between the files as documentation drift to resolve before closing
-the action.
-
-This file MUST be updated whenever a roadmap item is completed, a new
-automation is added, or an existing one changes behavior. This is the
-documentation half of the roadmap's
-[Directive](ROADMAP.md#directive): a feature that is implemented but not
-reflected here is not documented.
-
-When a change lands, update at minimum:
-
-1. The [system diagram](#system-overview) if the flow changed.
-2. The [file inventory](#file-inventory) table (add/remove/edit rows).
-3. The [workflow](#workflows) or [script](#scripts-reference) sections that
-   describe the changed behavior.
-4. The [maintenance commands](#maintenance-commands) cheat sheet.
-5. Any "as of" dates or state facts, and the revision history at the bottom.
+Edit this guide when operations change. Update affected commands, diagrams,
+inventory, workflow or script descriptions, current facts and revision
+history. Update the roadmap for decisions, deferred work or completed plans.
+Record individual cases in the [follow-up log](reviews/README.md#follow-up-log)
+and link to them when they change a procedure or policy. A review that
+leaves guidance accurate needs no additional history entry.
 
 ## System overview
 
@@ -117,7 +97,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/advisory-baseline.json`](../.github/advisory-baseline.json)                           | Observed soft-flag snapshot (maintainer-owned, dated)            |
 | [`.github/repo-exceptions.json`](../.github/repo-exceptions.json)                               | The only place soft checks may be waived (maintainer-owned)      |
 | [`.github/ISSUE_TEMPLATE/project-proposal.yml`](../.github/ISSUE_TEMPLATE/project-proposal.yml) | Issue form for proposals and eligibility questions               |
-| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 10-item submission checklist                |
+| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | Maintenance summary or one-project submission and checklist      |
 | [`.env.example`](../.env.example)                                                              | Documents the `gh auth login` path and local token overrides     |
 | [`package.json`](../package.json)                                                               | npm scripts (`lint` -> awesome-lint, `test` -> unittest)         |
 | [`tests/`](../tests/) | Regression suites by responsibility and shared script loading in `_support.py` |
@@ -134,13 +114,61 @@ Editorial and operational references:
 | [SECURITY.md](../SECURITY.md)               | Reporting policy for vulnerabilities                                     |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community standards; editorial rules for inclusion/removal disagreements |
 | [Review index](reviews/README.md) | Dated assessments, evidence requirements, corrections and decisions |
+| [Engineering research](research/README.md) | Dated measurements, alternatives and decisions under investigation |
+| [Sustainability assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md) | Maintenance costs, change impact, dependency risks and CI timings |
 | [ROADMAP.md](ROADMAP.md)                    | Planned work, review cadence, revision history                           |
 
 ## Workflows
 
+Both workflows set `persist-credentials: false` on checkout. Subsequent Git
+commands use local history. Steps that call GitHub receive tokens explicitly.
+
+### Check scheduled runs
+
+The repository has two cron triggers in the default branch's workflow files.
+Both use UTC. [Validation](../.github/workflows/validate.yml) runs on
+`17 6 * * 1` and [dependency freshness](../.github/workflows/dependency-freshness.yml)
+on `30 6 * * 1`. Both can also run manually. Dependabot version checks
+and CodeQL default setup have independent schedules. The weekly maintainer
+review covers all four, as summarized in [Maintaining](../README.md#maintaining).
+
+For the first four Mondays after the schedule change, record each scheduled
+run's creation time and any missing runs in the [weekly schedule trial](research/2026-12-29-ci-and-maintenance-costs.md#weekly-schedule-trial).
+Measure delay from each workflow's own scheduled time in UTC.
+
+At the weekly review, check each workflow separately in
+[Actions](https://github.com/CodeSigils/awesome-agent-trust/actions) or run
+this read-only command from the repository root with GitHub CLI.
+
+```bash
+for workflow in validate.yml dependency-freshness.yml; do
+  gh run list --workflow "$workflow" --event schedule --limit 3 \
+    --json workflowName,createdAt,status,conclusion,headSha,url
+done
+```
+
+1. Compare the latest `schedule` event with the expected Monday in UTC.
+   A push or PR check can be green while a scheduled run is missing.
+   [GitHub can delay or drop scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+   Check queued and in-progress runs before starting another copy.
+2. If a run failed, inspect the failed step and revision. For example, the
+   [December 28 validation](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52328905784)
+   ran late and caught a missing repository. [PR #100](https://github.com/CodeSigils/awesome-agent-trust/pull/100)
+   fixed the listing. Changing the schedule would not have fixed the failure.
+   For a cancellation, check whether a newer run covered the same work.
+3. If the run is absent, confirm the workflow is active and its schedule
+   exists on `main`. Check [GitHub Status](https://www.githubstatus.com/).
+   If coverage is still missing, an authorized maintainer can
+   [run the affected workflow manually](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+   on `main`. Verify the new run's event, SHA, conclusion and report in
+   Actions. The command above filters out manual runs.
+4. Record any unresolved gap and the last successful coverage in the review.
+   A missing report cannot establish that nothing changed. For blocked API
+   requests, follow [API recovery](#github-api-limits-during-review).
+
 ### validate.yml — the CI gate
 
-Triggers: `workflow_dispatch`, weekly Monday 06:00 UTC, push to `main`,
+Triggers: `workflow_dispatch`, weekly Monday 06:17 UTC, push to `main`,
 pull requests against `main`. `concurrency` cancels a superseded run for the
 same ref. The workflow-wide `permissions: contents: read` is least
 privilege. Branch protection requires all three jobs to pass and applies to
@@ -185,6 +213,10 @@ reports and appends them to the workflow summary page (`$GITHUB_STEP_SUMMARY`):
 3. `report-advisory-triage.py` — groups advisory signals and shows whether
    each exception review date is current or overdue.
 
+After checkout succeeds, a failed report leaves the job red while the
+remaining reports still run. Cancellation or a failed checkout stops reporting.
+Inspect each report separately before treating the weekly review as complete.
+
 Full repository validation and advisory-drift reporting are handled by
 `validate.yml` (including its weekly scheduled run), avoiding a duplicate full
 GitHub API scan.
@@ -210,9 +242,10 @@ Two distinct GitHub systems produce dependency pull requests, and the
 configuration file only governs the first:
 
 - **Version updates** — `.github/dependabot.yml` checks the `github-actions`
-  and `npm` ecosystems weekly. Where the file is silent, GitHub's documented
-  defaults apply: at most five open version-update pull requests per
-  ecosystem, and a three-day cooldown that defers brand-new releases.
+  and `npm` ecosystems on Mondays at 06:00 and 06:15 UTC respectively.
+  The file sets a limit of five open version-update PRs per ecosystem.
+  GitHub's [default three-day cooldown](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown)
+  applies to version updates.
 - **Security updates** — enabled at the repository level, not in the file.
   Advisories trigger them rather than the weekly schedule, they always target
   the default branch, and they carry a separate fixed limit of ten open pull
@@ -360,7 +393,8 @@ missing public repository.
 | `ARCHIVED`     | hard | `archived: true`                                   |
 | `MISORDERED`   | hard | category entries not alphabetized                  |
 | `CONFIG_ERROR` | hard | exception/baseline files malformed or inconsistent |
-| `NO_LICENSE`   | soft | no detected license                                |
+| `NO_LICENSE`   | soft | empty GitHub license field                         |
+| `UNKNOWN_LICENSE` | soft | Populated license with a null, blank or `NOASSERTION` SPDX identifier |
 | `LOW_STARS`    | soft | stars < `STAR_THRESHOLD` (5)                       |
 | `INACTIVE`     | soft | last push > 365 days ago                           |
 | `WEAK_DESC`    | soft | description shorter than 15 characters             |
@@ -422,15 +456,63 @@ Shared client used by the validator, Action freshness report and settings verifi
 
 - `resolve_token()` — `GH_TOKEN`, then `GITHUB_TOKEN`, then falls back to
   `gh auth token` (5-second timeout). CI always provides one via
-  `${{ github.token }}`; locally, exporting a read-only token raises the
-  API rate limit from 60 to 5,000 requests/hour (see
-  [`.env.example`](../.env.example)).
+  `${{ github.token }}`. Locally, use an authenticated session or the
+  least-privileged token needed for the check (see [`.env.example`](../.env.example)).
+  Quotas depend on the resource and authentication context.
 - `fetch_json()` — GET with GitHub headers and optional Bearer auth.
   Retries transient failures (URLError, timeout, connection resets) up to
   `max_retries` total attempts; `HTTPError` is never retried because
   403/429/5xx are server-side decisions.
 - `mask_token()` replaces exact occurrences of the supplied token with
   `***` in messages passed to it. Keep raw credentials out of diagnostics.
+
+### GitHub API limits during review
+
+Use the [REST limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api),
+[request guidance](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)
+and [GraphQL limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api)
+to interpret a failed request. Record the endpoint, status, resource,
+remaining quota and reset time from the affected response. Omit tokens,
+cookies and private payloads. A 403 alone can also mean missing access.
+
+| Observation | Action |
+| --- | --- |
+| `x-ratelimit-remaining: 0` | Pause requests to that resource until after `x-ratelimit-reset` (UTC epoch seconds). Honor any longer `retry-after` delay. Use the affected response if a separate quota lookup disagrees. |
+| Secondary limit or abuse warning | Pause related work across REST and GraphQL. Honor `retry-after` in seconds and any exhausted quota. Without a stated delay or exhausted quota, wait at least a minute. Increase delays exponentially on repeats and stop after bounded retries. |
+| Access denial without a limit message | Verify the signed-in account, repository, visibility and permissions. Use only a client already authorized for the action. Do not retry blindly or rotate credentials to evade limits. |
+| Uncertain write outcome | Read the destination and match author, thread, title and body before retrying. If verification is unavailable, leave the action unconfirmed. |
+
+Reduce demand first. Reuse pinned evidence and recent CI results for the
+same revision, prefer existing notifications for replies, and scope live
+checks to changed entries during review. Preserve required full scans.
+An incomplete scan cannot establish a clean result, a removal or resolution.
+Rerun the affected check after recovery and report remaining gaps.
+
+REST and GraphQL have separate primary budgets and share some secondary
+limits. When only REST's primary budget is exhausted, an authorized,
+bounded [GraphQL read via GitHub CLI](https://cli.github.com/manual/gh_api)
+can still check independent questions. For example, check two existing
+threads in one request from an authenticated session.
+
+```bash
+gh api graphql -f query='
+  query {
+    scanner: repository(owner: "getagentseal", name: "agentseal") {
+      issue(number: 42) { url updatedAt closed comments { totalCount } }
+    }
+    sdk: repository(owner: "mishrasanjeev", name: "grantex") {
+      discussion(number: 2452) {
+        url updatedAt closed answer { url } comments { totalCount }
+      }
+    }
+    rateLimit { cost remaining resetAt }
+  }'
+```
+
+Check for errors and missing objects even on HTTP 200. Compare timestamps
+and state with the last successful check. Counts alone miss edits and
+nested replies. Read changed conversations, including replies and further
+pages, before reporting an outcome. This query does not validate listings.
 
 ### verify-repository-settings.py
 
@@ -582,10 +664,10 @@ ADVISORIES: N (update the baseline)`; the maintainer clears those entries
 and bumps `reviewed`.
 
 Structure: `advisories` keyed by soft-check name (`INACTIVE`, `LOW_STARS`,
-`NO_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
+`NO_LICENSE`, `UNKNOWN_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
 entries the `owner/repo` pair; for non-GitHub entry links, the display name
-and host). As of 2026-10-17 it holds 2 INACTIVE, 39 LOW_STARS, 19
-NO_LICENSE, and 4 UNVALIDATED_LINK entries.
+and host). As of 2026-12-29 it holds 2 INACTIVE, 37 LOW_STARS, 18
+NO_LICENSE, and 5 UNVALIDATED_LINK entries.
 
 ### repo-exceptions.json
 
@@ -609,6 +691,22 @@ Use this section when transferring operational ownership. Account-specific
 values are intentionally not recorded here; verify them in the repository
 settings before the outgoing maintainer leaves.
 
+### Continuity exercise
+
+Before handing over, ask a willing reviewer to use public material to
+trace one open finding, identify its criterion and revision, locate
+the upstream thread and explain the next action and required checks.
+Compare their result with the register. Correct any ambiguity in the
+owning guide. This exercise needs no write access or confidential material.
+
+If the maintainer is unavailable, reviewers may gather public evidence
+and identify urgent cases. Defer disputed decisions until an authorized
+maintainer can act. Keep [security reporting](../SECURITY.md#reporting-a-vulnerability)
+separate from [conduct reports](../CODE_OF_CONDUCT.md#enforcement).
+At handover, verify the published contact routes from a signed-out view.
+Confirm the recipients' consent before listing a primary or alternate
+contact. Never forward a private report to its subject.
+
 ### What the maintainer can access
 
 The workflow definitions in `.github/workflows/` and automation code in
@@ -629,8 +727,10 @@ process for replacing them when needed.
    `awesome-lint`, `validate-repos`, and `secret-scan`, including for
    administrators, linear history and resolved conversations. Run
    `verify-repository-settings.py` with an authenticated
-   GitHub CLI session. Confirm whether direct pushes are permitted; the
-   preferred path is a pull request.
+   GitHub CLI session. Always use a pull request and squash merge.
+   The verifier checks status contexts and branch controls. Inspect required
+   reviews and applicable rulesets separately before describing what GitHub
+   enforces. See the [governance review](research/2026-12-29-governance-and-maintainer-review.md#3-distinguish-github-enforcement-from-repository-policy).
 3. In **Settings → General**, confirm `delete_branch_on_merge` matches the
    merge-settings state fact below and `allow_auto_merge` matches the git
    workflow section. If a co-maintainer with write access is onboarded, note
@@ -722,11 +822,14 @@ them public.
 
 ## Maintenance commands
 
-Run from the repository root. Local runs of the two API scripts benefit
-from a token (see [`.env.example`](../.env.example)) but work without one.
-All Python utilities retain their shebangs and executable bits, so they may be
-invoked directly (`./.github/scripts/report-advisory-triage.py`); CI uses
-explicit `python3` invocation for interpreter clarity.
+Run the six executable Python scripts from the repository root. The
+[file inventory](#file-inventory) also lists two imported modules,
+`gh_api.py` and `pr_scope.py`. Neither is a standalone command.
+
+Authentication is optional for public repository validation and Action
+freshness checks, but recommended for full scans (see [`.env.example`](../.env.example)).
+The [settings verifier](#verify-repository-settingspy) requires an authenticated
+account with repository administration read access.
 
 | Command                                                      | Purpose                                          |
 | ------------------------------------------------------------ | ------------------------------------------------ |
@@ -751,7 +854,14 @@ with advisory counts and exits 0. `ACCEPTED EXCEPTIONS` appears only when
 one or more flags were actually waived in the selected scope. A status of 2
 means the run was incomplete.
 
+For the weekly check, use the [scheduled run history command](#check-scheduled-runs).
+
 ## Listing reviews
+
+Use the [December reconciliation](reviews/README.md#2026-12-29-reconciliation)
+as an example of matching flags to earlier reviews. Compare the upstream
+commit and listed claim before reusing prior evidence. A flag can remain
+outside the baseline after editorial review.
 
 Start with the [review index](reviews/README.md), previous decisions and
 [calendar](ROADMAP.md#review-cadence). For a list-wide assessment, record
@@ -762,8 +872,11 @@ commands below for star and exception reconciliation.
 
 Check the [eligibility register](reviews/README.md#eligibility-register) for
 earlier findings under the current and former names. Verify owner and history
-before carrying a finding forward. At monthly triage, check each open row
-against current files, linked discussions and the listing on `main`.
+before carrying a finding forward. Check linked threads before any authorized
+follow-up to avoid duplicate requests. For license questions, verify the
+contact against the relevant file history or project ownership records.
+Use the [clarification procedure](#clarify-an-upstream-finding) to record the contact and thread.
+At monthly triage, check each open row against current files, linked discussions and the listing on `main`.
 Record the response or next question. A draft removal remains a proposal.
 
 Compare each signal with the baseline, the current README and the evidence
@@ -779,7 +892,12 @@ authorized registry edits in separate follow-ups. Follow the
 [response and correction procedure](reviews/README.md#follow-up-and-corrections).
 Link the final evidence and decision in the index after verifying the result.
 A wording correction can resolve an editorial finding while the external
-link still requires manual review. See the [standards follow-ups](reviews/README.md#follow-up-log).
+link still requires manual review. See the [follow-up log](reviews/README.md#follow-up-log).
+
+For skill catalogs, distinguish the submission rules from evidence that
+maintainers apply them. Check a concrete change and its review history.
+Limit any licensing or verification claim to the component the evidence
+covers. See the [catalog reassessment](reviews/2026-12-29-editorial-reassessment.md).
 
 ### Quarterly advisory review
 
@@ -797,6 +915,23 @@ review date. Record whether to retain, revise or retire the waiver and
 keep any authorized registry update separate from the report.
 
 ## Community PR review
+
+### Conflicts and reconsideration
+
+Apply the same [criteria](../CRITERIA.md) to owner-affiliated and external
+projects. A deciding maintainer with a material personal or financial
+interest should disclose the relevant relationship without personal details,
+invite an uninvolved reviewer to examine the evidence and defer a disputed
+ruling until independent input is available. Record who made the decision
+and why. Do not require contributors to disclose relationships or imply
+an independent review occurred without evidence.
+
+For a [challenge](../contributing.md#reconsidering-a-decision), recheck the
+claim, criterion, pinned revision and any new evidence. Reply in the
+existing thread where possible. Explain the outcome and what would change
+it. Link corrections in the [follow-up log](reviews/README.md#follow-up-log).
+Silence alone never establishes ineligibility. Keep private conduct and
+security reports out of public editorial records.
 
 ### Establish what is being submitted
 
@@ -832,11 +967,22 @@ Use public evidence proportionate to the claim:
 
 Apply the [software licensing criteria](../CRITERIA.md#software-licensing)
 to every software submission. The validator flags missing GitHub license
-metadata as `NO_LICENSE`. A populated field can still describe unknown,
-restricted or unrelated terms. For example, `NOASSERTION` can appear on
+metadata (null or empty object) as `NO_LICENSE`. A populated object with
+a null, blank or `NOASSERTION` identifier yields `UNKNOWN_LICENSE` after
+trimming whitespace. A missing `spdx_id` key or an invalid non-null type
+in a populated object yields `API_ERROR`. Check the response before
+making any decision about that project.
+Review each signal independently. The latter can appear on
 both a custom grant and a project with an eligible SDK. Compare the
 component paths and current license files before reaching a decision.
-See the [December examples](reviews/README.md#december-2026-findings).
+See the [December examples](reviews/README.md#december-2026-findings)
+and the [review of 15 unidentified licenses](reviews/2026-12-29-license-review.md).
+
+For a mixed-license repository, compare the shipped component's actual
+terms with its manifest and the standard text. Identify the clause and
+its effect. Separate a changed redistribution condition from a formatting
+difference. For a future grant, record both the version and the conversion
+rule. For a client, check which operations run on a remote service.
 
 1. Identify the component and revision that provide the advertised feature.
    Read the applicable license text, including subdirectory licenses, file
@@ -863,6 +1009,87 @@ See the [December examples](reviews/README.md#december-2026-findings).
 Treat missing detection as a prompt to investigate. If no qualifying grant
 exists, explain which criterion the software fails. Do not use the advisory
 baseline or a standards exception to bypass this review.
+
+### Clarify an upstream finding
+
+1. **Identify the right person.** A submitter can correct PR wording.
+   For a project-wide question, verify the upstream owner and relevant
+   maintainer using public project guidance, ownership records and file
+   history. A commit alone cannot establish licensing authority. Use the
+   verified public name when available and [mention the verified account](#verify-a-clarification-mention)
+   in the request. If uncertain, address
+   the project maintainers without guessing an identity.
+2. **Choose one conversation.** Search the [register](reviews/README.md#eligibility-register),
+   related PRs, open and closed issues and discussions, including former
+   names. Reuse a relevant thread. Keep submission corrections in the PR.
+   For an upstream question follow the project's contact policy and templates,
+   including Q&A where requested. Keep [security reports](../SECURITY.md)
+   private. Obtain authorization before sending messages or reminders.
+3. **Make the question answerable.** Thank the recipient, identify this
+   list and the exact claim, link the pinned evidence and criterion, then
+   ask for the release, source path or terms that would settle the question.
+   Link any related draft and explain the proposed action. Accept clarification
+   of existing terms without requesting relicensing. For example:
+
+   > Hi {public name} (@{handle}), thank you for maintaining {project}.
+   > We're reviewing {feature} for Awesome Agent Trust. The {linked package}
+   > names Apache-2.0, but {linked section} differs from the published text.
+   > Which terms apply to {component and version}? A release link would help
+   > us decide whether to narrow {linked draft} to the client.
+
+4. **Verify and record.** Check the published URL, sender, recipient and
+   text. Record the date, contact evidence, thread, related PR and next
+   review in the register. Use **Awaiting response** only after verification.
+   Describe each authorized listing change in its own PR with evidence,
+   scope and validation. Keep contested changes in draft while material
+   questions remain. Update the PR description with the upstream link.
+   Keep registry changes separately authorized.
+
+### Verify a clarification mention
+
+- For a direct question, put the verified person's @handle in ordinary
+  text in the greeting. Use the handle alone if no public name is known.
+  A profile link, organization name or cross-reference alone does not
+  establish that a person was mentioned. If only a role is known, address
+  the maintainers and record the uncertainty in the review log.
+- For an authorized correction, reread the existing message, check its
+  author and edit only our own text. Preserve the evidence and discussion.
+  Keep one place to answer. Link a related draft and upstream thread to each
+  other without automatically tagging the same person twice. A contact
+  audit alone does not authorize edits or reminders.
+- Reopen the published message and check that GitHub rendered the intended
+  username as a profile mention. Record the URL, identity evidence and date.
+  [GitHub's mention guidance](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#mentioning-people-and-teams)
+  describes access and organization membership conditions. It explicitly
+  covers edited comments. A rendered mention in an issue or PR description
+  does not prove delivery or readership. Keep the existing review dates.
+
+### Recheck replies and license changes
+
+Review active threads and related PRs using the [review calendar](ROADMAP.md#review-cadence).
+Include edited comments, nested replies, accepted answers, closed threads,
+PR body changes and new commits. Link the response, verify the responder's
+role and compare the cited release with the actual grant. A thread closure,
+a promise to change terms or a green check cannot settle eligibility.
+
+On a reply, relevant release or change of ownership, and before merging a
+pending decision, compare the pinned revision with the current destination.
+Check root and nested licenses, notices, file headers, package metadata,
+published artifacts and the feature path even if the SPDX label is unchanged.
+Distinguish a future conversion from a grant effective for that release.
+If terms changed, record the affected versions, changed clause, remaining
+uncertainty and next action in a dated follow-up. Preserve earlier evidence.
+
+For client software, trace what leaves the machine during normal operation
+and separately check optional reporting. In [ops0 validation](https://github.com/ops0-ai/ops0-cli/blob/f2b8c9eb0a7a7c9d8391fc0ec9a8fecbc361fba8/internal/cmd/validate.go#L103-L148),
+the client submits files for validation before checking the telemetry setting
+for a separate report. Disabling that report does not make validation local.
+
+Use the [reminder guidance](#give-a-decision-in-the-pr-conversation) as
+review points. Monitoring is read-only. Report new evidence, incomplete
+checks and decisions due to the maintainer. Never infer consent from silence.
+After an authorized decision, verify the listing on `main` and update the
+[follow-up log](reviews/README.md#follow-up-log).
 
 ### Validate the reviewed change
 
@@ -990,10 +1217,49 @@ timestamps. Do not bypass required checks.
 
 ## Review cadence
 
-Use the [roadmap calendar](ROADMAP.md#review-cadence) for scheduled and
-event-driven work. Check the [review log](reviews/README.md#follow-up-log)
-against the baseline's `reviewed` date and each exception's `review_after`.
-A dated report does not renew either registry.
+Use the [roadmap calendar](ROADMAP.md#review-cadence) for the full cadence.
+
+- **GitHub** runs the [scheduled checks](#check-scheduled-runs). The triage
+  report reads advisory counts and exception review dates. It does not read
+  upstream conversations or decide whether a listing qualifies.
+- **Maintainers** check the [register](reviews/README.md#eligibility-register)
+  and related PRs weekly. [Recheck the evidence](#recheck-replies-and-license-changes)
+  when a reply, release or change of terms arrives. After about seven days,
+  consider a friendly reminder. Around day fourteen reassess the evidence
+  under the [follow-up guidance](#give-a-decision-in-the-pr-conversation).
+  These are review points. Public messages require authorization.
+- **Optional personal monitoring** can flag replies and review dates sooner.
+  A personal watch is separate from repository automation. Keep the public
+  thread links, decisions and next review dates in the register so another
+  maintainer can follow up without access to the watch.
+
+At the [quarterly review](#quarterly-advisory-review), compare the
+[review log](reviews/README.md#follow-up-log) with the baseline's `reviewed`
+date and each exception's `review_after`. A dated report does not renew
+either registry.
+
+### Architecture reassessment
+
+Use the [peer comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
+for examples of validation and review practices. Check current GitHub
+documentation and live settings before adopting another project's controls.
+Use the [complexity baseline](research/README.md#maintenance-complexity-baseline)
+at the existing six-month review. Investigate changes that repeatedly
+increase maintenance work or spread one decision across several modules.
+
+Before expanding the toolchain, compare the proposed change with the
+[engineering baseline](research/2026-12-29-maintenance-architecture-and-sustainability.md) and its
+[proposed complexity budget](research/2026-12-29-maintenance-architecture-and-sustainability.md#proposed-complexity-budget).
+Check recurring failures, affected callers, update workload and measured
+wait times. Reassess on 2027-06-29 or at an [earlier trigger](research/2026-12-29-maintenance-architecture-and-sustainability.md#reassessment).
+Record the comparison in the [research index](research/README.md).
+
+Use the [30-day study](research/2026-12-29-ci-and-maintenance-costs.md#reproduce-the-sample)
+to compare CI completion gaps. Report missing runs separately and cap
+potential waiting time at the merge timestamp.
+
+The proposals do not change the [merge procedure](#merge-and-follow-through),
+required checks, Python support policy or dependency schedules.
 
 ## State facts
 
@@ -1015,7 +1281,7 @@ retain their previously recorded scope.
 - `dependency-freshness.yml` reports action SHA drift, external README-link
   health and exception triage every Monday. `validate.yml` checks live advisory drift.
   `dependabot.yml` opens weekly update PRs.
-- Validator baseline: 2 INACTIVE, 39 LOW_STARS, 19 NO_LICENSE, and 4
+- Validator baseline: 2 INACTIVE, 37 LOW_STARS, 18 NO_LICENSE, and 5
   UNVALIDATED_LINK entries;
   the single registered exception waives two soft flags. Live repository state
   is refreshed by the scheduled validator run.
@@ -1032,6 +1298,32 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: verify the rendered recipient of clarification requests and distinguish delivery from publication.
+- 2026-12-29: document continuity and conflict handling, separate maintenance
+  submissions, clarify guide updates and link the complexity baseline.
+- 2026-12-29: distinguish the PR-only working rule from the settings verifier's scope.
+- 2026-12-29: distinguish unknown license identifiers from malformed GitHub responses.
+- 2026-12-29: link the comparative review of 19 curated lists.
+- 2026-12-29: link the CI sample and distinguish completion gaps from actual waits.
+- 2026-12-29: link the advisory reconciliation and clarify evidence reuse.
+- 2026-12-29: index the engineering baseline and link reassessment triggers.
+  Existing operating procedures remain in effect.
+- 2026-12-29: distinguish the six executable scripts from two helper modules
+  and clarify the monthly settings check's access requirement.
+- 2026-12-29: reconcile the [foundation profile replacement](reviews/README.md#foundation-profile-correction) with the advisory baseline.
+- 2026-12-29: move validation to 06:17 UTC, preserve independent reports
+  after failures and disable checkout credential persistence in both workflows.
+- 2026-12-29: document scheduled run checks and recovery, distinguish
+  maintainer follow-up from optional personal alerts and link the README schedule.
+- 2026-12-29: document upstream questions, response verification, changes to
+  license terms, client data flows and recovery from GitHub rate limits.
+- 2026-12-29: document how to verify and record license contacts.
+- 2026-12-29: retire the unlisted Xucion LOW_STARS record after verifying
+  the removal and successor. Keep the 25 new signals outside the baseline.
+- 2026-12-29: link the license review and document clause, conversion and service checks.
+- 2026-12-29: document how to check catalog review evidence and component scope.
+- 2026-12-29: distinguish unknown license terms from empty metadata in advisory triage.
+- 2026-12-29: check existing upstream requests before following up.
 - 2026-12-29: document eligibility tracking and verify the Cullis SDK scope on main.
 - 2026-12-29: reconcile workflow triggers, validation scope, local checks and
   reporting behavior with the scripts. Link the agent routing guide.

@@ -11,6 +11,7 @@ Revisit both after the work, including after a merge.
 | --- | --- | --- |
 | Run checks or diagnose CI | [Maintenance commands](docs/MAINTENANCE.md#maintenance-commands) and [exit codes](docs/MAINTENANCE.md#exit-code-contract) | [Workflow details](docs/MAINTENANCE.md#workflows), [script inventory](docs/MAINTENANCE.md#file-inventory) and [failure triage](docs/MAINTENANCE.md#failure-triage-and-ownership) |
 | Change tooling or tests | [Testing](#testing) and [coverage research rule](docs/CODE-COVERAGE.md#research-first-rule) | [Measurement commands](docs/CODE-COVERAGE.md#reproduce) and [issue register](docs/CODE-COVERAGE.md#issue-register) |
+| Propose a dependency, workflow, gate or language change | [Engineering research](docs/research/README.md) and [maintenance assessment](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md) | [Operating constraints](docs/MAINTENANCE.md#architecture-reassessment) and [research priorities](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md#research-priorities) |
 | Review policy or plan work | [Current automation](docs/ROADMAP.md#current-automation-state) and [closed decisions](docs/ROADMAP.md#closed-items) | [Future considerations](docs/ROADMAP.md#future-considerations) and [review cadence](docs/ROADMAP.md#review-cadence) |
 | Review a listing | [Eligibility evidence](#eligibility-evidence), [past findings](docs/reviews/README.md#eligibility-register), [list](README.md), [criteria](CRITERIA.md), [contributor guide](contributing.md) and [PR review](docs/MAINTENANCE.md#community-pr-review) | [PR checklist](.github/pull_request_template.md#checklist), [proposal form](.github/ISSUE_TEMPLATE/project-proposal.yml) and [community standards](CODE_OF_CONDUCT.md) |
 | Review advisories or settings | [Advisory state](docs/MAINTENANCE.md#advisory-state-files) and [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review) | [Handover](docs/MAINTENANCE.md#new-maintainer-handover) and [protection checks](docs/MAINTENANCE.md#verify-repository-settingspy) |
@@ -21,8 +22,9 @@ Revisit both after the work, including after a merge.
 - `main` is protected: admin-enforced required CI checks
   (`awesome-lint`, `validate-repos`, `secret-scan`) must pass; strict
   up-to-date-before-merge is disabled (2026-12-19) to reduce Dependabot-merge
-  BEHIND churn for contributor PRs. Linear history required. Direct pushes
-  fail, including for admins.
+  BEHIND churn for contributor PRs. Linear history is required.
+  [Check enforcement separately](docs/MAINTENANCE.md#access-and-settings-checklist)
+  from the repository's PR-only policy.
 - Never push directly to `main`. Squash-merge through a PR. Reserve auto-merge
   for reviewed maintainer work. Review community submissions before merging.
 - Being behind `main` alone requires no sync. Test the combined changes locally.
@@ -32,8 +34,11 @@ Revisit both after the work, including after a merge.
 ## Eligibility evidence
 
 GitHub license detection supplies metadata. The [validator](.github/scripts/validate-repos.py)
-raises `NO_LICENSE` when the license field is empty. A populated object can
-contain `NOASSERTION`, cover only a dependency or describe terms that
+raises `NO_LICENSE` for an empty license field and `UNKNOWN_LICENSE`
+for a null, blank or `NOASSERTION` identifier in a populated object.
+Both are advisory. A missing field or invalid type in a populated object
+is an API error. Even a recognized
+label can cover only a dependency or describe terms that
 restrict the feature being listed. A missing label can also coexist with a
 valid grant. Passing CI cannot answer which rights apply to that feature.
 
@@ -62,7 +67,32 @@ eligibility requirement through a baseline entry or specification exception.
   A review alone gives no authority to contact contributors, remove entries
   or change the advisory registries. Follow the authorization rules below.
 
+## Clarifications and replies
+
+- Follow [upstream clarification steps](docs/MAINTENANCE.md#clarify-an-upstream-finding)
+  before opening a related PR, issue or discussion. Verify the public name
+  and @handle, distinguish submitter from maintainer, search for existing
+  threads and link the exact evidence. Obtain authorization for outreach.
+- For an authorized clarification, address the verified person by public
+  name when available and include a live @mention in the request. If the
+  account is uncertain, use a role greeting and record why. Follow the
+  [mention checks](docs/MAINTENANCE.md#verify-a-clarification-mention)
+  before reporting success. Never infer notification delivery or consent.
+- Keep one project per listing PR. Link the outstanding question in the
+  draft and record verified correspondence in the register. A read-only
+  watch gives no authority to post reminders or change a listing.
+- [Check replies and license changes](docs/MAINTENANCE.md#recheck-replies-and-license-changes)
+  before deciding. Recheck the relevant version even if GitHub's label
+  stayed the same. Distinguish required remote processing from telemetry.
+- On 403, 429 or an uncertain write, follow the [API recovery guide](docs/MAINTENANCE.md#github-api-limits-during-review).
+  Respect reset and retry times, verify the destination before resending
+  and never report a partial scan as complete.
+
 ## Community PR review
+
+Follow [conflict and reconsideration guidance](docs/MAINTENANCE.md#conflicts-and-reconsideration).
+Keep personal reports out of public reviews. Do not assign access, name
+a private recipient or claim independent review without confirmation.
 
 Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
 [inclusion criteria](CRITERIA.md) and [contributor guidance](contributing.md).
@@ -106,7 +136,19 @@ From the repository root, run one module with
 Replace the filename to focus on another module. Run `npm test` before
 committing to discover and run the full suite.
 
+## Architecture proposals
+
+Consult the [research index](docs/research/README.md) before recommending
+architectural expansion or migration. Verify current evidence, compare a
+smaller alternative and explain maintenance costs and rollback. Treat
+proposed thresholds and experiments as research until explicitly adopted.
+
 ## Keep the guides synchronized
+
+Revisit both guides before and after each relevant action. Edit only
+affected guidance. Keep individual case outcomes in the
+[review log](docs/reviews/README.md#follow-up-log), linking them from the
+guides when a procedure or policy changes.
 
 - [MAINTENANCE](docs/MAINTENANCE.md) owns current operations. Update affected
   commands, diagrams, inventory and dated history with the implementation.

@@ -18,31 +18,30 @@ marks for the [Review Cadence](#review-cadence) below.
 
 ## Directive
 
-This roadmap MUST be revisited before and after every meaningful action or
-decision about this repository — every merge, removal, baseline or exception
-edit, CI change, or policy adjustment. Each revisit must also tighten the
-roadmap itself: strike superseded items, correct stale estimates, dates, or
-cadence notes, and fold lessons learned back into the outstanding work.
-Completed entries are retained rather than struck, because the reason a
-decision was made outlives the work it decided; strike one only when a later
-entry replaces it. A roadmap that is not re-read before and after each change
-is not a record; it is documented drift.
+Review the roadmap and [maintenance guide](MAINTENANCE.md#maintenance-directive)
+before and after every meaningful action, including merges. Edit the roadmap
+when a decision, planned change or review cadence changes. Move completed work
+out of future considerations and record the date and rationale. Link earlier
+decisions when superseding them. Keep individual listing outcomes in the
+[review log](reviews/README.md#follow-up-log). Skip duplicate history entries
+when the decision and operating guidance remain accurate.
 
 ## Current Automation State
 
 As of 2026-12-29, two workflows and Dependabot run from `.github/`.
-The per-file reference — what each automation file does, how the scripts
-work, and the maintenance commands — lives in
-[MAINTENANCE.md](MAINTENANCE.md), which must be updated alongside this
-roadmap whenever automation changes.
+The [file inventory](MAINTENANCE.md#file-inventory) covers the workflow
+files, executable scripts and imported modules. See the [maintenance commands](MAINTENANCE.md#maintenance-commands)
+for usage and access requirements. Update both guides when automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `secret-scan` runs Gitleaks. Non-GitHub entry links remain advisory. |
+| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `17 6 * * 1` (Mon 06:17 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `secret-scan` runs Gitleaks. Non-GitHub entry links remain advisory. |
 | `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
-Plus the non-CI automation: the issue template (`project-proposal.yml` with category dropdown) and the PR template's 10-item checklist — both shape submissions.
+The [proposal form](../.github/ISSUE_TEMPLATE/project-proposal.yml) asks for
+category and component evidence. The [PR template](../.github/pull_request_template.md)
+separates maintenance work from the one-project checklist.
 
 Intentional automation gaps (not currently planned for implementation):
 
@@ -71,19 +70,44 @@ individual links or Action pins. Unreadable inputs fail the reporting job.
 
 ## Editorial follow-up
 
+The [December reconciliation](reviews/README.md#2026-12-29-reconciliation)
+accounts for all 25 signals outside the baseline. The A2A collection
+includes general agent examples alongside protocol resources.
 The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
 identified priority questions about licensing, implementation and listing
 accuracy. The [eligibility register](reviews/README.md#eligibility-register)
-tracks each priority finding and the evidence needed to close it.
-Verify disputed claims with maintainers before deciding contested
-removals. Handle the [unlisted record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
-during a separately authorized reconciliation. Track decisions in the
+tracks each priority finding. Follow the [five remaining upstream requests](reviews/README.md#december-2026-findings)
+for replies and review dates.
+The [license review](reviews/2026-12-29-license-review.md) assessed all 15
+`UNKNOWN_LICENSE` results. Follow the [five additional requests](reviews/README.md#new-license-questions)
+for replies on the same review dates. The [ops0 correction](https://github.com/CodeSigils/awesome-agent-trust/pull/126)
+distinguishes the client from the validation service.
+The [editorial reassessment](reviews/2026-12-29-editorial-reassessment.md) closed the
+Binance wording question. Revisit the skills tracker at monthly triage
+and Soloknuckle when the contributor revises the submission.
+
+Use the [reply and license checks](MAINTENANCE.md#recheck-replies-and-license-changes)
+for each active case. [Verify the recipient](MAINTENANCE.md#verify-a-clarification-mention)
+when requesting clarification. Verify disputed claims with maintainers before deciding contested
+removals. Keep new signals visible pending the remaining decisions. Track outcomes in the
 [follow-up log](reviews/README.md#follow-up-log).
 
 ## Closed Items
 
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
+
+- 2026-12-29: choose the [MCP authorization specification](reviews/README.md#foundation-profile-correction)
+  for the standards section after the directory author clarified its scope.
+- 2026-12-29: keep the two weekly workflows and move validation to 06:17 UTC
+  for a [four-Monday trial](research/2026-12-29-ci-and-maintenance-costs.md#weekly-schedule-trial).
+  Allow independent reports to finish after a failed report and disable
+  checkout credential persistence because subsequent Git operations are local.
+
+- 2026-12-29: retain the two weekly workflow schedules. Use the
+  [maintainer review routine](MAINTENANCE.md#review-cadence) to follow up
+  on open questions. Reconsider automated editorial reminders if missed
+  reviews become recurring and due dates can be read reliably.
 
 - 2026-12-29: track all seven priority findings individually. Limit Cullis
   to its separately licensed SDK and [correct the profile assessment](reviews/README.md#foundation-profile-correction).
@@ -121,6 +145,12 @@ entry and link it to the earlier decision.
   approval from CI eligibility so that a green check does not obscure
   requested corrections. Keep disclosures optional and avoid unnecessary
   branch updates. No new automated checks or protection changes.
+
+- 2026-12-29: retire the [unlisted Xucion record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
+  from the LOW_STARS baseline after verifying [PR #100](https://github.com/CodeSigils/awesome-agent-trust/pull/100)
+  and the Memory Vault design below. The audit found 38 listed projects
+  still below the threshold and none that crossed it. The baseline now
+  contains 63 signals. No new signals or waivers were added.
 
 - 2026-12-29: remove `Xucion/TEE-backed-Private-Memory-Layer-for-Agents`
   after the [full scan](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52520375210)
@@ -279,6 +309,40 @@ entry and link it to the earlier decision.
   adds targeted tests for previously unmeasured failure paths, and removes a
   time-dependent test.
 
+## Engineering research
+
+The [December assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md) establishes a baseline for
+[open investigations](research/2026-12-29-maintenance-architecture-and-sustainability.md#research-priorities).
+The [30-day follow-up](research/2026-12-29-ci-and-maintenance-costs.md) found a median
+32-second gap across 40 comparable PRs. Retain the current review procedure,
+routine update groups and lint checks. If delays recur, measure reviewer
+readiness. Revisit validator boundaries when classification logic needs
+another caller. Python remains in use. Go feasibility depends on a recurring problem and
+[comparative evidence](research/2026-12-29-maintenance-architecture-and-sustainability.md#go-feasibility).
+No language migration, new automation or shorter merge procedure is approved.
+
+The [19-list comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
+supports retaining PR-scoped validation and manual license review.
+The [governance review](research/2026-12-29-governance-and-maintainer-review.md)
+led to [continuity guidance](MAINTENANCE.md#continuity-exercise), a
+[reconsideration procedure](MAINTENANCE.md#conflicts-and-reconsideration)
+and [nullable identifier tests](CODE-COVERAGE.md#issue-register).
+Keep the existing eligibility rules and required checks. At the next review,
+check ten consecutive decisions for traceability and look for repeated
+requests for missing component evidence.
+
+**Open owner decision.** Confirm a monitored private conduct channel and a
+consenting alternate for complaints involving the owner. Verify both routes
+before publishing them in the [conduct policy](../CODE_OF_CONDUCT.md#enforcement).
+GitHub's platform reporting process does not provide project-level triage.
+
+**Branch rules.** Retain the PR-only working rule. GitHub supports
+[requiring a PR without an approval](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging).
+This would preserve the single maintainer's ability to merge their own
+work. Before enabling it, verify the existing checks, fork and Dependabot
+paths and administrator recovery. No change to live protection is part of
+this review.
+
 ## Future considerations
 
 These are deliberately deferred improvements, not current CI failures. Each
@@ -293,8 +357,8 @@ formally promoting an item into planned work.
    real submission needs them; website-only links stay under manual review.
    The weekly reporter checks only README links. The 2026-12-29 review
    found seven non-GitHub destinations there and additional external links in
-   [maintenance](MAINTENANCE.md) and [coverage](CODE-COVERAGE.md). The older
-   six-link count no longer describes the repository. Keep documentation
+   [maintenance](MAINTENANCE.md) and [coverage](CODE-COVERAGE.md). The README
+   count rose to eight with the MCP replacement. Keep documentation
    monitoring deferred. If revisited, evaluate [lychee](https://github.com/lycheeverse/lychee)
    as an advisory check on tracked documents and avoid duplicating GitHub API
    validation.
@@ -329,17 +393,38 @@ a current compromise or CI failure:
 
 | Cadence                      | Action                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Weekly                       | `dependency-freshness.yml` run — review Action freshness, external-link health, and exception-triage summaries, plus open Dependabot pull requests. Review validator/advisory drift from the weekly `validate.yml` run.                                                                                                                                                                  |
+| Weekly | [Verify scheduled runs](MAINTENANCE.md#check-scheduled-runs). Review validation failures and advisory changes, pinned Actions, external links, exception deadlines, CodeQL alerts and open Dependabot PRs. |
+| Weekly | Check active clarification threads and related PRs for replies or changed evidence. Follow [API recovery guidance](MAINTENANCE.md#github-api-limits-during-review) if coverage is incomplete. |
 | Monthly | Review new and overdue signals, unresolved findings, responses and corrections in the [review index](reviews/README.md). |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
 | Quarterly | [Reconcile all advisory signals and exceptions](MAINTENANCE.md#listing-reviews). Check star gains, unlisted entries and waiver dates. Update state only with authorization. |
+| Every six months | Compare maintenance costs, CI waits and dependency churn with the [engineering baseline](research/README.md). Next review 2027-06-29 or earlier on a material change. |
 | Annually | Reassess inclusion, licensing and claim accuracy for every listing, including unflagged entries. |
-| Event-driven | Recheck affected listings after ownership changes, relicensing, archival, destination changes or credible complaints. |
+| Event-driven | Recheck affected listings after a substantive reply, relevant release, changed license text or packaging, ownership transfer, archival, destination change or credible complaint. |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: make recipient verification explicit for authorized clarification requests.
+- 2026-12-29: separate maintenance submissions, keep case evidence in the
+  review log, document conflicts and record the complexity baseline.
+- 2026-12-29: flag blank or null SPDX identifiers and reject malformed fields in populated objects.
+- 2026-12-29: add peer evidence and record open governance and metadata questions.
+- 2026-12-29: record the 30-day CI comparison and dependency and validator findings.
+- 2026-12-29: reconcile the scan with pending requests and narrow the A2A description.
+- 2026-12-29: record engineering research questions and a six-month reassessment.
+- 2026-12-29: link the script inventory and command access requirements.
+- 2026-12-29: link the weekly run checks and record the decision to keep
+  editorial reminders out of scheduled workflows.
+- 2026-12-29: add weekly thread review and event-driven checks for changed
+  terms and releases, including changes that preserve a license label.
+- 2026-12-29: link five additional license requests and close the ops0 wording question.
+- 2026-12-29: close the obsolete Xucion baseline item separately from listing decisions.
+- 2026-12-29: record the unidentified-license assessment and pending component questions.
+- 2026-12-29: link the targeted reassessment and distinguish pending decisions.
+- 2026-12-29: record the first advisory scan for GitHub NOASSERTION.
+- 2026-12-29: link the six clarification threads and review dates.
 - 2026-12-29: link project-level review outcomes and outstanding eligibility work.
 - 2026-12-29: reconcile workflow scope, report failure handling, external
   link inventory and completed verifier coverage with the maintenance guide.
