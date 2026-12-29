@@ -5,14 +5,16 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
 
 ## Git workflow — `main` is protected
 
-- `main` is protected: admin-enforced, strict required CI checks
-  (`awesome-lint`, `validate-repos`, `secret-scan`), linear history required.
-  Direct pushes fail, including for admins.
+- `main` is protected: admin-enforced required CI checks
+  (`awesome-lint`, `validate-repos`, `secret-scan`) must pass; strict
+  up-to-date-before-merge is disabled (2026-12-19) to reduce Dependabot-merge
+  BEHIND churn for contributor PRs. Linear history required. Direct pushes
+  fail, including for admins.
 - Never push directly to `main`. Use: branch → PR → squash merge
   (`gh pr merge --auto --squash --delete-branch` is the normal flow).
 - Run `git status` and `git fetch origin` first, before starting any work.
-- Never rebase or rewrite a pushed PR branch except to satisfy the strict
-  up-to-date requirement after the base moves
+- Never rebase or rewrite a pushed PR branch except when needed to resolve a
+  conflict or refresh a stale branch for review/CI
   (`git rebase origin/main` then `git push --force-with-lease`).
 
 ## Before editing anything

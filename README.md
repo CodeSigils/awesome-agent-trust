@@ -126,7 +126,7 @@ Fine-grained authorization, delegation, and permission systems for agent tool ex
 - [Emilia Protocol](https://github.com/emiliaprotocol/emilia-protocol) - Offline-verifiable authorization-receipt protocol for controlling irreversible agent actions.
 - [grantex](https://github.com/mishrasanjeev/grantex) - Identity, authorization, and audit infrastructure for AI agents.
 - [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - Authorization gatekeeper for OpenClaw agents. Scoped grants, time-bound permissions, skill scanning.
-- [Openbuy](https://github.com/borjasolerme/Openbuy) - Merchant-side SDK that verifies a buying agent's signature, applies per-agent spending limits, asks the buyer for approval when needed, and signs a receipt for each payment.
+- [Openbuy](https://github.com/borjasolerme/Openbuy) - Merchant-side SDK that verifies agent signatures, applies spending limits, supports buyer approval, and can issue signed payment receipts.
 - [permguard](https://github.com/permguard/permguard) - Authorization engine for today's systems and tomorrow's agentic world.
 - [permitrail](https://github.com/chokonaira/permitrail) - Open-source permission and audit layer for AI agents that take real actions.
 - [Pi Permission System](https://github.com/MasuRii/pi-permission-system) - Permission enforcement extension for the Pi coding agent.
@@ -200,6 +200,7 @@ Security toolkits, vulnerability scanning, skill vetting, and supply chain secur
 - [AI-Infra-Guard](https://github.com/Tencent/AI-Infra-Guard) - Full-stack AI Red Teaming platform. Agent Security Scan, supply chain verification, and prompt security for AI ecosystems.
 - [awesome-skills-security](https://github.com/Eyadkelleh/awesome-skills-security) - Security testing toolkit for AI agents. Curated SecLists wordlists, injection payloads, and expert agents for authorized security testing.
 - [ClawGuard](https://github.com/NY1024/ClawGuard) - Comprehensive security toolkit for autonomous agents (OpenClaw, Claude Code, Cursor).
+- [ClawGuard (ApatheticMioz)](https://github.com/ApatheticMioz/clawguard) - Zero-dependency CLI that statically audits agent harness configs, MCP server definitions, and SKILL.md files, with CI drift gating and SARIF output.
 - [clawguard (yourclaw)](https://github.com/yourclaw/clawguard) - Security scanning and trust registry for AI agent skills (Clawdbot, MoltBot, OpenClaw, ClawHub).
 - [hackagent](https://github.com/AISecurityLab/hackagent) - Open-source security toolkit to detect vulnerabilities in your AI agents.
 - [hackmyagent](https://github.com/opena2a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.

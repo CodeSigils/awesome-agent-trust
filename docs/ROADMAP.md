@@ -76,6 +76,9 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0 after
+  review and passing required checks; keep Node 24 and npm caching unchanged.
+
 - 2026-12-02: remove `GoPlusSecurity/agentguard` after GitHub returned 404 and
   no public successor was verified. The unavailable entry caused a hard failure
   in the 2026-11-30 scheduled repository validation; a 404 does not establish
@@ -289,9 +292,11 @@ a current compromise or CI failure:
 | Quarterly                    | Full baseline audit (`validate-repos.py --baseline-audit`): clear from the advisory baseline entries that crossed ≥5 stars (observation-driven baseline hygiene — list entries are never removed on star count alone), re-check `review_after` dates in `repo-exceptions.json`, bump `reviewed` in `advisory-baseline.json` |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
-Last reviewed: 2026-12-02.
+Last reviewed: 2026-12-12.
 
 <!-- Revision history:
+- 2026-12-12: record the reviewed setup-node action update; automation scope
+  and required checks are unchanged
 - 2026-12-02: record removal of the unavailable GoPlus AgentGuard entry and
   the evidence boundary; automation and advisory state unchanged
 - 2026-12-02: record PR-scoped repository validation and retained full scans
