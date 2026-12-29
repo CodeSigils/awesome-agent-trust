@@ -6,21 +6,40 @@ from collections.abc import Iterable
 from pathlib import Path
 from urllib.parse import urlsplit
 
-GITHUB_URL = re.compile(r"https://github\.com/[^)\s]+")
-ENTRY = re.compile(r"^\s*- \[[^]]+\]\(https://github\.com/[^)\s]+\)")
+GITHUB_URL = re.compile(r"https?://github\.com/[^)\s]+", re.IGNORECASE)
+ENTRY = re.compile(r"^\s*- \[[^]]+\]\(https?://github\.com/[^)\s]*\)", re.IGNORECASE)
+CONTRIBUTORS = "/codesigils/awesome-agent-trust/graphs/contributors"
 
 
 class ScopeError(Exception):
     pass
 
 
+def github_repository(url: str) -> str | None:
+    parsed = urlsplit(url.rstrip(".,)"))
+    if parsed.scheme not in {"http", "https"} or parsed.netloc.lower() != "github.com":
+        return None
+    parts = parsed.path.removeprefix("/").split("/")
+    if len(parts) < 2 or not parts[0] or not parts[1]:
+        return None
+    return f"{parts[0]}/{parts[1]}"
+
+
+def project_urls(text: str) -> set[str]:
+    return {
+        url
+        for line in text.splitlines()
+        for url in GITHUB_URL.findall(line)
+        if ENTRY.match(line) or urlsplit(url).path.rstrip("/").lower() != CONTRIBUTORS
+    }
+
+
 def repositories_from_urls(urls: Iterable[str]) -> set[str]:
-    repos: set[str] = set()
-    for url in urls:
-        parts = urlsplit(url.rstrip(".,)")).path.strip("/").split("/")
-        if len(parts) >= 2 and parts[0] and parts[1]:
-            repos.add(f"{parts[0]}/{parts[1]}")
-    return repos
+    names: dict[str, str] = {}
+    for url in sorted(urls):
+        if repo := github_repository(url):
+            names.setdefault(repo.casefold(), repo)
+    return set(names.values())
 
 
 def read_base_readme(root: Path, base_sha: str) -> str:
@@ -37,8 +56,7 @@ def read_base_readme(root: Path, base_sha: str) -> str:
 
 
 def changed_repositories(base: str, current: str) -> set[str]:
-    base_urls = set(GITHUB_URL.findall(base))
-    changed_urls = set(GITHUB_URL.findall(current)) - base_urls
+    changed_urls = project_urls(current) - project_urls(base)
     base_entries = {line.strip() for line in base.splitlines() if ENTRY.match(line)}
     for line in current.splitlines():
         if ENTRY.match(line) and line.strip() not in base_entries:

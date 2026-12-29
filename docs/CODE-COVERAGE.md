@@ -95,19 +95,28 @@ branch, and 97%; `validate-repos.py` measured 358 statements, three missed,
 168 branches, three partial branches, and 99%. The older table remains the
 historical baseline; this measurement is not a CI coverage threshold.
 
+## Validation review measurement: 2026-12-29
+
+The branch-mode command above passed 138 tests. The total includes all
+eight scripts. The rows below isolate the three changed modules.
+
+| Script | Statements | Missed | Branches | Partial | Cover (branch mode) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `pr_scope.py` | 42 | 0 | 14 | 0 | 100% |
+| `validate-repos.py` | 403 | 1 | 186 | 2 | 99% |
+| `verify-repository-settings.py` | 50 | 1 | 18 | 1 | 97% |
+| **All scripts** | **795** | **6** | **318** | **8** | **99%** |
+
 ## Remaining gaps and why
 
 - **Entry-point lines are outside in-process coverage.** The final
   `raise SystemExit(main())` / `sys.exit(main())` lines in
-  `check-markdown-links.py` (56), `report-action-freshness.py` (78),
-  `report-advisory-triage.py` (91), `report-external-links.py` (133),
-  `validate-repos.py` (485), and `verify-repository-settings.py` (61) are
-  executed when CI runs the scripts, not when unittest imports them. coverage.py
+  six CLI scripts run during direct invocation, outside the unittest
+  imports. The settings verifier is a manual check. coverage.py
   does not trace a plain subprocess unless it is started with coverage
   ([subprocess measurement](https://coverage.readthedocs.io/en/latest/subprocess.html)).
-  The link checker and advisory triage have subprocess smoke tests; the other
-  entry points rely on their workflow invocation. This is a measurement
-  boundary, not an untested behavior.
+  The link checker and advisory triage have subprocess smoke tests. Exercise
+  other entry points via the documented maintainer commands or their workflows.
 - **Defensive branches stay intentionally narrow.** Unreadable files, retry
   exhaustion, summary writes, and malformed JSON are covered where a test can
   create the condition deterministically. Do not contort a unit test to reach
@@ -143,6 +152,12 @@ Current entries:
 | CC-008 | An unanchored `uses:` search can report commented-out or `run:` text. | GitHub's workflow syntax defines `uses` as a step key ([workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsuses)). **Local observation:** `re.search` matched any line containing the pattern. | Anchor `PINNED` to a step line (`^\s*(?:-\s*)?uses:`) and keep a regression test for comments and `run:` text. | implemented 2026-10-30 | `test_main_ignores_pins_that_are_not_action_step_lines`. |
 | CC-009 | Full-list live validation lets unrelated broken entries block contributor PRs. | **Local observation:** the scheduled validator reported an existing `NOT_FOUND`; GitHub documents that PR workflows normally test a merge commit ([events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)). | Compare the checked-out README to the exact event base SHA; fail closed if the base is unavailable. Keep full scans on main and schedules. | implemented 2026-12-02 | `tests/test_pr_scope.py`; scoped CLI smoke check. |
 | CC-010 | Query strings and fragments were included in repository identities, breaking exception matching. | **Local reproduction:** adding `#readme` to an excepted repository caused a false unlisted-exception configuration error. | Parse URL paths consistently in full and PR-scoped scans. | implemented 2026-12-04 | `tests/test_pr_scope.py`; fragment and query regression cases. |
+| CC-011 | HTTP and mixed-case GitHub links escaped validation while our contributor graph generated a star advisory. | [Python URL parsing](https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlsplit) separates the host, path, query and fragment. **Local observation:** the old case-sensitive matcher missed links the host classifier accepted. | Share repository parsing, flag unsupported entry destinations and exclude the administrative graph in prose. | implemented 2026-12-29 | `test_full_and_changed_scope_agree_on_github_links` and `test_unsupported_destinations_are_visible_to_reviewers`. |
+| CC-012 | Disappearing entries could look like quality improvements. | **Local observation:** the removed Xucion entry appeared resolved in the full scan and unavailable in the star audit. | Compare repository signals with current README membership. Skip unlisted lookups and suppress false resolutions for unavailable projects. | implemented 2026-12-29 | Full, scoped, missing-input and star audit tests. Both live reports classified Xucion as `UNLISTED`. |
+| CC-013 | Protection checks missed disabled linear history and conversation resolution. | [GitHub branch protection](https://docs.github.com/en/rest/branches/branch-protection#get-branch-protection) returns separate enabled flags. **Local observation:** a fixture with both disabled previously passed. | Verify each independently without modifying protection. | implemented 2026-12-29 | `test_linear_history_and_resolution_are_required_independently` and the read-only live check. |
+| CC-014 | Authenticated access could admit non-public projects or score malformed metadata. | [GitHub repository fields](https://docs.github.com/en/rest/repos/repos#get-a-repository) and local private and incomplete fixtures. | Require public visibility and check field types before scoring. | implemented 2026-12-29 | `test_non_public_repositories_fail_even_when_authenticated` and `test_malformed_metadata_fails_without_quality_signals`. |
+| CC-015 | Case changes could duplicate requests or falsely clear a baseline signal. | [GitHub repository parameters](https://docs.github.com/en/rest/repos/repos#get-a-repository) ignore case. | Normalize repository comparisons and retain link labels. | implemented 2026-12-29 | `test_case_only_changes_preserve_repository_signals_but_not_link_labels`. |
+| CC-016 | Malformed protection contexts raised a type error. | Local fixture with an object in the context array. | Report drift without crashing. | implemented 2026-12-29 | `test_malformed_check_names_report_drift_without_crashing`. |
 
 ## Review protocol
 
@@ -158,6 +173,8 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-29: add CC-011 through CC-016 and measure URL, advisory and
+  branch-protection regression coverage across 138 tests.
 - 2026-12-04: record URL identity regression coverage for full and PR scans.
 - 2026-12-02: record PR-scoped validation and the 117-test, 98% branch-mode
   measurement; retain the earlier measurement as a historical baseline.

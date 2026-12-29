@@ -19,16 +19,22 @@ def evaluate_protection(protection: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     checks = protection.get("required_status_checks", {})
     contexts = checks.get("contexts", []) if isinstance(checks, dict) else []
-    if not isinstance(contexts, list) or set(contexts) != REQUIRED_CHECKS:
+    if (not isinstance(contexts, list) or not all(isinstance(item, str) for item in contexts)
+            or set(contexts) != REQUIRED_CHECKS):
         found = ", ".join(sorted(str(context) for context in contexts)) if isinstance(contexts, list) else "invalid value"
         expected = ", ".join(sorted(REQUIRED_CHECKS))
         errors.append(f"required checks differ (expected: {expected}; found: {found})")
     if not isinstance(checks, dict) or checks.get("strict") is not False:
         errors.append("required checks must not require up-to-date branches (strict status checks must be disabled)")
 
-    admins = protection.get("enforce_admins", {})
-    if not isinstance(admins, dict) or admins.get("enabled") is not True:
-        errors.append("branch protection must apply to administrators")
+    for field, message in (
+        ("enforce_admins", "branch protection must apply to administrators"),
+        ("required_linear_history", "linear history must be required"),
+        ("required_conversation_resolution", "review conversations must be resolved"),
+    ):
+        setting = protection.get(field)
+        if not isinstance(setting, dict) or setting.get("enabled") is not True:
+            errors.append(message)
     return errors
 
 
@@ -47,13 +53,17 @@ def main() -> int:
         print(mask_token(f"ERROR: unable to read branch protection: {exc}", token))
         return 2
 
+    if not isinstance(protection, dict):
+        print("ERROR: expected a branch protection object from GitHub.")
+        return 2
     errors = evaluate_protection(protection)
     if errors:
         print("SETTINGS DRIFT:")
         for error in errors:
             print(f"- {error}")
         return 1
-    print("PASS: main protection requires awesome-lint, validate-repos, and secret-scan (not strict/up-to-date); administrators are included.")
+    print("PASS: main requires awesome-lint, validate-repos, secret-scan, linear history and resolved conversations. "
+          "Administrators are included and strict status checks are disabled.")
     return 0
 
 
