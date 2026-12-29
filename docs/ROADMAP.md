@@ -76,8 +76,9 @@ identified priority questions about licensing, implementation and listing
 accuracy. The [eligibility register](reviews/README.md#eligibility-register)
 tracks each priority finding. Follow the [six upstream threads](reviews/README.md#december-2026-findings)
 for replies and review dates.
-The first full scan with `UNKNOWN_LICENSE` on 2026-12-29 identified 15
-repositories. Check for existing decisions before opening any new inquiry.
+The [license review](reviews/2026-12-29-license-review.md) assessed all 15
+`UNKNOWN_LICENSE` results. Check the [five new questions](reviews/README.md#new-license-questions)
+before outreach. Narrow the ops0 description to the client's role separately.
 The [editorial reassessment](reviews/2026-12-29-editorial-reassessment.md) closed the
 Binance wording question. Revisit the skills tracker at monthly triage
 and Soloknuckle when the contributor revises the submission.
@@ -347,6 +348,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record the unidentified-license assessment and pending component questions.
 - 2026-12-29: link the targeted reassessment and distinguish pending decisions.
 - 2026-12-29: record the first advisory scan for GitHub NOASSERTION.
 - 2026-12-29: link the six clarification threads and review dates.
