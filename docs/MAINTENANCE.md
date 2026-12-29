@@ -134,6 +134,7 @@ Governance documents the automation enforces:
 | [contributing.md](../contributing.md)       | Submission process, pre-submission checklist, PR guidance                |
 | [SECURITY.md](../SECURITY.md)               | Reporting policy for vulnerabilities                                     |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community standards; editorial rules for inclusion/removal disagreements |
+| [Review index](reviews/README.md) | Dated assessments, evidence requirements, corrections and decisions |
 | [ROADMAP.md](ROADMAP.md)                    | Planned work, review cadence, revision history                           |
 
 ## Workflows
@@ -746,6 +747,28 @@ links resolve` and exits 0; validate-repos prints `SUMMARY: 0 hard failure(s)`
 with advisory counts and `ACCEPTED EXCEPTIONS` matching the exception registry,
 and exits 0. A status of 2 means the run was incomplete, not clean.
 
+## Listing reviews
+
+Start with the [review index](reviews/README.md), previous decisions and
+[calendar](ROADMAP.md#review-cadence). For a list-wide assessment, record
+the reviewed commit with `git rev-parse HEAD`, disclose local changes and run
+`python3 .github/scripts/validate-repos.py` without `--pr-base`. A PR scan
+cannot establish that a previous finding has cleared. Run the quarterly
+commands below for star and exception reconciliation.
+
+Compare each signal with the baseline, the current README and the evidence
+for that project. Investigate unavailable results before reporting a
+resolution. In the annual review, also inspect unflagged listings for
+relevance, current ownership, implementation, claims and applicable
+[software terms](#verify-software-licensing). For a reported change, focus
+on the affected project and verify the report against current sources.
+
+Publish substantive findings using the [review template](reviews/README.md#review-template)
+in a documentation PR. Keep listing corrections, individual removals and
+authorized registry edits in separate follow-ups. Follow the
+[response and correction procedure](reviews/README.md#follow-up-and-corrections).
+Link the final evidence and decision in the index after verifying the result.
+
 ### Quarterly advisory review
 
 Run the baseline audit and triage report together:
@@ -757,10 +780,9 @@ python3 .github/scripts/report-advisory-triage.py
 
 Review baseline changes separately. Confirm any `UNLISTED` entry against
 the list history and distinguish it from a resolved signal. Never remove a
-list entry based on star count alone. Update `.github/repo-exceptions.json` only for
-an expired exception after a deliberate retain, revise, or remove decision.
-This keeps the list current while avoiding tokens, workflow complexity, and
-frequent maintenance merges.
+list entry based on star count alone. Check exception evidence before the
+review date. Record whether to retain, revise or retire the waiver and
+keep any authorized registry update separate from the report.
 
 ## Community PR review
 
@@ -953,14 +975,10 @@ timestamps. Do not bypass required checks.
 
 ## Review cadence
 
-The [Review Cadence](ROADMAP.md#review-cadence) table in ROADMAP.md is the
-schedule: weekly review of the Monday summary, monthly triage of new and
-overdue advisories, quarterly `--baseline-audit` plus expiry re-checks, and the
-advisory-evidence guidance on PRs with advisory signals, where supporting
-evidence is invited but never required (star counts are advisory-only). The
-`reviewed` date in
-`advisory-baseline.json` and the `review_after` dates in
-`repo-exceptions.json` are the tick marks for that cadence.
+Use the [roadmap calendar](ROADMAP.md#review-cadence) for scheduled and
+event-driven work. Check the [review log](reviews/README.md#follow-up-log)
+against the baseline's `reviewed` date and each exception's `review_after`.
+A dated report does not renew either registry.
 
 ## State facts
 
@@ -991,13 +1009,15 @@ retain their previously recorded scope.
   secret scanning, and push protection are on; non-provider patterns and
   validity checks are off. See the
   [code security settings](#code-security-settings) section.
-- Previously planned work is complete; the roadmap tracks remaining deferred
+- The [review index](reviews/README.md) tracks open editorial findings.
+  The roadmap tracks deferred
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document review discovery, evidence, reconciliation and follow-up.
 - 2026-12-29: map the regression modules and focused discovery command.
 - 2026-12-29: document the Python 3.11 minimum and local Ruff audit.
 - 2026-12-29: document visibility failures, malformed API responses and

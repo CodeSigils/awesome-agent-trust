@@ -90,15 +90,17 @@ The functionality described in a software entry must be available under an
 [SPDX License List](https://spdx.org/licenses/) to identify the exact terms
 and version. SPDX also identifies licenses that lack OSI approval.
 
-The table gives examples. Other OSI-approved licenses qualify on the same
-terms.
+These examples link to the publisher or OSI license text. Other OSI-approved
+licenses qualify on the same terms. Check the actual grant for the component
+described. For GNU licenses, preserve the distinction between `-only` and
+`-or-later` in the project's notice.
 
-| Family | Example SPDX identifiers |
+| Family | Example SPDX identifiers and license texts |
 | --- | --- |
-| Permissive | [ISC](https://opensource.org/license/isc), MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, Zlib |
-| Weak copyleft | MPL-2.0, LGPL-2.1-only, LGPL-3.0-only, EPL-2.0 |
-| Strong copyleft | GPL-2.0-only, GPL-3.0-only |
-| Network copyleft | AGPL-3.0-only |
+| Permissive | [ISC](https://opensource.org/license/isc), [MIT](https://opensource.org/license/mit), [BSD-2-Clause](https://opensource.org/license/bsd-2-clause), [BSD-3-Clause](https://opensource.org/license/bsd-3-clause), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), [Zlib](https://opensource.org/license/zlib) |
+| Weak copyleft | [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/), [LGPL-2.1-only](https://opensource.org/license/lgpl-2-1), [LGPL-3.0-only](https://opensource.org/license/lgpl-3-0), [EPL-2.0](https://www.eclipse.org/legal/epl-2.0/) |
+| Strong copyleft | [GPL-2.0-only](https://opensource.org/license/gpl-2-0), [GPL-3.0-only](https://opensource.org/license/gpl-3-0) |
+| Network copyleft | [AGPL-3.0-only](https://opensource.org/license/agpl-v3) |
 
 ISC qualifies without an exception. It permits commercial use and
 modification and requires copies to retain the copyright and permission
@@ -150,7 +152,9 @@ Projects are excluded if they:
 
 ## Ongoing Review
 
-Inclusion is not permanent. Remove or update an entry when current evidence
+See the [review index](docs/reviews/README.md) for dated findings and
+subsequent decisions. Inclusion is not permanent.
+Remove or update an entry when current evidence
 shows that it no longer meets these criteria, its destination has become
 unsafe, or a repository has moved. Contested removals should cite evidence and,
 unless the destination is clearly unsafe or gone, allow the affected maintainer

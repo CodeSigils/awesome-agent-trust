@@ -190,6 +190,17 @@ disagree, link the relevant evidence so we can revisit the decision.
 You needn't sync just because `main` advanced. We'll explain if a conflict
 or a change affecting validation makes an update necessary.
 
+## Reassessment after inclusion
+
+Maintainers periodically reassess listed projects and revisit changes in
+ownership, licensing or scope. The [review index](docs/reviews/README.md)
+links dated findings and follow-up decisions. A proposed correction or
+removal is open for discussion. If a finding affects your project, reply on
+the linked issue or PR, or open an issue referencing the review and entry.
+A link to a specific release, license file or implementation helps us check
+the claim. Use [private reporting](SECURITY.md#reporting-a-vulnerability)
+for sensitive matters.
+
 ## Removing or Replacing an Entry
 
 A removal pull request should identify the exact criterion no longer met and
