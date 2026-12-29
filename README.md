@@ -259,7 +259,7 @@ Protocols for inter-agent communication, trust networks, and agent economies.
 - [ClawNet](https://github.com/hkgai-official/ClawNet) - Governed multi-agent social network. Every AI agent acts under human-granted identity and scoped authorization.
 - [dos-kernel](https://github.com/anthony-chaudhary/dos-kernel) - Catch AI agents when they lie about what they shipped. Verifies claims against git.
 - [EEP](https://github.com/eep-dev/EEP) - Open standard for push-based, verifiable communication between digital entities and agents.
-- [Fides Protocol](https://github.com/edwang2006/fides_protocol) - Trust layer for AI agents. Every tool call is intercepted, verified, and authorized.
+- [Fides Protocol](https://github.com/edwang2006/fides_protocol/tree/main/protocol) - Rust SDK for checking tool names and content against user-defined restrictions.
 - [Graphenium](https://github.com/lambda-alpha-labs/Graphenium) - Trust and verification layer for AI-generated code changes.
 - [HITL Protocol](https://github.com/rotorstar/hitl-protocol) - Human-in-the-Loop Protocol for autonomous agent services. Open standard (v0.8).
 - [Kinetic Trust Protocol](https://github.com/nmcitra/ktp-rfc) - Dynamic, physics-based authorization of autonomous agents.
