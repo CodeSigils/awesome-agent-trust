@@ -585,7 +585,7 @@ and bumps `reviewed`.
 Structure: `advisories` keyed by soft-check name (`INACTIVE`, `LOW_STARS`,
 `NO_LICENSE`, `UNKNOWN_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
 entries the `owner/repo` pair; for non-GitHub entry links, the display name
-and host). As of 2026-10-17 it holds 2 INACTIVE, 39 LOW_STARS, 19
+and host). As of 2026-12-29 it holds 2 INACTIVE, 38 LOW_STARS, 19
 NO_LICENSE, and 4 UNVALIDATED_LINK entries.
 
 ### repo-exceptions.json
@@ -1029,7 +1029,7 @@ retain their previously recorded scope.
 - `dependency-freshness.yml` reports action SHA drift, external README-link
   health and exception triage every Monday. `validate.yml` checks live advisory drift.
   `dependabot.yml` opens weekly update PRs.
-- Validator baseline: 2 INACTIVE, 39 LOW_STARS, 19 NO_LICENSE, and 4
+- Validator baseline: 2 INACTIVE, 38 LOW_STARS, 19 NO_LICENSE, and 4
   UNVALIDATED_LINK entries;
   the single registered exception waives two soft flags. Live repository state
   is refreshed by the scheduled validator run.
@@ -1046,6 +1046,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: retire the unlisted Xucion LOW_STARS record after verifying
+  the removal and successor. Keep the 25 new signals outside the baseline.
 - 2026-12-29: link the license review and document clause, conversion and service checks.
 - 2026-12-29: document how to check catalog review evidence and component scope.
 - 2026-12-29: distinguish unknown license terms from empty metadata in advisory triage.

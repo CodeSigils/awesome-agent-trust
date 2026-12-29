@@ -84,8 +84,7 @@ Binance wording question. Revisit the skills tracker at monthly triage
 and Soloknuckle when the contributor revises the submission.
 
 Verify disputed claims with maintainers before deciding contested
-removals. Handle the [unlisted record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
-during a separately authorized reconciliation. Track decisions in the
+removals. Keep new signals visible pending the remaining decisions. Track outcomes in the
 [follow-up log](reviews/README.md#follow-up-log).
 
 ## Closed Items
@@ -129,6 +128,12 @@ entry and link it to the earlier decision.
   approval from CI eligibility so that a green check does not obscure
   requested corrections. Keep disclosures optional and avoid unnecessary
   branch updates. No new automated checks or protection changes.
+
+- 2026-12-29: retire the [unlisted Xucion record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
+  from the LOW_STARS baseline after verifying [PR #100](https://github.com/CodeSigils/awesome-agent-trust/pull/100)
+  and the Memory Vault design below. The audit found 38 listed projects
+  still below the threshold and none that crossed it. The baseline now
+  contains 63 signals. No new signals or waivers were added.
 
 - 2026-12-29: remove `Xucion/TEE-backed-Private-Memory-Layer-for-Agents`
   after the [full scan](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52520375210)
@@ -348,6 +353,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: close the obsolete Xucion baseline item separately from listing decisions.
 - 2026-12-29: record the unidentified-license assessment and pending component questions.
 - 2026-12-29: link the targeted reassessment and distinguish pending decisions.
 - 2026-12-29: record the first advisory scan for GitHub NOASSERTION.
