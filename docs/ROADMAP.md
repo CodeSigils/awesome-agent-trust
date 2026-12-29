@@ -49,10 +49,12 @@ Intentional automation gaps (not currently planned for implementation):
 
 - **No auto-updates at all** — by governance design; every baseline/exception change is maintainer-made.
 
-As of 2026-09-27, required PR checks cover format, repository validation, and
-secret scanning. Branch protection applies to administrators. No approving
-review is required because this is a solo-maintainer repository. Dependency
-freshness and advisory drift are reported weekly, and the `LOW_STARS` audit
+As of 2026-12-29, required PR checks cover format, repository validation, and
+secret scanning. Branch protection applies to administrators. GitHub requires
+resolved review conversations but no approving review for this solo-maintainer
+repository. Community reviews follow the [maintainer procedure](MAINTENANCE.md#community-pr-review).
+Contributors need not update a branch just because `main` advanced.
+Dependency freshness and advisory drift are reported weekly, and the `LOW_STARS` audit
 runs with `--baseline-audit`. Retention and waiver decisions remain
 maintainer-made. A maintainer can run
 `verify-repository-settings.py` locally to check branch-protection drift; it
@@ -76,9 +78,17 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-29: document how maintainers verify project claims, communicate
+  decisions and follow up on community submissions. Distinguish editorial
+  approval from CI eligibility so that a green check does not obscure
+  requested corrections. Keep disclosures optional and avoid unnecessary
+  branch updates. No new automated checks or protection changes.
+
 - 2026-12-29: remove `Xucion/TEE-backed-Private-Memory-Layer-for-Agents`
   after the [full scan](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52520375210)
-  failed and both GitHub and its API returned 404. No successor was verified.
+  failed and both GitHub and its API returned 404. The
+  [follow-up review](https://github.com/CodeSigils/awesome-agent-trust/pull/100#issuecomment-8185609923)
+  confirmed shared history and authorship after the initial review missed it.
   The same owner's [Memory Vault design](https://github.com/Xucion/Memory_Vault/blob/cad1cbbe50e8e66c932c48dfadeb7522e3f03a15/docs/DESIGN.md)
   describes simulated attestation with Gramine Direct. SGX and RA-TLS remain
   future work, so the prototype cannot substantiate the original listing.
@@ -302,6 +312,8 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record contributor review practices and correct the Xucion
+  lineage finding while retaining the original removal decision
 - 2026-12-29: record the unavailable Xucion entry and replacement review
 - 2026-12-12: record the reviewed setup-node action update; automation scope
   and required checks are unchanged

@@ -38,8 +38,8 @@ severity levels exist:
 | -------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Repository exists          | GitHub API returns 200                                                    | **Hard failure**                                                               |
 | Not archived               | `archived: false` in API response                                         | **Hard failure**                                                               |
-| Has an open-source license | GitHub detects a license, or a documented specification exception applies | Soft flag for existing entries; normally required for new software submissions |
-| Minimum adoption           | ≥5 stars                                                                  | Advisory observation only; never blocks inclusion or replaces reviewer judgment |
+| License detection          | GitHub detects a license, or a documented specification exception applies | Missing detection is advisory. Reviewers verify software licensing manually. |
+| Star count                 | Below five stars                                                          | Advisory observation only. Never blocks inclusion or replaces reviewer judgment. |
 | Recent activity            | Repository push within the last 12 months                                 | Advisory soft flag; `pushed_at` is only a maintenance proxy                    |
 | Meaningful description     | ≥15 characters describing what it does                                    | Soft flag                                                                      |
 | List entry format          | `- [Name](url) - Description` (must include description after link)       | Soft flag                                                                      |
@@ -53,6 +53,12 @@ If a repository is
 deleted or archived, remove it or replace it with a verified successor. API,
 authentication, and network failures are reported separately and fail closed;
 they are not evidence that a project was deleted.
+
+**Licensing evidence.** A missing GitHub license label calls for manual
+review. Check the license text covering the listed code and reconcile
+conflicting package or PR metadata. Software needs an open-source license.
+The standards and specifications provision below applies to the specification
+itself, not to an unlicensed implementation.
 
 **Soft flags** do not block pull requests. They identify projects that may be
 early-stage, dormant, underspecified, or missing machine-detectable licensing.
@@ -79,6 +85,13 @@ The scheduled dependency-freshness workflow reports pinned GitHub Action SHA
 drift, repository advisory drift, non-GitHub README-link health, and exception
 triage. These freshness and advisory reports are non-blocking and do not
 replace Dependabot review or maintainer decisions.
+
+## Assessing evidence
+
+Describe capabilities available in the linked project today. Identify the
+version and scope of supporting evidence. A reported fixture replay supports
+the behavior exercised by that fixture. It cannot establish production adoption,
+general security or certification. Inclusion is not an endorsement.
 
 ## Categorization Rules
 
