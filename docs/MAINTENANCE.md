@@ -14,37 +14,17 @@ measured scripts change.
 
 ### Maintenance directive
 
-This guide MUST be revisited before and after every relevant repository
-action — including a merge, removal, baseline or exception edit, CI/workflow
-change, dependency change, policy adjustment, or maintainer handover. Each
-revisit must tighten the guide and prevent documented drift: correct stale
-facts, update affected diagrams/inventories/commands, record changed review
-dates, and add a revision-history entry. A change is not fully maintained
-until its implementation, roadmap status, and this guide agree.
+Review this guide and the [roadmap](ROADMAP.md#directive) before and after
+every relevant action, including merges, removals, policy or automation
+changes, registry edits and handovers. Review [coverage evidence](CODE-COVERAGE.md)
+when scripts or tests change. Correct drift in the same change.
 
-After each post-action revisit, the maintainer MUST read
-[ROADMAP.md](ROADMAP.md) in tandem with this guide, and
-[CODE-COVERAGE.md](CODE-COVERAGE.md) when tests or measured scripts changed.
-Reconcile these files: move completed considerations out of the deferred
-section, record new gaps or policy decisions in the roadmap, and ensure all
-revision histories and "as-of" facts describe the same repository state. Treat
-disagreement between the files as documentation drift to resolve before closing
-the action.
-
-This file MUST be updated whenever a roadmap item is completed, a new
-automation is added, or an existing one changes behavior. This is the
-documentation half of the roadmap's
-[Directive](ROADMAP.md#directive): a feature that is implemented but not
-reflected here is not documented.
-
-When a change lands, update at minimum:
-
-1. The [system diagram](#system-overview) if the flow changed.
-2. The [file inventory](#file-inventory) table (add/remove/edit rows).
-3. The [workflow](#workflows) or [script](#scripts-reference) sections that
-   describe the changed behavior.
-4. The [maintenance commands](#maintenance-commands) cheat sheet.
-5. Any "as of" dates or state facts, and the revision history at the bottom.
+Edit this guide when operations change. Update affected commands, diagrams,
+inventory, workflow or script descriptions, current facts and revision
+history. Update the roadmap for decisions, deferred work or completed plans.
+Record individual cases in the [follow-up log](reviews/README.md#follow-up-log)
+and link to them when they change a procedure or policy. A review that
+leaves guidance accurate needs no additional history entry.
 
 ## System overview
 
@@ -117,7 +97,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/advisory-baseline.json`](../.github/advisory-baseline.json)                           | Observed soft-flag snapshot (maintainer-owned, dated)            |
 | [`.github/repo-exceptions.json`](../.github/repo-exceptions.json)                               | The only place soft checks may be waived (maintainer-owned)      |
 | [`.github/ISSUE_TEMPLATE/project-proposal.yml`](../.github/ISSUE_TEMPLATE/project-proposal.yml) | Issue form for proposals and eligibility questions               |
-| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 10-item submission checklist                |
+| [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | Maintenance summary or one-project submission and checklist      |
 | [`.env.example`](../.env.example)                                                              | Documents the `gh auth login` path and local token overrides     |
 | [`package.json`](../package.json)                                                               | npm scripts (`lint` -> awesome-lint, `test` -> unittest)         |
 | [`tests/`](../tests/) | Regression suites by responsibility and shared script loading in `_support.py` |
@@ -700,6 +680,22 @@ Use this section when transferring operational ownership. Account-specific
 values are intentionally not recorded here; verify them in the repository
 settings before the outgoing maintainer leaves.
 
+### Continuity exercise
+
+Before handing over, ask a willing reviewer to use public material to
+trace one open finding, identify its criterion and revision, locate
+the upstream thread and explain the next action and required checks.
+Compare their result with the register. Correct any ambiguity in the
+owning guide. This exercise needs no write access or confidential material.
+
+If the maintainer is unavailable, reviewers may gather public evidence
+and identify urgent cases. Defer disputed decisions until an authorized
+maintainer can act. Keep [security reporting](../SECURITY.md#reporting-a-vulnerability)
+separate from [conduct reports](../CODE_OF_CONDUCT.md#enforcement).
+At handover, verify the published contact routes from a signed-out view.
+Confirm the recipients' consent before listing a primary or alternate
+contact. Never forward a private report to its subject.
+
 ### What the maintainer can access
 
 The workflow definitions in `.github/workflows/` and automation code in
@@ -720,8 +716,10 @@ process for replacing them when needed.
    `awesome-lint`, `validate-repos`, and `secret-scan`, including for
    administrators, linear history and resolved conversations. Run
    `verify-repository-settings.py` with an authenticated
-   GitHub CLI session. Confirm whether direct pushes are permitted; the
-   preferred path is a pull request.
+   GitHub CLI session. Always use a pull request and squash merge.
+   The verifier checks status contexts and branch controls. Inspect required
+   reviews and applicable rulesets separately before describing what GitHub
+   enforces. See the [governance review](research/2026-12-29-governance-and-maintainer-review.md#3-distinguish-github-enforcement-from-repository-policy).
 3. In **Settings → General**, confirm `delete_branch_on_merge` matches the
    merge-settings state fact below and `allow_auto_merge` matches the git
    workflow section. If a co-maintainer with write access is onboarded, note
@@ -906,6 +904,23 @@ review date. Record whether to retain, revise or retire the waiver and
 keep any authorized registry update separate from the report.
 
 ## Community PR review
+
+### Conflicts and reconsideration
+
+Apply the same [criteria](../CRITERIA.md) to owner-affiliated and external
+projects. A deciding maintainer with a material personal or financial
+interest should disclose the relevant relationship without personal details,
+invite an uninvolved reviewer to examine the evidence and defer a disputed
+ruling until independent input is available. Record who made the decision
+and why. Do not require contributors to disclose relationships or imply
+an independent review occurred without evidence.
+
+For a [challenge](../contributing.md#reconsidering-a-decision), recheck the
+claim, criterion, pinned revision and any new evidence. Reply in the
+existing thread where possible. Explain the outcome and what would change
+it. Link corrections in the [follow-up log](reviews/README.md#follow-up-log).
+Silence alone never establishes ineligibility. Keep private conduct and
+security reports out of public editorial records.
 
 ### Establish what is being submitted
 
@@ -1197,6 +1212,9 @@ either registry.
 Use the [peer comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
 for examples of validation and review practices. Check current GitHub
 documentation and live settings before adopting another project's controls.
+Use the [complexity baseline](research/README.md#maintenance-complexity-baseline)
+at the existing six-month review. Investigate changes that repeatedly
+increase maintenance work or spread one decision across several modules.
 
 Before expanding the toolchain, compare the proposed change with the
 [engineering baseline](research/2026-12-29-maintenance-architecture-and-sustainability.md) and its
@@ -1249,6 +1267,9 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document continuity and conflict handling, separate maintenance
+  submissions, clarify guide updates and link the complexity baseline.
+- 2026-12-29: distinguish the PR-only working rule from the settings verifier's scope.
 - 2026-12-29: distinguish unknown license identifiers from malformed GitHub responses.
 - 2026-12-29: link the comparative review of 19 curated lists.
 - 2026-12-29: link the CI sample and distinguish completion gaps from actual waits.

@@ -18,15 +18,13 @@ marks for the [Review Cadence](#review-cadence) below.
 
 ## Directive
 
-This roadmap MUST be revisited before and after every meaningful action or
-decision about this repository — every merge, removal, baseline or exception
-edit, CI change, or policy adjustment. Each revisit must also tighten the
-roadmap itself: strike superseded items, correct stale estimates, dates, or
-cadence notes, and fold lessons learned back into the outstanding work.
-Completed entries are retained rather than struck, because the reason a
-decision was made outlives the work it decided; strike one only when a later
-entry replaces it. A roadmap that is not re-read before and after each change
-is not a record; it is documented drift.
+Review the roadmap and [maintenance guide](MAINTENANCE.md#maintenance-directive)
+before and after every meaningful action, including merges. Edit the roadmap
+when a decision, planned change or review cadence changes. Move completed work
+out of future considerations and record the date and rationale. Link earlier
+decisions when superseding them. Keep individual listing outcomes in the
+[review log](reviews/README.md#follow-up-log). Skip duplicate history entries
+when the decision and operating guidance remain accurate.
 
 ## Current Automation State
 
@@ -41,7 +39,9 @@ for usage and access requirements. Update both guides when automation changes.
 | `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
-Plus the non-CI automation: the issue template (`project-proposal.yml` with category dropdown) and the PR template's 10-item checklist — both shape submissions.
+The [proposal form](../.github/ISSUE_TEMPLATE/project-proposal.yml) asks for
+category and component evidence. The [PR template](../.github/pull_request_template.md)
+separates maintenance work from the one-project checklist.
 
 Intentional automation gaps (not currently planned for implementation):
 
@@ -316,9 +316,24 @@ No language migration, new automation or shorter merge procedure is approved.
 The [19-list comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
 supports retaining PR-scoped validation and manual license review.
 The [governance review](research/2026-12-29-governance-and-maintainer-review.md)
-identifies outstanding questions about continuity and confidential reporting.
-The [nullable license identifier correction](CODE-COVERAGE.md#issue-register)
-preserves manual review for valid but unidentified licenses.
+led to [continuity guidance](MAINTENANCE.md#continuity-exercise), a
+[reconsideration procedure](MAINTENANCE.md#conflicts-and-reconsideration)
+and [nullable identifier tests](CODE-COVERAGE.md#issue-register).
+Keep the existing eligibility rules and required checks. At the next review,
+check ten consecutive decisions for traceability and look for repeated
+requests for missing component evidence.
+
+**Open owner decision.** Confirm a monitored private conduct channel and a
+consenting alternate for complaints involving the owner. Verify both routes
+before publishing them in the [conduct policy](../CODE_OF_CONDUCT.md#enforcement).
+GitHub's platform reporting process does not provide project-level triage.
+
+**Branch rules.** Retain the PR-only working rule. GitHub supports
+[requiring a PR without an approval](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging).
+This would preserve the single maintainer's ability to merge their own
+work. Before enabling it, verify the existing checks, fork and Dependabot
+paths and administrator recovery. No change to live protection is part of
+this review.
 
 ## Future considerations
 
@@ -383,6 +398,8 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: separate maintenance submissions, keep case evidence in the
+  review log, document conflicts and record the complexity baseline.
 - 2026-12-29: flag blank or null SPDX identifiers and reject malformed fields in populated objects.
 - 2026-12-29: add peer evidence and record open governance and metadata questions.
 - 2026-12-29: record the 30-day CI comparison and dependency and validator findings.

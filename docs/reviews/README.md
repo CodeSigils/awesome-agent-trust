@@ -163,6 +163,23 @@ each unresolved entry against current upstream files and any replies.
 Record the evidence and next step even if the question remains open.
 These dates are review points. Silence alone never triggers removal.
 
+For the January review, start with the [five new license questions](#new-license-questions)
+and the six open threads below. At the December 29 recheck all eleven
+threads and the [skills tracker request](https://github.com/linny006/awesome-agent-skills/issues/11)
+were open without comments. All twelve project tips matched the reviewed
+revisions. Keep the four drafts open pending the following evidence.
+
+| Draft | Question for the next review |
+| --- | --- |
+| [#112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) | Does the independent profile qualify for the standards category, or is a primary source available? |
+| [#113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) | Which grant covers the AgentDNAI implementation? |
+| [#114](https://github.com/CodeSigils/awesome-agent-trust/pull/114) | Is there now working Preventra code or an implementable specification? |
+| [#120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) | Do selection and release records support the skills curation category? Check at monthly triage. Draft `0a34068` conflicts with the adjacent [Binance correction](https://github.com/CodeSigils/awesome-agent-trust/pull/121). Preserve that correction when refreshing the draft. |
+
+[Soloknuckle #98](2026-12-29-editorial-reassessment.md#soloknuckle) is
+separate. Recheck the license attribution and the distinction between diff
+scanning and project checks when the contributor revises the submission.
+
 | Project | Status | Evidence and next action |
 | --- | --- | --- |
 | smouj/agentdnai | Awaiting response | [Asked 2026-12-29](https://github.com/smouj/agentdnai/issues/48). [Root restrictions](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/LICENSE#L1-L32) and [package declaration](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/package.json#L6) conflict with software eligibility. [PR #113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) proposes removal. Verify any qualifying grant for the identity and audit components before deciding. |
