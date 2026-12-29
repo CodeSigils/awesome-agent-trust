@@ -74,7 +74,8 @@ individual links or Action pins. Unreadable inputs fail the reporting job.
 The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
 identified priority questions about licensing, implementation and listing
 accuracy. The [eligibility register](reviews/README.md#eligibility-register)
-tracks each priority finding and the evidence needed to close it.
+tracks each priority finding. Follow the [six upstream threads](reviews/README.md#december-2026-findings)
+for replies and review dates.
 Verify disputed claims with maintainers before deciding contested
 removals. Handle the [unlisted record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
 during a separately authorized reconciliation. Track decisions in the
@@ -340,6 +341,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the six clarification threads and review dates.
 - 2026-12-29: link project-level review outcomes and outstanding eligibility work.
 - 2026-12-29: reconcile workflow scope, report failure handling, external
   link inventory and completed verifier coverage with the maintenance guide.

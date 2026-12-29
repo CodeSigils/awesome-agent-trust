@@ -762,7 +762,8 @@ commands below for star and exception reconciliation.
 
 Check the [eligibility register](reviews/README.md#eligibility-register) for
 earlier findings under the current and former names. Verify owner and history
-before carrying a finding forward. At monthly triage, check each open row
+before carrying a finding forward. Check linked threads before any authorized follow-up to avoid duplicate
+requests. At monthly triage, check each open row
 against current files, linked discussions and the listing on `main`.
 Record the response or next question. A draft removal remains a proposal.
 
@@ -1032,6 +1033,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: check existing upstream requests before following up.
 - 2026-12-29: document eligibility tracking and verify the Cullis SDK scope on main.
 - 2026-12-29: reconcile workflow triggers, validation scope, local checks and
   reporting behavior with the scripts. Link the agent routing guide.
