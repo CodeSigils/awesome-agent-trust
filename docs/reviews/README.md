@@ -8,7 +8,7 @@ A review records evidence as of its date. Check the [current list](../../README.
 
 | Date | Scope | Status and next step |
 | --- | --- | --- |
-| [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Review the [proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
+| [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Two standards descriptions corrected. Review the [remaining proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
 
 ## When to review
 
@@ -71,12 +71,12 @@ determine CI failures.
 
 ### Follow-up log
 
-The following proposals address [standards entries in the December review](2026-12-29-advisory-review.md#four-external-standards-entries).
+The following decisions address [standards entries in the December review](2026-12-29-advisory-review.md#four-external-standards-entries).
 
-| Action date | Entry | Status | Proposal and evidence |
+| Action date | Entry | Status | Decision and evidence |
 | --- | --- | --- | --- |
-| 2026-12-29 | W3C Decentralized Identifiers | Open | [PR #107](https://github.com/CodeSigils/awesome-agent-trust/pull/107) distinguishes the subject from the controller under [DID Core B.9.2](https://www.w3.org/TR/did-core/#set-2-the-did-subject-is-not-the-did-controller). |
-| 2026-12-29 | ERC-8004 Registry | Open | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) identifies the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
+| 2026-12-29 | W3C Decentralized Identifiers | Resolved | [PR #107](https://github.com/CodeSigils/awesome-agent-trust/pull/107) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/35236c07307d6347389fb0be8cbc5171488baf36) to distinguish the subject from the controller under [DID Core B.9.2](https://www.w3.org/TR/did-core/#set-2-the-did-subject-is-not-the-did-controller). |
+| 2026-12-29 | ERC-8004 Registry | Resolved | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/d4898c2c72ced63e5b77c31cefe7ac5a48697ed4) to identify the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
 
 ## Review template
 

@@ -768,6 +768,8 @@ in a documentation PR. Keep listing corrections, individual removals and
 authorized registry edits in separate follow-ups. Follow the
 [response and correction procedure](reviews/README.md#follow-up-and-corrections).
 Link the final evidence and decision in the index after verifying the result.
+A wording correction can resolve an editorial finding while the external
+link still requires manual review. See the [standards follow-ups](reviews/README.md#follow-up-log).
 
 ### Quarterly advisory review
 
@@ -1017,6 +1019,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: verify the DID and ERC-8004 corrections on main. The external
+  link signals still apply because the names and destinations did not change.
 - 2026-12-29: document review discovery, evidence, reconciliation and follow-up.
 - 2026-12-29: map the regression modules and focused discovery command.
 - 2026-12-29: document the Python 3.11 minimum and local Ruff audit.

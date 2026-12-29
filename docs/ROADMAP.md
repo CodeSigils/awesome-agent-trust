@@ -83,6 +83,9 @@ during a separately authorized reconciliation. Track decisions in the
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
 
+- 2026-12-29: clarify DID control and the draft status and scope of ERC-8004.
+  The [review log](reviews/README.md#follow-up-log) links both decisions.
+  The external destinations remain subject to manual review.
 - 2026-12-29: establish [dated listing reviews](reviews/README.md) and link
   license texts from [the criteria](../CRITERIA.md#software-licensing).
   Keep eligibility decisions and registry changes separate from assessments.
@@ -345,6 +348,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record both standards corrections in the review log.
 - 2026-12-29: record periodic and event-driven reviews and open editorial work.
 - 2026-12-29: record test suite organization.
 - 2026-12-29: record the Python maintenance audit.
