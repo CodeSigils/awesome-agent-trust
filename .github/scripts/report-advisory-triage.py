@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -106,7 +106,7 @@ def main() -> int:
     report, annotations = render_report(
         baseline=baseline,
         exceptions=exceptions,
-        today=datetime.now(timezone.utc).date(),
+        today=datetime.now(UTC).date(),
     )
     warnings = [error for error in (baseline_error, exceptions_error) if error]
     if warnings:

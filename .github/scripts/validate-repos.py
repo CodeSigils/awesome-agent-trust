@@ -12,7 +12,7 @@ import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 README_PATH = REPO_ROOT / "README.md"
 EXCEPTIONS_PATH = REPO_ROOT / ".github" / "repo-exceptions.json"
 BASELINE_PATH = REPO_ROOT / ".github" / "advisory-baseline.json"
-NOW = datetime.now(timezone.utc)
+NOW = datetime.now(UTC)
 MAX_WORKERS = 8
 
 UNAVAILABLE = {"NOT_FOUND", "NOT_PUBLIC", "ARCHIVED"}
@@ -104,7 +104,7 @@ def entry_flags_for(entries: list[tuple[int, str, str]]) -> dict[str, list[str]]
 
 def load_exceptions(path: Path, *, today: date | None = None) -> tuple[dict[str, set[str]], list[str]]:
     """Load reviewed exceptions and return them with configuration errors."""
-    today = today or datetime.now(timezone.utc).date()
+    today = today or datetime.now(UTC).date()
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -252,7 +252,7 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
     pushed_at = data["pushed_at"]
     if pushed_at is not None:
         try:
-            pushed = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
+            pushed = datetime.fromisoformat(pushed_at)
             if pushed.tzinfo is None:
                 raise ValueError("pushed_at must include a timezone")
             result["last_commit_days_ago"] = (now - pushed).days
