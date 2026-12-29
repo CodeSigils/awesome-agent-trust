@@ -14,6 +14,10 @@ Provide links or concise evidence for licensing, maintenance, adoption,
 independent verification, governance, or a recognized standards process.
 Explain any requested exception explicitly.
 
+If you wish, tell us how you are connected to the project and whether you used
+AI assistance. Independent submissions are welcome. If citing a test or
+reproduction, link the result and say which version and behavior it covers.
+
 ## Checklist
 
 - [ ] This pull request adds or changes one project.
@@ -24,9 +28,10 @@ Explain any requested exception explicitly.
 - [ ] The description states factual utility rather than copying marketing.
 - [ ] The project is not a tutorial, sample, hackathon demo, workshop, or
       closed commercial product.
-- [ ] I explained any new advisory signal or requested exception above.
+- [ ] I explained any requested exception and included useful advisory context where available.
 - [ ] I did not edit the maintainer-owned advisory baseline or exception
       registry unless a maintainer requested it.
 - [ ] `npm ci`, `npm run lint`, `npm test`,
       `python3 .github/scripts/check-markdown-links.py`, and
-      `python3 .github/scripts/validate-repos.py` pass locally.
+      `python3 .github/scripts/validate-repos.py --pr-base <base-sha>` pass
+      locally. If a check could not run, leave this unchecked and explain why.

@@ -721,66 +721,139 @@ an expired exception after a deliberate retain, revise, or remove decision.
 This keeps the list current while avoiding tokens, workflow complexity, and
 frequent maintenance merges.
 
+## Community PR review
+
+### Establish what is being submitted
+
+Read the proposal, commits, complete diff, comments and outstanding review
+threads. Record the base and head SHAs. For a list entry, apply
+[CRITERIA.md](../CRITERIA.md) and the [submission checklist](../contributing.md#pre-submission-checklist).
+Check for an existing entry under another name or URL, choose the primary
+category, and check alphabetical placement and one factual sentence.
+
+Use public evidence proportionate to the claim:
+
+- Compare the PR account with the project owner, linked commits, releases
+  and maintainer records. Organization ownership and an individual's role
+  are different claims. Report what you could verify. Accept independent
+  submissions without asking for personal identification or private data.
+- Check the actual license and scope of the open component, recent activity,
+  source, tests and documentation. Link to a specific revision for contested
+  claims. Separate optional integrations from defaults, prototypes from
+  deployed features and planned capabilities from current ones.
+- For adoption or reproduction claims, identify who ran what, on which
+  version, and any invitation or sponsorship disclosed. Distinguish reading
+  a report from reproducing it. Welcome voluntary disclosures, including AI
+  assistance. Apply the same evidence standard to everyone.
+- For removals, confirm a missing destination separately from an API outage.
+  A 404 alone cannot explain why it is unavailable. Follow redirects, shared
+  commits, tags and maintainer statements before substituting a successor.
+  Recheck its capabilities even when lineage is clear. Follow the
+  [contested removal procedure](../contributing.md#removing-or-replacing-an-entry).
+  Correct mistakes publicly in the original thread and update the decision
+  record, as in [the Xucion follow-up](https://github.com/CodeSigils/awesome-agent-trust/pull/100#issuecomment-8185609923).
+
+### Validate the reviewed change
+
+Before approving a fork run, match its repository, event and head SHA to
+the PR. Inspect what will run, including workflow, script, package and
+dependency changes. Keep untrusted code away from credentials and privileged
+runners. For a listing, apply the reviewed Markdown diff to a disposable
+checkout of current `main` and use the trusted base's tooling. Do not execute
+the listed project's code merely to assess inclusion.
+
+Run lint, tests and local link checks from the maintenance commands above.
+For a combined checkout use `python3 .github/scripts/validate-repos.py --pr-base <base-sha>`
+with the exact base used for that checkout. Check the parents of a cached
+test merge before relying on it. If the base is unavailable, report the
+check as incomplete. Separate changed-entry failures from existing full-list
+issues. A low star count alone needs neither a waiver nor a change request.
+
+### Give a decision in the PR conversation
+
+For an external submission use GitHub's review actions on the reviewed
+commit. These are editorial decisions. A solo maintainer can merge without
+a required approval, so check the discussion even when GitHub shows green.
+
+| Decision | When to use it | Next step |
+| --- | --- | --- |
+| Approve | The entry meets the criteria and the wording is accurate. | Thank the contributor and merge once the required checks pass. |
+| Request changes | A specific correction is necessary. | Link evidence, explain the impact and offer wording where useful. Review the revision and approve when addressed. |
+| Comment | A suggestion is optional or a question would help. | Say whether the contributor needs to respond. |
+| Defer | Evidence or validation is incomplete. | Leave the PR open, explain the uncertainty and say what would resolve it. |
+| Close | A confirmed exclusion, duplicate or unresolved substantive issue prevents inclusion. | Cite the criterion and explain what would justify reconsideration. |
+
+Defer and close are dispositions, not GitHub review buttons. For your own
+PR, record the rationale in the description or a comment. Never self-approve.
+Keep sensitive findings in the [private reporting channel](../SECURITY.md).
+
+Address the contributor by @username, thank them, acknowledge useful
+disclosures, explain what you checked and give the next action. Use the PR
+conversation instead of opening a separate discussion. Adapt the wording
+to the evidence. Two examples:
+
+> Hi @username, thanks for the submission. The SDK guide says the merchant
+> contacts the buyer. Could you change “asks the buyer” to “supports buyer
+> approval”? I'll review the update on this branch.
+
+> Hi @username, thanks for linking the replay report. I checked the verifier
+> and the license. The entry accurately describes archive integrity checks.
+> I'm approving it for Audit Trails & Observability.
+
+After about seven days without a reply, consider a friendly reminder. After
+about fourteen days, consider a small editorial fix if the contributor
+permits maintainer edits and the maintainer has authorized the change.
+Explain the edit, preserve intent and attribution, and rerun checks. Leave
+substantive changes to the contributor. These are flexible reminders.
+Silence alone never implies consent or warrants closure.
+
+### Merge and follow through
+
+Recheck the head SHA, diff, review decisions, resolved conversations and
+the three required checks on that head. Revisit new commits before merging.
+For an authorized external merge use
+`gh pr merge N --squash --match-head-commit <reviewed-sha>`. Preserve the
+contributor's authorship and review the squash message for unintended trailers.
+
+Confirm GitHub reports the merge, fetch and prune, fast-forward a clean local
+`main`, and verify the resulting entry and attribution. Follow the full-list
+validation and CodeQL runs on the merge SHA. Report failures with links and
+distinguish pre-existing problems from regressions. Confirm local status and
+branch cleanup. Revisit this guide and the roadmap for affected decisions.
+
 ## Git workflow hygiene
 
-- **Squash-merge every PR** (`gh pr merge N --squash --delete-branch`). Main
-  history stays one commit per PR, and `--delete-branch` keeps remote hygiene
-  automatic. The branch is also removed by the `delete_branch_on_merge`
-  setting, so both paths end with one branch on the remote — see the `--auto`
-  and fork caveats below for what the setting cannot reach.
-- **Start new branches from a synced main**: `git checkout main && git pull`
+- **Squash-merge every PR.** For community contributions follow the
+  [review procedure](#community-pr-review). For same-repository work use
+  `gh pr merge N --squash --delete-branch` after review.
+- **Start new branches from a synced main**: `git switch main && git pull --ff-only`
   first. A merge to main can leave other open PR branches behind (and
   sometimes conflicting), even though strict up-to-date is disabled.
 - **Merge related PRs oldest-first**, and prefer ready contributor PRs before
   routine Dependabot PRs when practical. This reduces avoidable BEHIND/conflict
   churn and review disruption.
-- **Refreshing a stale/conflicting branch** (auto-merge is enabled for this
-  repo; the local recipe below covers fork PRs and cases where `--auto` was
-  not set, since `gh pr update-branch` / the update-branch API are unavailable
-  and `allow_update_branch` is false):
-  `git -c credential.helper= fetch origin main && git rebase origin/main`,
-  then `git push --force origin HEAD:<branch>`. Force-pushing your own
-  feature branch is safe. Refresh when there is a conflict, when CI context
-  depends on latest `main`, or when an exact merge-result review is needed.
-- **Use a full clone, not `--depth 1`.** Shallow clones have no
-  remote-tracking refs, which is why `--force-with-lease` fails there.
-- **`npm run lint` fails on an unpushed branch** with `Awesome list must
-  reside in a valid git repository`. The message misreports the cause:
-  awesome-lint asks git which remote the current branch is paired with, and
-  that pairing is recorded only in local configuration, which `git push`
-  writes and no clone receives. An absent pairing means *this branch is not
-  on the remote yet*, not *this is not a real repository*. Publish the
-  branch with `git push -u origin HEAD` and rerun the check. Do not hardcode
-  awesome-lint's `--repo-url` option to silence it: that option exists to
-  prove the working copy is the intended repository, and a fixed URL would
-  satisfy the rule even when the wrong repository is cloned. CI is not
-  affected, because the runner clones and the checkout step creates the
-  pairing.
+- **A behind branch alone needs no sync.** Test against current `main`
+  locally. Request a refresh for a conflict or a concrete dependency on
+  the new base. Explain why. Prefer a normal merge of the base into the
+  branch when a refresh is needed. Never rewrite a contributor's branch.
+  For an authorized rebase of your own branch, first verify its remote
+  tip and use `git push --force-with-lease=refs/heads/<branch>:<verified-sha> origin HEAD:<branch>`.
+  Stop and inspect if the lease fails.
+- **Lint on a local branch.** If awesome-lint reports an invalid repository,
+  check the remote and upstream with `git remote -v` and `git branch -vv`.
+  A new local review branch can track the verified base temporarily with
+  `git branch --set-upstream-to=origin/main`. Publish only to the intended
+  feature branch with `git push -u origin HEAD` when authorized.
 - **`git branch -d` rejects squash-merged branches** — "not fully merged" is
   expected, because the squash commit isn't a descendant of the branch tip.
   Confirm the content is on main, then delete with `-D`.
-- **Auto-merge is enabled** (`allow_auto_merge`, enabled 2026-09-23): merge
-  with `gh pr merge N --auto --squash --delete-branch` so GitHub absorbs the
-  behind-state and stale PRs self-merge once checks pass.
-- **`--auto` cannot delete the branch at merge-request time.**
-  `gh pr merge --auto` returns as soon as auto-merge is queued, and `gh` cannot
-  delete a branch that still has an open PR — so `--delete-branch` is a no-op
-  there. Deletion then happens later, when GitHub performs the queued merge and
-  the `delete_branch_on_merge` setting (enabled 2026-10-05) fires. Expect the
-  branch to still be present immediately after `MERGED` and gone a moment
-  later; confirm with `git ls-remote --heads origin` rather than assuming a
-  failed delete. Prune by hand with `git push origin --delete <branch>` only if
-  it is still there.
-- **A fork PR's branch is never touched.** `contributing.md` asks contributors
-  to fork, so an external submission's head branch lives in the contributor's
-  repository. Neither `--delete-branch` nor `delete_branch_on_merge` reaches
-  across a fork, and the maintainer has no push access to delete it. Nothing to
-  clean up on this side, and the contributor keeps their own history. Leaving
-  a same-repo branch behind is not harmless in the same way a fork branch is:
-  a squash merge rewrites history, so a merged branch is not a copy of main
-  and a later branch started from it carries a wrong base.
-- **External contributor PRs are review-first, not auto-merged.** `--auto` is
-  for PRs the maintainer has already triaged.
+- **Auto-merge is optional** for reviewed maintainer work. Never use it to
+  skip human review of dependency updates or to queue external contributions.
+  For queued merges, wait for the merge before verifying automatic branch
+  deletion. Prune only confirmed merged, same-repository branches.
+- **Leave fork branches intact.** A contributor allowing maintainer edits
+  does not authorize rewriting or deleting their branch. Cleanup applies
+  to our local review branches and our own remote branches only.
 
 ## 2026-12-02 Actions incident
 
@@ -849,6 +922,8 @@ As of 2026-10-27:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document community review, fork safety, contributor feedback
+  and verification after merge. Reconcile sync and branch cleanup guidance.
 - 2026-12-29: remove the unavailable TEE-backed Private Memory entry after
   checking the proposed replacement. Record the evidence in the roadmap
   and drop the stale test count from the validation instructions.

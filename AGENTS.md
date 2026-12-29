@@ -10,12 +10,33 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
   up-to-date-before-merge is disabled (2026-12-19) to reduce Dependabot-merge
   BEHIND churn for contributor PRs. Linear history required. Direct pushes
   fail, including for admins.
-- Never push directly to `main`. Use: branch → PR → squash merge
-  (`gh pr merge --auto --squash --delete-branch` is the normal flow).
+- Never push directly to `main`. Squash-merge through a PR. Reserve auto-merge
+  for reviewed maintainer work. Review community submissions before merging.
 - Run `git status` and `git fetch origin` first, before starting any work.
-- Never rebase or rewrite a pushed PR branch except when needed to resolve a
-  conflict or refresh a stale branch for review/CI
-  (`git rebase origin/main` then `git push --force-with-lease`).
+- Being behind `main` alone requires no sync. Test the combined changes locally.
+  Ask for an update only for conflicts or a concrete dependency on the new base.
+  Never rewrite a contributor's branch. See [Git workflow hygiene](docs/MAINTENANCE.md#git-workflow-hygiene).
+
+## Community PR review
+
+Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
+[inclusion criteria](CRITERIA.md) and [contributor guidance](contributing.md).
+Keep a review-only request read-only. Obtain authorization for public responses,
+workflow approvals, contributor edits and delivery unless already given.
+
+1. Read the diff, discussion and prior reviews. Verify the destination,
+   contributor relationship where claimed, license, implementation, category,
+   duplicates and evidence. Welcome third-party and AI-assisted submissions.
+2. Inspect what a fork workflow will run before approving it. Validate the
+   reviewed head against current `main`. Report limits and separate advisory
+   findings from failures.
+3. Address the contributor by @username in the PR, thank them, cite evidence
+   and give a next step. Use **Approve** for acceptance, **Request changes**
+   for required corrections and **Comment** for optional feedback. A green
+   merge button does not settle outstanding editorial requests.
+4. Recheck the head, review threads and required checks before merging.
+   Preserve attribution, verify the result on `main` and report post-merge
+   failures separately. Leave the contributor's fork intact.
 
 ## Before editing anything
 
@@ -34,9 +55,9 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
 
 ## Repo invariants
 
-- A sub-five-star repository is a secondary advisory signal only; it does
-  not gate inclusion or require an exception. Exception requests are for
-  real policy departures (no open license, standards-only doc site).
+- Fewer than five stars is advisory and needs no exception. Verify software
+  licensing manually when detection fails. See [CRITERIA.md](CRITERIA.md)
+  for the narrow treatment of standards and specifications.
 - Do not edit `.github/advisory-baseline.json` or
   `.github/repo-exceptions.json` unless a maintainer explicitly asks.
 - For PR validation, distinguish changed-entry failures from existing list

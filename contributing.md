@@ -19,16 +19,14 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **No star counts** in the description. If a project is notable for its
   adoption, mention it qualitatively.
 - **Categories** are organized by function. If a project spans multiple
-  categories, choose the primary one and cross-link if needed.
+  categories, list it once under its primary function.
 - **Ordering** is alphabetical by displayed project name within each category,
   case-insensitively. Do not use position to imply ranking.
 - **No commercial products** unless they have a meaningful open-source
   component or are an open standard.
-- **No projects without a public source repository on a recognized code
-  host.** Software entries normally require an open-source license as well;
-  standards and specifications are the documented exception, see
-  [CRITERIA.md](CRITERIA.md). Landing pages and documentation sites alone do
-  not qualify.
+- **Software entries require public source on a recognized code host and
+  an open-source license.** See [CRITERIA.md](CRITERIA.md) for the separate
+  treatment of standards and specifications.
 - **Check for duplicates** before submitting.
 
 ## Pre-Submission Checklist
@@ -55,7 +53,12 @@ Before opening a pull request, confirm each item:
 - [ ] `npm run lint` passes locally
 - [ ] `npm test` passes locally
 - [ ] `python3 .github/scripts/check-markdown-links.py` passes locally
-- [ ] `python3 .github/scripts/validate-repos.py` passes locally
+- [ ] `python3 .github/scripts/validate-repos.py --pr-base <base-sha>` passes locally
+
+Replace `<base-sha>` with the commit your branch started from. For example,
+if `upstream/main` tracks this repository and is current, use
+`git merge-base HEAD upstream/main` to find that commit. If a check cannot
+run, tell us which one and why. Never post credentials or sensitive logs.
 
 ## Quality criteria
 
@@ -105,8 +108,8 @@ GitHub URLs on pull requests; scheduled, main-branch, and default local runs
 check every listed GitHub repository. Ordering and configuration are always
 checked for the entire list:
 - Exists and is not archived (hard failure — blocks merge)
-- Has an open-source license (soft flag)
-- Has ≥5 stars (advisory soft flag)
+- Missing license detection prompts manual review of the license
+- Fewer than five stars triggers an advisory only
 - Has a meaningful description (soft flag)
 - List entry in README includes a description after the link (soft flag)
 - Repository pushed to within the last 12 months (advisory soft flag;
@@ -152,11 +155,29 @@ behind each test-quality decision. Review it together with
 1. Fork this repository and create a focused branch.
 2. Add one project to the appropriate `README.md` category.
 3. Complete the pull request template with relevance and quality evidence.
-4. Explain any advisory signal or requested policy exception; do not edit the
-   maintainer-owned baseline or exception registry yourself.
+4. Explain any requested exception and share useful advisory context if
+   available. Leave the maintainer-owned baseline and exception registry
+   unchanged.
 5. Submit the pull request and resolve review conversations. All required CI
    jobs must pass before merge — format checks (awesome-lint), repository
    validation (validate-repos), and secret scanning (gitleaks).
+
+## What to expect during review
+
+You can submit your own project or one you use. Sharing your relationship
+to the project or any AI assistance is optional. The same criteria apply
+to every entry. Please verify the claims and links you submit.
+
+We check the public source, license, current capabilities, category and
+overlap with existing entries. A maintainer may need to approve a fork's
+workflow before checks start. Passing CI leaves the editorial review open.
+
+We use **Request changes** for required corrections, **Comment** for
+questions or optional suggestions and **Approve** when the entry is ready.
+Reply in the PR conversation and push revisions to the same branch. If you
+disagree, link the relevant evidence so we can revisit the decision.
+You needn't sync just because `main` advanced. We'll explain if a conflict
+or a change affecting validation makes an update necessary.
 
 ## Removing or Replacing an Entry
 
