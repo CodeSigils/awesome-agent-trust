@@ -77,8 +77,9 @@ accuracy. The [eligibility register](reviews/README.md#eligibility-register)
 tracks each priority finding. Follow the [six upstream threads](reviews/README.md#december-2026-findings)
 for replies and review dates.
 The [license review](reviews/2026-12-29-license-review.md) assessed all 15
-`UNKNOWN_LICENSE` results. Check the [five new questions](reviews/README.md#new-license-questions)
-before outreach. Narrow the ops0 description to the client's role separately.
+`UNKNOWN_LICENSE` results. Follow the [five additional requests](reviews/README.md#new-license-questions)
+for replies on the same review dates. The [ops0 correction](https://github.com/CodeSigils/awesome-agent-trust/pull/126)
+distinguishes the client from the validation service.
 The [editorial reassessment](reviews/2026-12-29-editorial-reassessment.md) closed the
 Binance wording question. Revisit the skills tracker at monthly triage
 and Soloknuckle when the contributor revises the submission.
@@ -353,6 +354,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link five additional license requests and close the ops0 wording question.
 - 2026-12-29: close the obsolete Xucion baseline item separately from listing decisions.
 - 2026-12-29: record the unidentified-license assessment and pending component questions.
 - 2026-12-29: link the targeted reassessment and distinguish pending decisions.
