@@ -8,7 +8,7 @@ A review records evidence as of its date. Check the [current list](../../README.
 
 | Date | Scope | Status and next step |
 | --- | --- | --- |
-| [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Two standards descriptions corrected. Review the [remaining proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
+| [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Two standards descriptions corrected. See the [eligibility register](#eligibility-register). Review the [remaining proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
 
 ## When to review
 
@@ -37,7 +37,11 @@ for the project name, previous owners and URLs before starting.
    of the feature described. Compare its text, headers and package declarations
    with the [official references](../../CRITERIA.md#software-licensing).
    Look for component-specific terms. Missing metadata alone cannot establish
-   that a project lacks permission to reuse the software.
+   that a project lacks permission to reuse the software. Conversely,
+   GitHub can return a license object with `spdx_id` set to `NOASSERTION`.
+   The validator can
+   report no missing-license advisory even when the terms are unknown or
+   restricted. Inspect the grant for the exact component in either case.
 4. Separate the observed fact from the open question and recommendation.
    Cite the relevant criterion. Use the priority guide below to plan follow-up.
    Keep [sensitive reports](../../SECURITY.md#reporting-a-vulnerability) private.
@@ -60,10 +64,10 @@ determine CI failures.
 - Give maintainers a reasonable opportunity to respond before a contested
   removal. Apply the [removal procedure](../../contributing.md#removing-or-replacing-an-entry)
   for exceptions. Silence alone does not confirm a finding.
-- Track each follow-up below with the review date, project, date of action,
-  status, decision and evidence link. Use **open**, **awaiting response**,
-  **resolved** or **superseded**. Record a decision to retain an entry too.
-  Verify merged changes on `main` before marking them resolved.
+- Use the [eligibility register](#eligibility-register) for high-priority
+  questions and the [follow-up log](#follow-up-log) for other decisions.
+  Record the review and action dates, project, status, evidence and next step,
+  including a decision to retain a listing. Apply the same status definitions.
 - Keep the dated assessment intact. For new evidence or a mistake, link
   a dated correction or subsequent review here and add a pointer from the
   original. Explain what changed. Correct the original public thread when
@@ -77,6 +81,49 @@ The following decisions address [standards entries in the December review](2026-
 | --- | --- | --- | --- |
 | 2026-12-29 | W3C Decentralized Identifiers | Resolved | [PR #107](https://github.com/CodeSigils/awesome-agent-trust/pull/107) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/35236c07307d6347389fb0be8cbc5171488baf36) to distinguish the subject from the controller under [DID Core B.9.2](https://www.w3.org/TR/did-core/#set-2-the-did-subject-is-not-the-did-controller). |
 | 2026-12-29 | ERC-8004 Registry | Resolved | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/d4898c2c72ced63e5b77c31cefe7ac5a48697ed4) to identify the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
+
+## Eligibility register
+
+Track one row for every high-priority finding, even before a PR exists.
+Identify the reviewed repository and component, date, current status,
+evidence and next action. Recheck on resubmission, rename, ownership
+transfer or new evidence. Link the original and successor rows when a
+decision changes. Preserve closed rows so a reviewer can trace the outcome.
+
+Use **Open** while investigating or drafting. Use **Awaiting response**
+only after a question has actually been sent and linked. Use **Resolved**
+after verifying the decision on `main`, **Declined** for a documented
+decision against the proposed action, or **Superseded** with a link to the
+replacement finding. Closing a PR alone does not close an eligibility question.
+
+### December 2026 findings
+
+All seven [priority findings](2026-12-29-advisory-review.md#proposed-actions)
+were rechecked on 2026-12-29 against the same upstream revisions.
+Five returned `NOASSERTION` and two had no GitHub license object. These
+observations alone settle none of the seven cases. Review open rows at the
+next monthly triage or sooner if new evidence arrives.
+
+| Project | Status | Evidence and next action |
+| --- | --- | --- |
+| smouj/agentdnai | Open | [Root restrictions](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/LICENSE#L1-L32) and [package declaration](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/package.json#L6) conflict with software eligibility. [PR #113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) proposes removal. Seek a qualifying grant for the identity and audit components before deciding. |
+| Preventra/preventra | Open | [Project status](https://github.com/Preventra/preventra/blob/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7/README.md#L56-L62) describes work preceding code. [PR #114](https://github.com/CodeSigils/awesome-agent-trust/pull/114) proposes removal. Ask for working infrastructure or an implementable public specification. |
+| api-evangelist/agentic-ai-foundation | Open | [Correction below](#foundation-profile-correction). [PR #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) proposes accurate attribution. Assess whether the directory qualifies in the standards category or needs a primary replacement. |
+| cullis-security/cullis | Resolved | [PR #111](https://github.com/CodeSigils/awesome-agent-trust/pull/111) [narrowed the entry](https://github.com/CodeSigils/awesome-agent-trust/commit/124aa6eee6343698e2a0ebd7c1b654ac9b62272c) to the [Python client](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/cullis_sdk/README.md). The [SDK grant](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/cullis_sdk/LICENSE) and [upstream packaging decision](https://github.com/cullis-security/cullis/pull/1075) identify Apache-2.0 separately from the [gateway terms](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/LICENSE). Verified on `main`. |
+| SwarmProtocol-fun/swarm-hedera | Open | The [custom license](https://github.com/SwarmProtocol-fun/swarm-hedera/blob/fca8c2a66571b64f129272aa392b4e546d91843c/LICENSE#L26-L70) addresses IP transfers and expressly permits non-exclusive commercial licensing. Ask which OSI-approved grant covers the implementation. Do not equate this clause with a general commercial ban. |
+| chokonaira/permitrail | Open | [Package metadata](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/package.json#L7) says Apache-2.0. The [root](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/LICENSE#L68-L78) and [core](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/packages/core/LICENSE#L68-L78) texts omit the patent grant qualification in [section 3](https://www.apache.org/licenses/LICENSE-2.0.html#patent). Ask whether the standard text applies and request aligned copies. |
+| veldtlabs/veldt-kya | Open | [Package metadata](https://github.com/veldtlabs/veldt-kya/blob/edafd9d1f2392e7a6c0ecf39a472f78b25ec4c64/pyproject.toml#L17) says Apache-2.0. The [license](https://github.com/veldtlabs/veldt-kya/blob/edafd9d1f2392e7a6c0ecf39a472f78b25ec4c64/LICENSE#L138-L173) differs in sections 6 and 9, including language about fees for support. Ask which grant applies and request matching text. |
+
+### Foundation profile correction
+
+On 2026-12-29 we rechecked the [profile](https://github.com/api-evangelist/agentic-ai-foundation/blob/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19/README.md#L65-L100).
+The initial removal recommendation gave too much weight to repository size.
+The README indexes externally hosted project and schema material. We verified
+the [MCP profile](https://apis.io/apis/agentic-ai-foundation/model-context-protocol/)
+and [authentication page](https://apis.io/security/agentic-ai-foundation/agentic-ai-foundation-authentication/).
+That supports describing a third-party index. It does not establish that the
+foundation maintains the index or that every linked artifact is current.
+The scope question remains open under the [exclusion criteria](../../CRITERIA.md#exclusion-criteria).
 
 ## Review template
 
@@ -102,5 +149,6 @@ unavailable lookups, exceptions and review dates
 
 ## Follow-up
 
-Link to the follow-up log, next review and any dated corrections.
+Link each high-priority row to the register. Include the follow-up log,
+next review and any dated corrections.
 ```
