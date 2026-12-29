@@ -122,7 +122,7 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`.github/pull_request_template.md`](../.github/pull_request_template.md)                       | PR template with the 10-item submission checklist                |
 | [`.env.example`](../.env.example)                                                              | Documents the `gh auth login` path and local token overrides     |
 | [`package.json`](../package.json)                                                               | npm scripts (`lint` -> awesome-lint, `test` -> unittest)         |
-| [`tests/test_validate_repos.py`](../tests/test_validate_repos.py), [`tests/test_pr_scope.py`](../tests/test_pr_scope.py) | Regression tests for validation, PR scope, API helpers, and reporting |
+| [`tests/`](../tests/) | Regression suites by responsibility and shared script loading in `_support.py` |
 | [`docs/CODE-COVERAGE.md`](CODE-COVERAGE.md)                                                     | Coverage baseline, research-first issue register, test-quality decisions |
 
 Governance documents the automation enforces:
@@ -516,12 +516,19 @@ with that extension would be skipped silently.
 
 The maintenance scripts use only the Python standard library at runtime. They
 use type annotations, docstrings, defensive input/API error handling, and a
-regression suite in `tests/test_validate_repos.py` and `tests/test_pr_scope.py`. CI currently enforces
+regression suite in `tests/`. CI currently enforces
 Python behavior through `npm test` and the live validator; it does **not** run
 a Python formatter, linter, or static type checker. Do not imply that a clean
 CI run provides those additional guarantees. The scripts are executable
 standalone utilities with `python3` shebangs; CI still invokes them explicitly
 with `python3`.
+
+Use `test_validate_repos.py` for repository checks, `test_pr_scope.py` for
+changed links and `test_advisories.py` for exceptions, baselines and triage.
+The API client, repository settings, external links and action freshness have
+separate modules. CLI exit codes, local Markdown links and the script inventory
+live in `test_cli_contracts.py`. Run one module with
+`python3 -m unittest discover -s tests -p 'test_advisories.py'`.
 
 For every Python change, preserve the existing type-hint and error-handling
 style, add regression coverage for new branches or failure modes, and run:
@@ -991,6 +998,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: map the regression modules and focused discovery command.
 - 2026-12-29: document the Python 3.11 minimum and local Ruff audit.
 - 2026-12-29: document visibility failures, malformed API responses and
   case-insensitive repository comparisons.
