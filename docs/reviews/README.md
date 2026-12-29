@@ -10,6 +10,7 @@ A review records evidence as of its date. Check the [current list](../../README.
 | --- | --- | --- |
 | [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Two standards descriptions corrected. See the [eligibility register](#eligibility-register). Review the [remaining proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
 | [2026-12-29](2026-12-29-editorial-reassessment.md) | Binance Skills Hub, awesome-agent-skills and Soloknuckle | Binance wording corrected. Tracker eligibility and Soloknuckle wording remain open in the [follow-up log](#follow-up-log). |
+| [2026-12-29](2026-12-29-license-review.md) | All 15 unidentified licenses and a separate skills tracker check | Five [new eligibility questions](#new-license-questions), four existing requests pending, five retained entries and one client description to narrow. |
 
 ## When to review
 
@@ -85,9 +86,12 @@ including the [standards entries](2026-12-29-advisory-review.md#four-external-st
 | 2026-12-29 | ERC-8004 Registry | Resolved | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/d4898c2c72ced63e5b77c31cefe7ac5a48697ed4) to identify the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
 | 2026-12-29 | Jean-Claw-Van-Damme | Resolved | [PR #118](https://github.com/CodeSigils/awesome-agent-trust/pull/118) describes the [permission instructions](https://github.com/agenticpoa/jean-claw-van-damme/blob/8d29497dc6801eaafee2524d6baed36c8f97b47e/SKILL.md) and scripts. Require evidence of enforcement before describing a mandatory runtime gate. |
 | 2026-12-29 | Fides Protocol | Resolved | [PR #119](https://github.com/CodeSigils/awesome-agent-trust/pull/119) links the [MIT-designated protocol layer](https://github.com/edwang2006/fides_protocol/blob/9f19a7393015aae29c98672af917453b46a2ed68/README.md#license) and describes its [SDK checks](https://github.com/edwang2006/fides_protocol/blob/9f19a7393015aae29c98672af917453b46a2ed68/protocol/sdk/src/intent.rs). The listing makes no claim about the proxy or universal interception. |
-| 2026-12-29 | awesome-agent-skills | Open | [Draft #120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) describes the tracker accurately. Recheck [upstream #11](https://github.com/linny006/awesome-agent-skills/issues/11), selection criteria and [license evidence](2026-12-29-editorial-reassessment.md#awesome-agent-skills) at monthly triage. |
+| 2026-12-29 | awesome-agent-skills | Open | [Draft #120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) describes the tracker accurately. Recheck [upstream #11](https://github.com/linny006/awesome-agent-skills/issues/11), selection criteria and [release evidence](2026-12-29-license-review.md#skills-tracker) at monthly triage. |
 | 2026-12-29 | Binance Skills Hub | Resolved | [PR #121](https://github.com/CodeSigils/awesome-agent-trust/pull/121) [corrected the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/8099f40021820d709219136fc514ba4ad0bbac4a). The [catalog rules and release approval](2026-12-29-editorial-reassessment.md#binance-skills-hub) support the category. Only the named skill carries the MIT claim. |
 | 2026-12-29 | Soloknuckle | Awaiting response | [Requested corrections](https://github.com/CodeSigils/awesome-agent-trust/pull/98#issuecomment-8185741724) remain open. On revision, [verify ISC attribution and the distinction between diff scanning and project checks](2026-12-29-editorial-reassessment.md#soloknuckle). |
+| 2026-12-29 | ops0 CLI | Open | [Client and service evidence](2026-12-29-license-review.md#other-newly-assessed-projects) supports a separate wording correction. Describe plan submission and reporting without implying local policy evaluation. |
+| 2026-12-29 | SecOpsAgentKit, Awesome AI Agents Security, Ratify Protocol | Resolved | Retain the [reviewed scopes](2026-12-29-license-review.md#other-newly-assessed-projects) on list revision 92328e3. Recheck on changes to the code, directory or specification terms. |
+| 2026-12-29 | Mimir and Cullis SDK | Resolved | [Confirmed existing scope](2026-12-29-license-review.md#six-previously-reviewed-projects) on list revision 92328e3. Keep gateway licensing and scoring limits explicit. |
 
 ## Eligibility register
 
@@ -102,6 +106,20 @@ only after a question has actually been sent and linked. Use **Resolved**
 after verifying the decision on `main`, **Declined** for a documented
 decision against the proposed action, or **Superseded** with a link to the
 replacement finding. Closing a PR alone does not close an eligibility question.
+
+### New license questions
+
+The [2026-12-29 license review](2026-12-29-license-review.md#five-new-high-priority-findings)
+records pinned terms and component evidence. Check for existing threads
+before any authorized outreach. Recheck at monthly triage or on new evidence.
+
+| Project | Status | Evidence and next action |
+| --- | --- | --- |
+| anthony-chaudhary/dos-kernel | Open | [Terms](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0a4b6ed11889666ffc297c40921ff657c9a6/LICENSE). Which grant covers the commit checker without the named exclusions? |
+| cordum-io/cordum | Open | [Terms](https://github.com/cordum-io/cordum/blob/962c8eb90304796bcfe70e1fceb57b8fa55933d7/LICENSE). Is there a qualifying control-plane version today? Verify its release date and terms. |
+| getagentseal/agentseal | Open | [Terms](https://github.com/getagentseal/agentseal/blob/7c2a22891465ac4c00bd45f4a50c742aa4651275/LICENSE). Which scanner version, if any, has a current open-source grant? |
+| mishrasanjeev/grantex | Open | [Terms](https://github.com/mishrasanjeev/grantex/blob/4573afc0ae5f0d9ba0c56f5586a967e01bc61c0d/packages/go-sdk/LICENSE). Which SDK copies carry the standard Apache terms? Confirm scope independently of the personal-use apps. |
+| qualixar/skillfortify | Open | [Terms](https://github.com/qualixar/skillfortify/blob/5d7ac6cd9c12490005f77e8a6d5abc53b793bef2/LICENSE). Is there a qualifying grant for the scanner itself beyond the benchmark license? |
 
 ### December 2026 findings
 

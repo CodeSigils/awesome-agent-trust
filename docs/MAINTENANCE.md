@@ -843,7 +843,14 @@ metadata as `NO_LICENSE` and `NOASSERTION` as `UNKNOWN_LICENSE`.
 Review each signal independently. The latter can appear on
 both a custom grant and a project with an eligible SDK. Compare the
 component paths and current license files before reaching a decision.
-See the [December examples](reviews/README.md#december-2026-findings).
+See the [December examples](reviews/README.md#december-2026-findings)
+and the [review of 15 unidentified licenses](reviews/2026-12-29-license-review.md).
+
+For a mixed-license repository, compare the shipped component's actual
+terms with its manifest and the standard text. Identify the clause and
+its effect. Separate a changed redistribution condition from a formatting
+difference. For a future grant, record both the version and the conversion
+rule. For a client, check which operations run on a remote service.
 
 1. Identify the component and revision that provide the advertised feature.
    Read the applicable license text, including subdirectory licenses, file
@@ -1039,6 +1046,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the license review and document clause, conversion and service checks.
 - 2026-12-29: document how to check catalog review evidence and component scope.
 - 2026-12-29: distinguish unknown license terms from empty metadata in advisory triage.
 - 2026-12-29: check existing upstream requests before following up.
