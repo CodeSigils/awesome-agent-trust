@@ -81,7 +81,7 @@ Cryptographic identity for agents — DIDs, Ed25519, zero-trust frameworks.
 - [Open Entity](https://github.com/moltbot-den/openentity) - Public OEIS-1 identity-specification draft and reference registry for AI agents, with a default `Ed25519 did:key root` for signed Entity Documents and hash-chained development records plus transparency-log inclusion proofs.
 - [OrgKernel](https://github.com/MetapriseAI/OrgKernel) - Open-source trust layer for AI agents. Cryptographic agent identity (Ed25519), instance-scoped execution tokens, SHA-256 integrity verification.
 - [Ratify Protocol](https://github.com/identities-ai/ratify-protocol) - Open cryptographic trust protocol for AI agent authorization. Hybrid Ed25519 + ML-DSA-65 (FIPS 204).
-- [W3C Decentralized Identifiers (DIDs)](https://www.w3.org/TR/did-core/) - The foundation. Globally unique, self-sovereign identifiers controlled by the subject.
+- [W3C Decentralized Identifiers (DIDs)](https://www.w3.org/TR/did-core/) - Defines identifiers that can be controlled by the subject they identify or by a separate controller.
 - [W3C Verifiable Credentials](https://www.w3.org/TR/vc-data-model-2.0/) - Cryptographically signed, tamper-evident, machine-verifiable credentials.
 
 ---
