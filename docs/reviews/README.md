@@ -71,7 +71,12 @@ determine CI failures.
 
 ### Follow-up log
 
-No decisions recorded yet for the [December review](2026-12-29-advisory-review.md).
+The following proposals address [standards entries in the December review](2026-12-29-advisory-review.md#four-external-standards-entries).
+
+| Action date | Entry | Status | Proposal and evidence |
+| --- | --- | --- | --- |
+| 2026-12-29 | W3C Decentralized Identifiers | Open | [PR #107](https://github.com/CodeSigils/awesome-agent-trust/pull/107) distinguishes the subject from the controller under [DID Core B.9.2](https://www.w3.org/TR/did-core/#set-2-the-did-subject-is-not-the-did-controller). |
+| 2026-12-29 | ERC-8004 Registry | Open | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) identifies the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
 
 ## Review template
 
