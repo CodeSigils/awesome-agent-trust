@@ -99,6 +99,12 @@ Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
 Keep a review-only request read-only. Obtain authorization for public responses,
 workflow approvals, contributor edits and delivery unless already given.
 
+Contributors provide evidence that a proposed entry meets the criteria.
+Maintainers verify that evidence against primary sources. If a required
+claim remains unsupported, name the criterion, ask for the specific evidence
+needed and pause the decision until it arrives. Keep the review focused on
+verification and leave the case for inclusion to the contributor.
+
 1. Read the diff, discussion and prior reviews. Search [past assessments](docs/reviews/)
    and the register by project name, owner and URL, including former names,
    transfers, forks and resubmissions. Verify continuity before applying an
