@@ -78,6 +78,8 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-29: split regression tests by responsibility and share script loading.
+  Keep standard unittest discovery and the existing CI commands.
 - 2026-12-29: use Python 3.11 UTC and ISO timestamp support, matching the
   existing test suite minimum. Keep Ruff as a maintainer audit.
 - 2026-12-29: reject non-public repositories, validate API metadata before
@@ -333,6 +335,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record test suite organization.
 - 2026-12-29: record the Python maintenance audit.
 - 2026-12-29: record visibility, response validation and identity fixes.
 - 2026-12-29: reconcile URL selection, baseline lifecycle, workflow scope

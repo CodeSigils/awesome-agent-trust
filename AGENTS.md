@@ -47,7 +47,7 @@ workflow approvals, contributor edits and delivery unless already given.
   authoritative.
 - Read `docs/ROADMAP.md` before documentation or policy work — it is a
   dated decision record; add a dated change-log row when policy changes.
-- Read `tests/test_validate_repos.py` and `docs/CODE-COVERAGE.md` before
+- Read the relevant modules in `tests/` and `docs/CODE-COVERAGE.md` before
   changing tests or a measured script. The suite is the behavioral record;
   the register holds coverage evidence, official guidance, and test-quality
   decisions. Review both with `docs/MAINTENANCE.md`.

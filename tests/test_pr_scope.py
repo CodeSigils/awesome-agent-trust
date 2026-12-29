@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import importlib.util
 import io
 import json
 import subprocess
@@ -11,18 +10,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).parents[1] / ".github" / "scripts"
-sys.path.insert(0, str(SCRIPTS))
-PR_SPEC = importlib.util.spec_from_file_location("pr_scope", SCRIPTS / "pr_scope.py")
-assert PR_SPEC and PR_SPEC.loader
-pr_scope = importlib.util.module_from_spec(PR_SPEC)
-sys.modules["pr_scope"] = pr_scope
-PR_SPEC.loader.exec_module(pr_scope)
-
-SPEC = importlib.util.spec_from_file_location("pr_scope_validator", SCRIPTS / "validate-repos.py")
-assert SPEC and SPEC.loader
-validator = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(validator)
+from _support import pr_scope, validator
 
 
 class ChangedRepositoryTests(unittest.TestCase):

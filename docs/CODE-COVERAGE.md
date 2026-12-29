@@ -173,6 +173,9 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-29: verified all 138 test names and bodies across eight modules
+  after the split. [Unittest discovery](https://docs.python.org/3/library/unittest.html#test-discovery)
+  and branch-mode coverage remained unchanged.
 - 2026-12-29: reran the 138 tests after UTC and fixture cleanup on Python
   3.11 and 3.14. Branch-mode totals remained unchanged.
 - 2026-12-29: add CC-011 through CC-016 and measure URL, advisory and
