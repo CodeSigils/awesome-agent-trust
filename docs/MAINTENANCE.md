@@ -781,7 +781,12 @@ authorized registry edits in separate follow-ups. Follow the
 [response and correction procedure](reviews/README.md#follow-up-and-corrections).
 Link the final evidence and decision in the index after verifying the result.
 A wording correction can resolve an editorial finding while the external
-link still requires manual review. See the [standards follow-ups](reviews/README.md#follow-up-log).
+link still requires manual review. See the [follow-up log](reviews/README.md#follow-up-log).
+
+For skill catalogs, distinguish the submission rules from evidence that
+maintainers apply them. Check a concrete change and its review history.
+Limit any licensing or verification claim to the component the evidence
+covers. See the [catalog reassessment](reviews/2026-12-29-editorial-reassessment.md).
 
 ### Quarterly advisory review
 
@@ -1034,6 +1039,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document how to check catalog review evidence and component scope.
 - 2026-12-29: distinguish unknown license terms from empty metadata in advisory triage.
 - 2026-12-29: check existing upstream requests before following up.
 - 2026-12-29: document eligibility tracking and verify the Cullis SDK scope on main.
