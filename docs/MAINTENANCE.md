@@ -138,6 +138,45 @@ Editorial and operational references:
 
 ## Workflows
 
+### Check scheduled runs
+
+The repository has two cron triggers in the default branch's workflow files.
+Both use UTC. [Validation](../.github/workflows/validate.yml) runs on
+`0 6 * * 1` and [dependency freshness](../.github/workflows/dependency-freshness.yml)
+on `30 6 * * 1`. Both can also run manually. Dependabot version checks
+and CodeQL default setup have independent schedules. The weekly maintainer
+review covers all four, as summarized in [Maintaining](../README.md#maintaining).
+
+At the weekly review, check each workflow separately in
+[Actions](https://github.com/CodeSigils/awesome-agent-trust/actions) or run
+this read-only command from the repository root with GitHub CLI.
+
+```bash
+for workflow in validate.yml dependency-freshness.yml; do
+  gh run list --workflow "$workflow" --event schedule --limit 3 \
+    --json workflowName,createdAt,status,conclusion,headSha,url
+done
+```
+
+1. Compare the latest `schedule` event with the expected Monday in UTC.
+   A push or PR check can be green while a scheduled run is missing.
+   [GitHub can delay or drop scheduled events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+   Check queued and in-progress runs before starting another copy.
+2. If a run failed, inspect the failed step and revision. For example, the
+   [December 28 validation](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52328905784)
+   ran late and caught a missing repository. [PR #100](https://github.com/CodeSigils/awesome-agent-trust/pull/100)
+   fixed the listing. Changing the schedule would not have fixed the failure.
+   For a cancellation, check whether a newer run covered the same work.
+3. If the run is absent, confirm the workflow is active and its schedule
+   exists on `main`. Check [GitHub Status](https://www.githubstatus.com/).
+   If coverage is still missing, an authorized maintainer can
+   [run the affected workflow manually](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+   on `main`. Verify the new run's event, SHA, conclusion and report in
+   Actions. The command above filters out manual runs.
+4. Record any unresolved gap and the last successful coverage in the review.
+   A missing report cannot establish that nothing changed. For blocked API
+   requests, follow [API recovery](#github-api-limits-during-review).
+
 ### validate.yml — the CI gate
 
 Triggers: `workflow_dispatch`, weekly Monday 06:00 UTC, push to `main`,
@@ -210,9 +249,10 @@ Two distinct GitHub systems produce dependency pull requests, and the
 configuration file only governs the first:
 
 - **Version updates** — `.github/dependabot.yml` checks the `github-actions`
-  and `npm` ecosystems weekly. Where the file is silent, GitHub's documented
-  defaults apply: at most five open version-update pull requests per
-  ecosystem, and a three-day cooldown that defers brand-new releases.
+  and `npm` ecosystems on Mondays at 06:00 and 06:15 UTC respectively.
+  The file sets a limit of five open version-update PRs per ecosystem.
+  GitHub's [default three-day cooldown](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown)
+  applies to version updates.
 - **Security updates** — enabled at the repository level, not in the file.
   Advisories trigger them rather than the weekly schedule, they always target
   the default branch, and they carry a separate fixed limit of ten open pull
@@ -800,6 +840,8 @@ with advisory counts and exits 0. `ACCEPTED EXCEPTIONS` appears only when
 one or more flags were actually waived in the selected scope. A status of 2
 means the run was incomplete.
 
+For the weekly check, use the [scheduled run history command](#check-scheduled-runs).
+
 ## Listing reviews
 
 Start with the [review index](reviews/README.md), previous decisions and
@@ -1115,10 +1157,26 @@ timestamps. Do not bypass required checks.
 
 ## Review cadence
 
-Use the [roadmap calendar](ROADMAP.md#review-cadence) for scheduled and
-event-driven work. Check the [review log](reviews/README.md#follow-up-log)
-against the baseline's `reviewed` date and each exception's `review_after`.
-A dated report does not renew either registry.
+Use the [roadmap calendar](ROADMAP.md#review-cadence) for the full cadence.
+
+- **GitHub** runs the [scheduled checks](#check-scheduled-runs). The triage
+  report reads advisory counts and exception review dates. It does not read
+  upstream conversations or decide whether a listing qualifies.
+- **Maintainers** check the [register](reviews/README.md#eligibility-register)
+  and related PRs weekly. [Recheck the evidence](#recheck-replies-and-license-changes)
+  when a reply, release or change of terms arrives. After about seven days,
+  consider a friendly reminder. Around day fourteen reassess the evidence
+  under the [follow-up guidance](#give-a-decision-in-the-pr-conversation).
+  These are review points. Public messages require authorization.
+- **Optional personal monitoring** can flag replies and review dates sooner.
+  A personal watch is separate from repository automation. Keep the public
+  thread links, decisions and next review dates in the register so another
+  maintainer can follow up without access to the watch.
+
+At the [quarterly review](#quarterly-advisory-review), compare the
+[review log](reviews/README.md#follow-up-log) with the baseline's `reviewed`
+date and each exception's `review_after`. A dated report does not renew
+either registry.
 
 ## State facts
 
@@ -1157,6 +1215,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document scheduled run checks and recovery, distinguish
+  maintainer follow-up from optional personal alerts and link the README schedule.
 - 2026-12-29: document upstream questions, response verification, changes to
   license terms, client data flows and recovery from GitHub rate limits.
 - 2026-12-29: document how to verify and record license contacts.
