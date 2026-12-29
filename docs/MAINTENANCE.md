@@ -763,8 +763,10 @@ commands below for star and exception reconciliation.
 
 Check the [eligibility register](reviews/README.md#eligibility-register) for
 earlier findings under the current and former names. Verify owner and history
-before carrying a finding forward. Check linked threads before any authorized follow-up to avoid duplicate
-requests. At monthly triage, check each open row
+before carrying a finding forward. Check linked threads before any authorized
+follow-up to avoid duplicate requests. For license questions, verify the
+contact against the relevant file history or project ownership records.
+Record the name, handle and thread in the register. At monthly triage, check each open row
 against current files, linked discussions and the listing on `main`.
 Record the response or next question. A draft removal remains a proposal.
 
@@ -1046,6 +1048,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document how to verify and record license contacts.
 - 2026-12-29: retire the unlisted Xucion LOW_STARS record after verifying
   the removal and successor. Keep the 25 new signals outside the baseline.
 - 2026-12-29: link the license review and document clause, conversion and service checks.
