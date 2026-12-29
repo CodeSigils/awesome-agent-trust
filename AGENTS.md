@@ -12,7 +12,7 @@ Revisit both after the work, including after a merge.
 | Run checks or diagnose CI | [Maintenance commands](docs/MAINTENANCE.md#maintenance-commands) and [exit codes](docs/MAINTENANCE.md#exit-code-contract) | [Workflow details](docs/MAINTENANCE.md#workflows), [script inventory](docs/MAINTENANCE.md#file-inventory) and [failure triage](docs/MAINTENANCE.md#failure-triage-and-ownership) |
 | Change tooling or tests | [Testing](#testing) and [coverage research rule](docs/CODE-COVERAGE.md#research-first-rule) | [Measurement commands](docs/CODE-COVERAGE.md#reproduce) and [issue register](docs/CODE-COVERAGE.md#issue-register) |
 | Review policy or plan work | [Current automation](docs/ROADMAP.md#current-automation-state) and [closed decisions](docs/ROADMAP.md#closed-items) | [Future considerations](docs/ROADMAP.md#future-considerations) and [review cadence](docs/ROADMAP.md#review-cadence) |
-| Review a listing | [List](README.md), [criteria](CRITERIA.md), [contributor guide](contributing.md) and [PR review](docs/MAINTENANCE.md#community-pr-review) | [PR checklist](.github/pull_request_template.md#checklist), [proposal form](.github/ISSUE_TEMPLATE/project-proposal.yml) and [community standards](CODE_OF_CONDUCT.md) |
+| Review a listing | [Eligibility evidence](#eligibility-evidence), [past findings](docs/reviews/README.md#eligibility-register), [list](README.md), [criteria](CRITERIA.md), [contributor guide](contributing.md) and [PR review](docs/MAINTENANCE.md#community-pr-review) | [PR checklist](.github/pull_request_template.md#checklist), [proposal form](.github/ISSUE_TEMPLATE/project-proposal.yml) and [community standards](CODE_OF_CONDUCT.md) |
 | Review advisories or settings | [Advisory state](docs/MAINTENANCE.md#advisory-state-files) and [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review) | [Handover](docs/MAINTENANCE.md#new-maintainer-handover) and [protection checks](docs/MAINTENANCE.md#verify-repository-settingspy) |
 | Report a vulnerability or credential exposure | [Security policy](SECURITY.md) | [Private reporting](SECURITY.md#reporting-a-vulnerability) and [credential response](SECURITY.md#accidental-credential-exposure) |
 
@@ -29,6 +29,21 @@ Revisit both after the work, including after a merge.
   Ask for an update only for conflicts or a concrete dependency on the new base.
   Never rewrite a contributor's branch. See [Git workflow hygiene](docs/MAINTENANCE.md#git-workflow-hygiene).
 
+## Eligibility evidence
+
+GitHub license detection supplies metadata. The [validator](.github/scripts/validate-repos.py)
+raises `NO_LICENSE` when the license field is empty. A populated object can
+contain `NOASSERTION`, cover only a dependency or describe terms that
+restrict the feature being listed. A missing label can also coexist with a
+valid grant. Passing CI cannot answer which rights apply to that feature.
+
+Before accepting software, [verify the exact component and revision](docs/MAINTENANCE.md#verify-software-licensing).
+Compare the license text, file headers and package declarations with the
+[official references](CRITERIA.md#software-licensing). Check nested terms and
+the boundary between client and service. Narrow unsupported claims. If
+evidence conflicts, defer and ask a specific question. Never waive a software
+eligibility requirement through a baseline entry or specification exception.
+
 ## Periodic and event-driven reviews
 
 - Start with the [review index and follow-ups](docs/reviews/README.md).
@@ -38,6 +53,10 @@ Revisit both after the work, including after a merge.
   [calendar](docs/ROADMAP.md#review-cadence) and
   [review template](docs/reviews/README.md#review-template). Use pinned sources
   and distinguish verified facts, unanswered questions and proposed actions.
+- Track each high-priority finding in the [eligibility register](docs/reviews/README.md#eligibility-register).
+  Include the project, evidence, status and next action. Check the linked PR,
+  response and current listing before closing it. A green check or silence
+  cannot close a finding.
 - Keep historical assessments intact. Link dated corrections and record
   outcomes in the [follow-up log](docs/reviews/README.md#follow-up-log).
   A review alone gives no authority to contact contributors, remove entries
@@ -50,7 +69,10 @@ Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
 Keep a review-only request read-only. Obtain authorization for public responses,
 workflow approvals, contributor edits and delivery unless already given.
 
-1. Read the diff, discussion and prior reviews. Verify the destination,
+1. Read the diff, discussion and prior reviews. Search [past assessments](docs/reviews/)
+   and the register by project name, owner and URL, including former names,
+   transfers, forks and resubmissions. Verify continuity before applying an
+   earlier finding. Recheck it against the current revision. Verify the destination,
    contributor relationship where claimed, license, implementation, category,
    duplicates and evidence. Welcome third-party and AI-assisted submissions.
    For every software entry, [verify the applicable license](docs/MAINTENANCE.md#verify-software-licensing)
