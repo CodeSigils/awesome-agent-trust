@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import ClassVar, Self
 from unittest.mock import call, patch
@@ -134,7 +134,7 @@ class CheckRepoTests(unittest.TestCase):
             result = validator.check_repo(
                 "owner/repo",
                 token="scoped-token",
-                now=datetime(2026, 10, 1, tzinfo=timezone.utc),
+                now=datetime(2026, 10, 1, tzinfo=UTC),
             )
         self.assertEqual(result["errors"], [])
         self.assertIsNone(fetch.call_args_list[1].kwargs.get("token"))
@@ -193,7 +193,7 @@ class CheckRepoTests(unittest.TestCase):
             "archived": True,
             "license": None,
         }
-        now = datetime(2026, 1, 2, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 2, tzinfo=UTC)
         with patch.object(validator, "fetch_json", return_value=metadata):
             result = validator.check_repo("owner/repo", now=now)
         self.assertEqual(
@@ -515,9 +515,11 @@ class GhApiTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer secret")
 
     def test_raises_the_last_transient_error_after_retries_are_exhausted(self) -> None:
-        with patch.object(gh_api, "urlopen", side_effect=URLError("offline")) as fake:
-            with self.assertRaises(URLError):
-                gh_api.fetch_json("https://api.github.com/repos/owner/repo", max_retries=2)
+        with (
+            patch.object(gh_api, "urlopen", side_effect=URLError("offline")) as fake,
+            self.assertRaises(URLError),
+        ):
+            gh_api.fetch_json("https://api.github.com/repos/owner/repo", max_retries=2)
         self.assertEqual(fake.call_count, 2)
 
     def test_mask_token_replaces_token_in_text(self) -> None:
@@ -1056,19 +1058,14 @@ class EntryLinkFlagsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "README.md"
             path.write_text(
-                "\n".join(
-                    [
-                        "- [Repo](https://github.com/org/repo) - Description.",
-                        "- [Site](https://example.org/docs)",
-                        "- [Anchor](#agent-identity--cryptographic-identity)",
-                        "* [Star](https://example.org/star)",
-                        "[No bullet](https://example.org/nobullet)",
-                        "- Not a link",
-                        "",
-                        "## Section",
-                    ]
-                )
-                + "\n",
+                "- [Repo](https://github.com/org/repo) - Description.\n"
+                "- [Site](https://example.org/docs)\n"
+                "- [Anchor](#agent-identity--cryptographic-identity)\n"
+                "* [Star](https://example.org/star)\n"
+                "[No bullet](https://example.org/nobullet)\n"
+                "- Not a link\n"
+                "\n"
+                "## Section\n",
                 encoding="utf-8",
             )
             entries = validator.extract_entry_links(path)

@@ -173,6 +173,8 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-29: reran the 138 tests after UTC and fixture cleanup on Python
+  3.11 and 3.14. Branch-mode totals remained unchanged.
 - 2026-12-29: add CC-011 through CC-016 and measure URL, advisory and
   branch-protection regression coverage across 138 tests.
 - 2026-12-04: record URL identity regression coverage for full and PR scans.

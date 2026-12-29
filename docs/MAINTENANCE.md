@@ -266,7 +266,10 @@ maintainer review where it does not.
   `actions/setup-node`. Review this on Node LTS/support changes and when
   tooling (for example `awesome-lint`) requires a newer runtime (see
   [actions/setup-node](https://github.com/actions/setup-node)).
-- Python: scripts use the runner-provided `python3` standard library only; no
+- Python: use Python 3.11 or newer for scripts and tests. The validator uses
+  [UTC](https://docs.python.org/3/library/datetime.html#datetime.UTC) and
+  native ISO timestamps ending in `Z`. The tests use `typing.Self`. CI uses
+  the runner-provided `python3` standard library only; no
   third-party Python runtime dependency is pinned. If a script gains a version
   requirement, document and pin it explicitly.
 
@@ -539,7 +542,8 @@ changing the repository:
 uvx ruff check .github/scripts tests
 ```
 
-The 2026-09-15 audit was clean under the rules used then. Record the tool
+The 2026-12-29 audit passed with Ruff 0.17.8 and the maintainer’s local
+configuration targeting Python 3.11. Record the tool
 version and configuration when comparing later findings. Ruff, mypy, or
 pyright should not become required CI checks unless
 their configuration, version pin, and maintenance cost are explicitly
@@ -987,6 +991,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document the Python 3.11 minimum and local Ruff audit.
 - 2026-12-29: document visibility failures, malformed API responses and
   case-insensitive repository comparisons.
 - 2026-12-29: align full and PR URL selection, separate unlisted signals
