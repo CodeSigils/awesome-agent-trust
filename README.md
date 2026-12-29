@@ -61,7 +61,7 @@ DNS-like resolution for AI agents. Core protocol with IETF draft backing.
 - [ANS SDK for Java](https://github.com/agentnameservice/ans-sdk-java) - Java SDK for the Agent Name Service.
 - [ANS SDK for Rust](https://github.com/agentnameservice/ans-sdk-rust) - Rust SDK for the Agent Name Service.
 - [ANS Specification](https://github.com/agentnameservice/ans-spec) - Layered protocol specifications for the Agent Name Service, from identity anchor to agent authentication.
-- [ERC-8004 Registry](https://eips.ethereum.org/EIPS/eip-8004) - On-chain searchable agent identity registry. Agents register as NFTs with queryable capability metadata.
+- [ERC-8004 Registry](https://eips.ethereum.org/EIPS/eip-8004) - Draft proposal for on-chain registries that record agent identities, reputation feedback and validation requests and responses.
 - [route-ans](https://github.com/route-ans/route-ans) - High-performance ANS resolver with semantic versioning and Redis caching.
 
 ---
