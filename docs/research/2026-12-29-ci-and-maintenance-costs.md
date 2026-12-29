@@ -171,6 +171,45 @@ checks do not cover the whole table. A replacement needs the same probes,
 a replay of historical failures and a comparison of maintenance effort
 before retiring the existing check.
 
+## Workflow review on 29 December 2026
+
+On [9b43978](https://github.com/CodeSigils/awesome-agent-trust/commit/9b43978),
+[CodeQL](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52555647997)
+ran Actions (38 s) and Python (44 s) in parallel. Python finished 30 s after
+[required validation](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52555649171).
+That gap is close to the 32 s median above. GitHub's [performance guide](https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/analysis-takes-too-long)
+supports parallel analysis and the default query suite. Keep both languages
+and PR coverage. This sample gives no reason to pay for larger runners.
+
+On [30 November](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/46496746030),
+a failed drift check skipped two independent reports. That check has since
+moved out of the reporting job. Use [status checks](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions)
+to preserve later reports if another step fails. Follow [GitHub's least privilege guidance](https://docs.github.com/en/actions/reference/security/secure-use)
+and [disable stored checkout credentials](https://github.com/actions/checkout#usage)
+where later steps need only local Git history.
+
+## Weekly schedule trial
+
+The following scheduled validation runs used Monday 06:00 UTC. Delay is the
+time until GitHub created the run, rounded down to whole minutes. It excludes
+runner execution and is unrelated to CodeQL duration.
+
+| Monday (UTC) | Run created (UTC) | Delay |
+| --- | --- | --- |
+| [30 Nov](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/46485485542) | 30 Nov 18:32 | 12 h 32 min |
+| [7 Dec](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/47892997362) | 7 Dec 18:38 | 12 h 38 min |
+| [14 Dec](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/49432131674) | 15 Dec 00:46 | 18 h 46 min |
+| [21 Dec](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/50822049882) | 21 Dec 14:26 | 8 h 26 min |
+| [28 Dec](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52328905784) | 28 Dec 15:43 | 9 h 43 min |
+
+GitHub [recommends avoiding the start of the hour](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Try Monday 06:17 UTC for validation. The 06:30 freshness runs also saw delays,
+so the cause remains uncertain. Use the [weekly review](../MAINTENANCE.md#check-scheduled-runs)
+for four Mondays after merge. Append both workflows' creation delays and
+flag missing events separately. Compare validation's median with 12 h 32 min
+and check whether freshness moved similarly. If punctuality worsens, restore
+06:00 UTC. Four observations cannot establish causation.
+
 ## Validator change review
 
 [PR #117](https://github.com/CodeSigils/awesome-agent-trust/pull/117/files)

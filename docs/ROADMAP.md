@@ -35,7 +35,7 @@ for usage and access requirements. Update both guides when automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `secret-scan` runs Gitleaks. Non-GitHub entry links remain advisory. |
+| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `17 6 * * 1` (Mon 06:17 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `secret-scan` runs Gitleaks. Non-GitHub entry links remain advisory. |
 | `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
@@ -96,6 +96,11 @@ removals. Keep new signals visible pending the remaining decisions. Track outcom
 
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
+
+- 2026-12-29: keep the two weekly workflows and move validation to 06:17 UTC
+  for a [four-Monday trial](research/2026-12-29-ci-and-maintenance-costs.md#weekly-schedule-trial).
+  Allow independent reports to finish after a failed report and disable
+  checkout credential persistence because subsequent Git operations are local.
 
 - 2026-12-29: retain the two weekly workflow schedules. Use the
   [maintainer review routine](MAINTENANCE.md#review-cadence) to follow up
