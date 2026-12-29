@@ -40,8 +40,12 @@ def extract_external_links(text: str) -> list[str]:
     links: set[str] = set()
     for raw_target in MARKDOWN_DESTINATION.findall(text):
         target = raw_target.split(maxsplit=1)[0].strip("<>").strip()
-        parsed = urlparse(target)
-        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        if not target.lower().startswith(("http://", "https://")):
+            continue
+        try:
+            parsed = urlparse(target)
+        except ValueError:
+            links.add(target)
             continue
         if parsed.path.lower().endswith(IMAGE_SUFFIXES):
             continue
@@ -70,6 +74,8 @@ def _http_error_result(url: str, error: HTTPError) -> LinkResult:
 def check_link(url: str) -> LinkResult:
     """Classify a link without treating remote availability as a CI failure."""
     try:
+        if not urlparse(url).hostname:
+            return LinkResult(url, "unknown", "missing hostname")
         status_code, resolved_url = _request(url, "HEAD")
     except HTTPError as exc:
         if exc.code not in {405, 501}:

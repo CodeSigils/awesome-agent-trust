@@ -49,16 +49,16 @@ When a change lands, update at minimum:
 ## System overview
 
 ```text
-validate.yml: push / pull_request · weekly cron · manual dispatch
+validate.yml: push to main / PR into main · weekly · manual
                         |
                         v
               validate.yml  (protected PR gate)
         +---------------+------------------+
         v               v                  v
   Job 1:           Job 2:            Job 3:
-  awesome-lint     validate-repos.py  gitleaks
-  (npm)            (live GitHub API)  (secret scan)
-  list format      exists/archived/   SHA-pinned,
+  awesome-lint     validate-repos     secret-scan
+  (npm)            (live GitHub API)  (gitleaks)
+  list format      public/archived/   SHA-pinned,
   badges / TOC     license / stars /  contents: read
   local links      activity / order   fails on leaks
         +---------------+------------------+
@@ -86,10 +86,9 @@ validate.yml: push / pull_request · weekly cron · manual dispatch
 
 Three layers of automation exist, all maintained by the repository owner:
 
-- **Gating** — `validate.yml` runs on every push and pull request. Protected
-  PR merges require the configured validation checks to pass; the workflow
-  itself does not merge changes or prevent an explicitly permitted direct
-  push.
+- **Gating** — `validate.yml` runs on pushes to `main`, pull requests
+  targeting `main`, the weekly schedule and manual dispatch. Branch
+  protection requires all three checks and resolved conversations.
 - **Reporting** — `dependency-freshness.yml` runs every Monday and writes an
   advisory-only summary (pinned Action SHA freshness, external-link
   health, and exception triage) to the workflow summary page. Soft findings are
@@ -97,18 +96,17 @@ Three layers of automation exist, all maintained by the repository owner:
   unreadable input) does. Full repository validation/advisory drift runs in
   `validate.yml` (including its weekly schedule). This workflow is not a
   required PR check.
-- **Maintainer tools** — the scripts in `.github/scripts/` run in CI but are
-  designed to be run locally; `--baseline-audit` is the quarterly star
-  audit.
+- **Maintainer tools** — run the settings verifier locally with read access
+  to branch protection. Use `--baseline-audit` for quarterly star reviews.
 
 ## File inventory
 
 | File                                                                                            | What it is                                                       |
 | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)                           | The CI gate: 3 jobs (awesome-lint, validate-repos, gitleaks)     |
+| [`.github/workflows/validate.yml`](../.github/workflows/validate.yml)                           | The CI gate: 3 jobs (awesome-lint, validate-repos, secret-scan)     |
 | [`.github/workflows/dependency-freshness.yml`](../.github/workflows/dependency-freshness.yml)   | Weekly advisory report (Action SHA, external-link health, and triage) |
 | [`.github/dependabot.yml`](../.github/dependabot.yml)                                           | Weekly dependency-update PRs for GitHub Actions and npm          |
-| [`.github/scripts/validate-repos.py`](../.github/scripts/validate-repos.py)                     | Core validator: checks every GitHub link in README.md live       |
+| [`.github/scripts/validate-repos.py`](../.github/scripts/validate-repos.py)                     | Live GitHub checks scoped to PR changes or the full list       |
 | [`.github/scripts/gh_api.py`](../.github/scripts/gh_api.py)                                     | Shared GitHub API client: token resolution, retry, token masking |
 | [`.github/scripts/pr_scope.py`](../.github/scripts/pr_scope.py)                                 | Selects changed PR repository links using the exact base README |
 | [`.github/scripts/verify-repository-settings.py`](../.github/scripts/verify-repository-settings.py) | Read-only check of `main` branch protection                      |
@@ -125,10 +123,11 @@ Three layers of automation exist, all maintained by the repository owner:
 | [`tests/`](../tests/) | Regression suites by responsibility and shared script loading in `_support.py` |
 | [`docs/CODE-COVERAGE.md`](CODE-COVERAGE.md)                                                     | Coverage baseline, research-first issue register, test-quality decisions |
 
-Governance documents the automation enforces:
+Editorial and operational references:
 
 | File                                        | Role                                                                     |
 | ------------------------------------------- | ------------------------------------------------------------------------ |
+| [AGENTS.md](../AGENTS.md) | Task routing, verification and repository boundaries |
 | [README.md](../README.md)                   | The list itself; the validator's input                                   |
 | [CRITERIA.md](../CRITERIA.md)               | Inclusion criteria, quality gates, exclusion rules                       |
 | [contributing.md](../contributing.md)       | Submission process, pre-submission checklist, PR guidance                |
@@ -146,14 +145,13 @@ pull requests against `main`. `concurrency` cancels a superseded run for the
 same ref. The workflow-wide `permissions: contents: read` is least
 privilege. Branch protection requires all three jobs to pass and applies to
 administrators. No approving-review requirement is configured because this is
-a solo-maintainer repository; the `secret-scan` job runs on every push and PR
-regardless. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
+a solo-maintainer repository. All jobs use the pinned `ubuntu-26.04` GitHub-hosted runner label.
 
 | Job              | Steps                                                                                                     | Fails on                                                       |
 | ---------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | `awesome-lint`   | checkout -> setup-node (Node 24, npm cache) -> `npm ci` -> `npm run lint` -> `check-markdown-links.py`    | Bad list format, badges, TOC, descriptions, broken local links |
-| `validate-repos` | full-history checkout (`fetch-depth: 0`, needed for PR base-SHA diff) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Missing/archived repos in scope, ordering, config errors |
-| `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | An accidentally committed secret in the PR                     |
+| `validate-repos` | full-history checkout (`fetch-depth: 0`, needed for PR base-SHA diff) -> `npm test` -> `validate-repos.py` with `GH_TOKEN: ${{ github.token }}` | Tests, missing, non-public or archived repos, API failures, ordering or configuration |
+| `secret-scan`    | full-history checkout (`fetch-depth: 0`) -> `gitleaks/gitleaks-action@<sha> # v3.0.0` with `GITHUB_TOKEN` | Detected secrets in the scanned changes                     |
 
 All action references are SHA-pinned with a `# vN` comment. Repository
 settings require SHA pinning and allow only `actions/checkout`,
@@ -349,12 +347,14 @@ as `UNVALIDATED_HOST` / `UNVALIDATED_LINK` advisory soft flags so a
 maintainer reviews them instead of letting them pass silently.
 
 **Per-repository check** (`check_repo`). Fetches
-`https://api.github.com/repos/{repo}` once (concurrently, 8 workers) and
-produces:
+`https://api.github.com/repos/{repo}` with eight workers. The shared client
+retries transient transport failures. After an authenticated 404, the
+validator retries anonymously to distinguish limited token access from a
+missing public repository.
 
 | Signal         | Kind | Condition                                          |
 | -------------- | ---- | -------------------------------------------------- |
-| `NOT_FOUND`    | hard | Authenticated and anonymous API checks both return 404 |
+| `NOT_FOUND`    | hard | Anonymous lookup returns 404, including after an authenticated 404 |
 | `NOT_PUBLIC`   | hard | Private or internal repository, even when accessible to the token |
 | `API_ERROR`    | hard | HTTP or transport errors, invalid response structure, missing fields or invalid timestamps |
 | `ARCHIVED`     | hard | `archived: true`                                   |
@@ -371,16 +371,15 @@ produces:
 Hard signals exit with status 1 and block the merge; soft signals are
 advisories that never block. `compare_advisories` refuses to claim
 "resolved" advisories when any API call failed. A listed repository that is
-missing or archived remains a hard failure. Its old quality flags cannot be
+missing, non-public or archived remains a hard failure. Its old quality flags cannot be
 reported as improvements based on that failure.
 
-Before any API call, the script confirms that `README.md` and both state files
+Before any API call, a full or PR scan confirms that `README.md` and both state files
 exist and decode. An unreadable required input prints `COULD NOT RUN`, names the
 file, and exits 2 without spending an API request, because a missing or
 undecodable input is environmental rather than a finding about the list.
 Malformed JSON stays at exit 1 as a `CONFIG_ERROR`, since a broken state file
-is a real defect in a maintainer-owned file. The same preflight guards
-`--baseline-audit`.
+is a real defect in a maintainer-owned file. The star audit preflights only the README and baseline.
 
 **Report sections.** The script prints hard errors, `NEW_<SOFT>` advisories
 (review candidates), `KNOWN ADVISORIES`, `UNLISTED`, `RESOLVED ADVISORIES (update the
@@ -419,7 +418,7 @@ edits the baseline or exceptions.
 
 ### gh_api.py
 
-Shared client used by `validate-repos.py` and `report-action-freshness.py`.
+Shared client used by the validator, Action freshness report and settings verifier.
 
 - `resolve_token()` — `GH_TOKEN`, then `GITHUB_TOKEN`, then falls back to
   `gh auth token` (5-second timeout). CI always provides one via
@@ -430,8 +429,8 @@ Shared client used by `validate-repos.py` and `report-action-freshness.py`.
   Retries transient failures (URLError, timeout, connection resets) up to
   `max_retries` total attempts; `HTTPError` is never retried because
   403/429/5xx are server-side decisions.
-- `mask_token()` — replaces the token with `***` in error output, so a
-  token buried in a URL or exception string can never reach CI logs.
+- `mask_token()` replaces exact occurrences of the supplied token with
+  `***` in messages passed to it. Keep raw credentials out of diagnostics.
 
 ### verify-repository-settings.py
 
@@ -461,7 +460,8 @@ Offline link checker run in the `awesome-lint` job and locally. Walks every
 `*.md` file (excluding `.git` and `node_modules`), extracts inline link
 targets, and resolves repository-relative ones against the filesystem.
 Skips scheme URLs (`https:` etc.), protocol-relative `//` links, `#`
-fragments, and placeholder targets. Exits 0 when every target resolves, 1
+fragments, and placeholder targets. Check heading links separately when
+editing navigation. Exits 0 when every target resolves, 1
 listing each broken target with file and line, and 2 when a file could not be
 read or decoded. An undecodable file is an environmental problem rather than a
 broken link, so it is reported on its own `COULD NOT CHECK` line instead of
@@ -478,7 +478,8 @@ images are never reported as links; reference-style definitions and raw HTML
 tags are not parsed. The report labels
 links as `ok`, `redirect`, `broken` (a 404 or 410 response), or `unknown`
 (timeouts, rate limits, access denials, 5xx responses, and other transient
-errors).
+errors). Malformed HTTP(S) hosts such as unmatched brackets appear as
+`unknown` without interrupting the other checks.
 It follows redirects and exits 0 for findings: external availability is a
 review signal, not a merge gate. The weekly dependency-freshness workflow
 writes the report to its summary without a token, commit, pull request, or
@@ -486,7 +487,7 @@ state file. An undecodable `README.md` exits 2 with a `COULD NOT CHECK` line
 instead of an empty report, because reporting zero links would claim the list
 has no external links.
 A regression test runs the extractor over the real `README.md` and asserts the
-exact set of six non-GitHub links, so a change that drops or invents a link
+exact set of non-GitHub links, so a change that drops or invents a link
 fails even when the synthetic fixtures still pass.
 
 ### report-advisory-triage.py
@@ -500,10 +501,11 @@ so an incomplete report cannot look clean.
 
 ### report-action-freshness.py
 
-Scans every `.github/workflows/*.yml` for SHA-pinned
+Scans `.yml` files recursively under `.github/` for SHA-pinned
 `uses: owner/repo@<40-hex> # vN` references, resolves the latest commit of
 the `vN` tag (following annotated tags), and reports each pin as `current`
-or `update available` (or `unknown` when the API cannot answer). Output is a
+or `update available`. Missing objects, invalid target SHAs and failed
+lookups produce `unknown` for the affected pin. Output is a
 "GitHub Action freshness" table written to the workflow summary.
 
 A workflow file that cannot be read is listed under a `COULD NOT CHECK` heading
@@ -667,7 +669,7 @@ add required status checks or interact with branch protection:
 - **Secret scanning and push protection** — both enabled, with non-provider
   patterns and validity checks off. Push protection blocks pushes
   containing supported secrets at push time; the `secret-scan` gitleaks job
-  remains the independent second layer on every push and pull request.
+  runs on pushes to `main` and pull requests targeting `main`.
 - **Dependabot security updates** — enabled at the repository level; the
   pull-request lifecycle rules are in the
   [dependabot section](#dependabotyml--dependency-updates) above.
@@ -696,7 +698,7 @@ is incomplete and must not be treated as evidence that a repository is gone.
   repository` complaint is not a formatting fault — see
   [git workflow hygiene](#git-workflow-hygiene).
 - `validate-repos` hard failures: check the specific repository and API error;
-  remove/replace archived or missing entries only after confirming the result.
+  remove or replace archived, non-public or missing entries only after confirming the result.
 - A `COULD NOT CHECK` or `COULD NOT RUN` line, or any exit status of 2: the
   check never reached a conclusion — a required file was missing, unreadable,
   or not UTF-8. Repair the input before trusting that run; a partial check is
@@ -736,6 +738,7 @@ explicit `python3` invocation for interpreter clarity.
 | `python3 .github/scripts/report-external-links.py`           | Report non-GitHub README link health (advisory)  |
 | `python3 .github/scripts/report-advisory-triage.py`          | Group advisories and flag overdue reviews        |
 | `python3 .github/scripts/validate-repos.py`                  | Full live validation of every listed GitHub repo |
+| `python3 .github/scripts/validate-repos.py --pr-base <base-sha>` | Check changed entries against a locally available base commit |
 | `python3 .github/scripts/validate-repos.py --baseline-audit` | Star audit over the LOW_STARS baseline           |
 | `python3 .github/scripts/report-action-freshness.py`         | Pinned-Action SHA freshness table                |
 | `python3 -m json.tool .github/advisory-baseline.json`        | Validate baseline JSON                           |
@@ -744,8 +747,9 @@ explicit `python3` invocation for interpreter clarity.
 Expected healthy output: `npm run lint` reports successful linting; all tests
 pass; check-markdown-links prints `PASS: all repository-relative Markdown
 links resolve` and exits 0; validate-repos prints `SUMMARY: 0 hard failure(s)`
-with advisory counts and `ACCEPTED EXCEPTIONS` matching the exception registry,
-and exits 0. A status of 2 means the run was incomplete, not clean.
+with advisory counts and exits 0. `ACCEPTED EXCEPTIONS` appears only when
+one or more flags were actually waived in the selected scope. A status of 2
+means the run was incomplete.
 
 ## Listing reviews
 
@@ -1019,6 +1023,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: reconcile workflow triggers, validation scope, local checks and
+  reporting behavior with the scripts. Link the agent routing guide.
 - 2026-12-29: verify the DID and ERC-8004 corrections on main. The external
   link signals still apply because the names and destinations did not change.
 - 2026-12-29: document review discovery, evidence, reconciliation and follow-up.

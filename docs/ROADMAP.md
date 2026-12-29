@@ -30,7 +30,7 @@ is not a record; it is documented drift.
 
 ## Current Automation State
 
-As of 2026-09-27, the repo has three pieces of automation, all in `.github/`.
+As of 2026-12-29, two workflows and Dependabot run from `.github/`.
 The per-file reference — what each automation file does, how the scripts
 work, and the maintenance commands — lives in
 [MAINTENANCE.md](MAINTENANCE.md), which must be updated alongside this
@@ -38,7 +38,7 @@ roadmap whenever automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `gitleaks` scans for secrets. Non-GitHub entry links remain advisory. |
+| `validate.yml` — 3 jobs    | push to main · PR to main · weekly cron `0 6 * * 1` (Mon 06:00 UTC) · manual dispatch | `awesome-lint` checks list format and local links; `validate-repos.py` checks changed PR GitHub entries or all entries on full runs, plus list-wide ordering and configuration; `secret-scan` runs Gitleaks. Non-GitHub entry links remain advisory. |
 | `dependency-freshness.yml` | weekly `30 6 * * 1` · manual dispatch                                                 | `report-action-freshness.py` checks pinned Actions (`@sha # vN`), `report-external-links.py` reports non-GitHub README-link health, and `report-advisory-triage.py` summarizes signal counts and exception-review dates. Reports write to the workflow summary; report scripts fail only on incomplete execution. Full repository validation/advisory drift runs in `validate.yml` (including weekly schedule) to avoid a duplicate scan. |
 | `dependabot.yml`           | weekly (GitHub-managed)                                                               | Opens PRs for out-of-date github-actions and npm dependencies                                                                                                                                                                                                                                                                       |
 
@@ -46,7 +46,7 @@ Plus the non-CI automation: the issue template (`project-proposal.yml` with cate
 
 Intentional automation gaps (not currently planned for implementation):
 
-- **No auto-updates at all** — by governance design; every baseline/exception change is maintainer-made.
+- **Advisory state** — maintainers review baseline and exception changes manually.
 
 As of 2026-12-29, required PR checks cover format, repository validation, and
 secret scanning. Branch protection applies to administrators. GitHub requires
@@ -63,11 +63,11 @@ reads local state without a token, commit, pull request, or state-file changes.
 GitHub Actions settings require full-SHA action references and permit only
 `actions/checkout`, `actions/setup-node`, and `gitleaks/gitleaks-action`.
 
-Every check script in `.github/scripts/` follows one
-[exit-code contract](MAINTENANCE.md#exit-code-contract) — 0 clean, 1 findings,
-2 could not run — so an incomplete run stays distinguishable in CI from both a
-clean run and a real finding. The weekly report scripts exit 0 for findings by
-design, which is why the weekly workflow carries no `continue-on-error`.
+See the [exit-code contract](MAINTENANCE.md#exit-code-contract) for exceptions
+to the usual 0 clean, 1 finding and 2 incomplete convention. A repository
+API failure returns 1 in normal validation and 2 during the quarterly audit.
+Weekly reports return 0 for advisory findings, including unknown results for
+individual links or Action pins. Unreadable inputs fail the reporting job.
 
 ## Editorial follow-up
 
@@ -83,6 +83,8 @@ during a separately authorized reconciliation. Track decisions in the
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
 
+- 2026-12-29: keep weekly reports usable when a link has an invalid host or
+  the GitHub tag response is malformed. Record the affected row as unknown.
 - 2026-12-29: clarify DID control and the draft status and scope of ERC-8004.
   The [review log](reviews/README.md#follow-up-log) links both decisions.
   The external destinations remain subject to manual review.
@@ -208,6 +210,8 @@ entry and link it to the earlier decision.
   `unittest` keeps its own exit scheme including the `1` collision, and that an
   advisory script can never fail on a finding but still fails on a crash —
   which is why the weekly workflow carries no `continue-on-error`.
+- 2026-09-27: cover the settings verifier's public entry point and unreadable
+  advisory triage inputs. The tests mock authentication and API responses.
 - 2026-09-27: close the remaining entry-point coverage gaps and rename this
   section to `Closed Items`, since it holds no pending work and its own name was
   the last thing still promising otherwise. `report-external-links.py` read
@@ -283,20 +287,13 @@ formally promoting an item into planned work.
    four standards links (A2A, ERC-8004, W3C x2) were baselined on 2026-09-23.
    Machine checks for recognized non-GitHub code hosts are deferred until a
    real submission needs them; website-only links stay under manual review.
-   Documentation links outside the README retain advisory-only handling for
-   redirects, rate limits, and temporary outages. Measured 2026-09-27: across
-   every Markdown file the repository holds 6 non-GitHub `http(s)` links, and
-   all 6 are in `README.md`, so nothing outside the README currently merits
-   monitoring; recheck if the documentation gains external links. The golden
-   test keeps that count honest for `README.md` only, since the script reads
-   that one file, so files elsewhere still need the recheck. The
-   general-purpose link checker [lychee](https://github.com/lycheeverse/lychee)
-   was evaluated here as a possible replacement and not adopted: it reports
-   without rewriting, would need `--exclude-path node_modules` to avoid
-   scanning vendored dependencies, must be configured to stay advisory-only,
-   and probing the 137 GitHub links weekly without a token is a weaker check
-   than the existing `validate-repos.py` API validation. It stays useful as an
-   independent cross-check of extraction.
+   The weekly reporter checks only README links. The 2026-12-29 review
+   found seven non-GitHub destinations there and additional external links in
+   [maintenance](MAINTENANCE.md) and [coverage](CODE-COVERAGE.md). The older
+   six-link count no longer describes the repository. Keep documentation
+   monitoring deferred. If revisited, evaluate [lychee](https://github.com/lycheeverse/lychee)
+   as an advisory check on tracked documents and avoid duplicating GitHub API
+   validation.
 2. **Scheduled settings verification.** The read-only branch-protection
    verifier supports local and handover reviews. Automating it would require
    a separately managed credential with repository-administration read access;
@@ -304,15 +301,6 @@ formally promoting an item into planned work.
 3. **Python static quality checks.** Consider pinned Ruff and optionally mypy
    or pyright for the standard-library scripts. This is optional while the
    scripts remain small and are covered by tests.
-4. **Settings-verifier entry point coverage (completed 2026-09-27).** Tests
-   now cover `verify-repository-settings.py` through its public `main()`:
-   no token and failed or malformed GitHub reads return 2, settings drift
-   returns 1, and the expected protection returns 0. The tests patch only its
-   credential and API boundaries, so they exercise the exit-status contract
-   without needing a live administrative token. Advisory-triage `main()` also
-   has direct coverage for unreadable state files, so its incomplete-run exit
-   status remains locked to the shared contract.
-
 ### Security tightening under consideration
 
 These security improvements are also deferred considerations, not evidence of
@@ -348,6 +336,8 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: reconcile workflow scope, report failure handling, external
+  link inventory and completed verifier coverage with the maintenance guide.
 - 2026-12-29: record both standards corrections in the review log.
 - 2026-12-29: record periodic and event-driven reviews and open editorial work.
 - 2026-12-29: record test suite organization.

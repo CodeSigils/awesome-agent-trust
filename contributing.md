@@ -102,7 +102,7 @@ categorization rules, and quality gates applied by CI.
 
 ## CI Checks
 
-Every pull request is checked by three CI jobs:
+Pull requests targeting `main` run three CI jobs:
 
 **awesome-lint** — checks list format compliance:
 - Badge presence after the main heading
@@ -130,30 +130,33 @@ checked for the entire list:
   flagged for minimal manual validation, and any other external destination is
   flagged for maintainer review
 
-**secret-scan** — scans every push and pull request for accidentally
-committed secrets:
+**secret-scan** — scans pushes to `main` and pull requests targeting `main`
+for accidentally committed secrets:
 - Runs gitleaks (SHA-pinned action, read-only `contents` scope)
 - Fails the check when a secret is detected. Push scans happen after commits
   reach GitHub; exposed credentials must be revoked or rotated. This job is a
   required branch-protection check on `main` (alongside `awesome-lint` and
   `validate-repos`), enforced for administrators as well.
 
-Run the corresponding installation, test, lint, and live validation commands
-locally before submitting:
+Use Python 3.11 or newer. CI uses Node.js 24. For a
+fork with the original repository configured as `upstream`, run the following
+from the repository root. Substitute your base remote if it has another name.
 
 ```bash
+git fetch upstream main
 npm ci
 npm run lint
 npm test
 python3 .github/scripts/check-markdown-links.py
-python3 .github/scripts/validate-repos.py
+python3 .github/scripts/validate-repos.py --pr-base "$(git merge-base HEAD upstream/main)"
 ```
 
-If `npm run lint` reports that the list must reside in a valid git repository,
-the branch has not been published yet. Publish it with `git push -u origin
-HEAD` and rerun; the message names a repository problem when the actual cause
-is local branch state. See the git workflow notes in
-[docs/MAINTENANCE.md](docs/MAINTENANCE.md#git-workflow-hygiene).
+This checks changes since the common ancestor locally. CI uses the exact PR
+base commit and the combined checkout. Omit `--pr-base` for a full scan.
+
+If `npm run lint` reports an invalid Git repository, check the remote and
+branch tracking with `git remote -v` and `git branch -vv`. You can
+[run lint on an unpublished branch](docs/MAINTENANCE.md#git-workflow-hygiene).
 
 If your change touches the test suite or a measured script, read
 [docs/CODE-COVERAGE.md](docs/CODE-COVERAGE.md) first: it records the
@@ -171,7 +174,7 @@ behind each test-quality decision. Review it together with
    unchanged.
 5. Submit the pull request and resolve review conversations. All required CI
    jobs must pass before merge — format checks (awesome-lint), repository
-   validation (validate-repos), and secret scanning (gitleaks).
+   validation (validate-repos), and secret scanning (secret-scan).
 
 ## What to expect during review
 

@@ -24,6 +24,19 @@ class ExternalLinkReportTests(unittest.TestCase):
             ["https://example.org/docs", "https://www.w3.org/TR/example"],
         )
 
+    def test_malformed_http_targets_do_not_interrupt_valid_checks(self) -> None:
+        text = "[bad](https://[broken/path) [empty](http:///path) [ok](https://example.org)"
+        with patch.object(link_reporter, "_request", return_value=(200, "https://example.org")) as request:
+            statuses = {
+                url: link_reporter.check_link(url).status
+                for url in link_reporter.extract_external_links(text)
+            }
+        self.assertEqual(
+            statuses,
+            {"https://[broken/path": "unknown", "http:///path": "unknown", "https://example.org": "ok"},
+        )
+        request.assert_called_once_with("https://example.org", "HEAD")
+
     def test_extracts_target_of_badge_wrapped_link(self) -> None:
         text = (
             "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n"
