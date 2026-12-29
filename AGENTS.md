@@ -17,6 +17,20 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
   Ask for an update only for conflicts or a concrete dependency on the new base.
   Never rewrite a contributor's branch. See [Git workflow hygiene](docs/MAINTENANCE.md#git-workflow-hygiene).
 
+## Periodic and event-driven reviews
+
+- Start with the [review index and follow-ups](docs/reviews/README.md).
+  Search by owner, repository and previous names. Read the relevant dated
+  findings and any corrections before checking current evidence.
+- Follow the [operating procedure](docs/MAINTENANCE.md#listing-reviews),
+  [calendar](docs/ROADMAP.md#review-cadence) and
+  [review template](docs/reviews/README.md#review-template). Use pinned sources
+  and distinguish verified facts, unanswered questions and proposed actions.
+- Keep historical assessments intact. Link dated corrections and record
+  outcomes in the [follow-up log](docs/reviews/README.md#follow-up-log).
+  A review alone gives no authority to contact contributors, remove entries
+  or change the advisory registries. Follow the authorization rules below.
+
 ## Community PR review
 
 Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),

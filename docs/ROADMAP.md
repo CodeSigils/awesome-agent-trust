@@ -5,12 +5,11 @@ where planned changes to the list, the validation tooling, and the review
 process are held. This project has no versioned releases (see
 [SECURITY.md](../SECURITY.md)), so nothing else preserves that history.
 
-Two kinds of content live here, and the split is deliberate.
-[Future considerations](#future-considerations) holds the outstanding work and
-is the answer to "what is next". [Closed Items](#closed-items) is a dated log of
-what each change did and why: entries are added, and struck only when a later
-entry supersedes them. [Current Automation State](#current-automation-state)
-describes the automation as it stands.
+[Editorial follow-up](#editorial-follow-up) points to open listing questions.
+[Future considerations](#future-considerations) records deferred improvements.
+[Closed Items](#closed-items) describes past changes and their rationale.
+[Current Automation State](#current-automation-state) describes the automation
+in use today.
 
 Dates in this file reference the two machine-readable state files they
 affect: the `reviewed` date in `.github/advisory-baseline.json` and the
@@ -70,14 +69,23 @@ Every check script in `.github/scripts/` follows one
 clean run and a real finding. The weekly report scripts exit 0 for findings by
 design, which is why the weekly workflow carries no `continue-on-error`.
 
+## Editorial follow-up
+
+The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
+identified priority questions about licensing, implementation and listing
+accuracy. Verify disputed claims with maintainers before deciding contested
+removals. Handle the [unlisted record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
+during a separately authorized reconciliation. Track decisions in the
+[follow-up log](reviews/README.md#follow-up-log).
+
 ## Closed Items
 
-Every item this roadmap has ever planned has been implemented. The dated entries
-below are a record rather than a queue: each states what a change did and why,
-and none is reopened. Work that is genuinely outstanding is held in
-[Future considerations](#future-considerations); promoting an item from there
-into planned work means starting a new entry here, not reviving an old one.
+Preserve past decisions. When a later change supersedes one, add a dated
+entry and link it to the earlier decision.
 
+- 2026-12-29: establish [dated listing reviews](reviews/README.md) and link
+  license texts from [the criteria](../CRITERIA.md#software-licensing).
+  Keep eligibility decisions and registry changes separate from assessments.
 - 2026-12-29: split regression tests by responsibility and share script loading.
   Keep standard unittest discovery and the existing CI commands.
 - 2026-12-29: use Python 3.11 UTC and ISO timestamp support, matching the
@@ -327,14 +335,17 @@ a current compromise or CI failure:
 | Cadence                      | Action                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Weekly                       | `dependency-freshness.yml` run — review Action freshness, external-link health, and exception-triage summaries, plus open Dependabot pull requests. Review validator/advisory drift from the weekly `validate.yml` run.                                                                                                                                                                  |
-| Monthly                      | Triage new and overdue advisories from reported runs: resolve to baseline, exception, or removal                                                                                                                                                                                                                             |
+| Monthly | Review new and overdue signals, unresolved findings, responses and corrections in the [review index](reviews/README.md). |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
-| Quarterly                    | Run `validate-repos.py --baseline-audit`. Review star gains separately from unlisted records, verify removals or renames, and check exception review dates. Update the baseline review date only during an authorized reconciliation. |
+| Quarterly | [Reconcile all advisory signals and exceptions](MAINTENANCE.md#listing-reviews). Check star gains, unlisted entries and waiver dates. Update state only with authorization. |
+| Annually | Reassess inclusion, licensing and claim accuracy for every listing, including unflagged entries. |
+| Event-driven | Recheck affected listings after ownership changes, relicensing, archival, destination changes or credible complaints. |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record periodic and event-driven reviews and open editorial work.
 - 2026-12-29: record test suite organization.
 - 2026-12-29: record the Python maintenance audit.
 - 2026-12-29: record visibility, response validation and identity fixes.
