@@ -20,6 +20,25 @@ examines reporting routes, owner workload, enforcement and a license
 metadata edge case. Both are dated December 29, 2026. Revisit them with
 the baseline or sooner if roles, access or reporting routes change.
 
+## Maintenance complexity baseline
+
+Measured on 29 December 2026 after the [license validator fix](https://github.com/CodeSigils/awesome-agent-trust/tree/7af89d2581c21d54e9c4ea042165044abc0bb901).
+Use these counts at the [six-month review](../ROADMAP.md#review-cadence)
+and explain material changes. No CI threshold or scheduled job was added.
+
+| Measure | Observed | How to compare |
+| --- | --- | --- |
+| Python implementation | 8 files, 1,194 lines, 571 in the validator | Run `wc -l .github/scripts/*.py` including comments and blank lines. |
+| Largest functions | Validator `main` 102 lines and `check_repo` 77 | Count from the function definition to the last statement inclusive using Python AST line numbers. Check whether a change touches unrelated responsibilities. |
+| Test suite | 144 tests, 2,052 lines including the shared loader | Run `npm test` and `wc -l tests/*.py`. Inspect recurring failure cases before adding fixtures. |
+| Branch-mode coverage | 99% combined, 816 statements and 330 branches | Repeat the [coverage measurement](../CODE-COVERAGE.md#reproduce). Keep it optional. |
+| Runtime dependencies | No third-party Python imports, one direct npm development dependency, 327 installed paths | Compare imports with the standard library and local modules. Count non-root paths in the npm lockfile. |
+| Automation | Three required checks, two scheduled repository workflows | Verify [branch settings](../MAINTENANCE.md#verify-repository-settingspy) and compare the two workflow files. Count GitHub-managed CodeQL and Dependabot separately. |
+
+The [previous budget discussion](2026-12-29-maintenance-architecture-and-sustainability.md#proposed-complexity-budget)
+explains when to investigate a split. Prefer a small change that isolates
+a recurring failure. Line counts alone do not justify a rewrite.
+
 ## Where decisions belong
 
 - Use [listing reviews](../reviews/README.md) for individual projects,

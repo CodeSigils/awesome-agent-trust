@@ -53,7 +53,11 @@ body:
     id: evidence
     attributes:
       label: Quality evidence
-      description: Include licensing, maintenance, adoption, independent verification, governance, or standards-process evidence. Explain any exception requested.
+      description: |
+        Identify the component and link its license at a release or commit if available.
+        For standards, link the specification and implementation terms. Describe any
+        required service, uncertainty or requested exception. Include relevant evidence
+        of maintenance, adoption, independent verification or governance.
     validations:
       required: true
   - type: checkboxes

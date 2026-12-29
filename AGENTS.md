@@ -22,8 +22,9 @@ Revisit both after the work, including after a merge.
 - `main` is protected: admin-enforced required CI checks
   (`awesome-lint`, `validate-repos`, `secret-scan`) must pass; strict
   up-to-date-before-merge is disabled (2026-12-19) to reduce Dependabot-merge
-  BEHIND churn for contributor PRs. Linear history required. Direct pushes
-  fail, including for admins.
+  BEHIND churn for contributor PRs. Linear history is required.
+  [Check enforcement separately](docs/MAINTENANCE.md#access-and-settings-checklist)
+  from the repository's PR-only policy.
 - Never push directly to `main`. Squash-merge through a PR. Reserve auto-merge
   for reviewed maintainer work. Review community submissions before merging.
 - Being behind `main` alone requires no sync. Test the combined changes locally.
@@ -84,6 +85,10 @@ eligibility requirement through a baseline entry or specification exception.
 
 ## Community PR review
 
+Follow [conflict and reconsideration guidance](docs/MAINTENANCE.md#conflicts-and-reconsideration).
+Keep personal reports out of public reviews. Do not assign access, name
+a private recipient or claim independent review without confirmation.
+
 Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
 [inclusion criteria](CRITERIA.md) and [contributor guidance](contributing.md).
 Keep a review-only request read-only. Obtain authorization for public responses,
@@ -134,6 +139,11 @@ smaller alternative and explain maintenance costs and rollback. Treat
 proposed thresholds and experiments as research until explicitly adopted.
 
 ## Keep the guides synchronized
+
+Revisit both guides before and after each relevant action. Edit only
+affected guidance. Keep individual case outcomes in the
+[review log](docs/reviews/README.md#follow-up-log), linking them from the
+guides when a procedure or policy changes.
 
 - [MAINTENANCE](docs/MAINTENANCE.md) owns current operations. Update affected
   commands, diagrams, inventory and dated history with the implementation.
