@@ -126,7 +126,7 @@ Fine-grained authorization, delegation, and permission systems for agent tool ex
 - [ampersona](https://github.com/joyshmitz/ampersona) - Rust platform for AI agent governance: identity (psychology, voice, capabilities) + authority (scoped actions, deny-by-default).
 - [Emilia Protocol](https://github.com/emiliaprotocol/emilia-protocol) - Offline-verifiable authorization-receipt protocol for controlling irreversible agent actions.
 - [grantex](https://github.com/mishrasanjeev/grantex) - Identity, authorization, and audit infrastructure for AI agents.
-- [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - Authorization gatekeeper for OpenClaw agents. Scoped grants, time-bound permissions, skill scanning.
+- [Jean-Claw-Van-Damme](https://github.com/agenticpoa/jean-claw-van-damme) - OpenClaw skill that describes scoped, time-limited permissions and includes scripts for scanning skills and exporting audit logs.
 - [Openbuy](https://github.com/borjasolerme/Openbuy) - Merchant-side SDK that verifies agent signatures, applies spending limits, supports buyer approval, and can issue signed payment receipts.
 - [permguard](https://github.com/permguard/permguard) - Authorization engine for today's systems and tomorrow's agentic world.
 - [permitrail](https://github.com/chokonaira/permitrail) - Open-source permission and audit layer for AI agents that take real actions.
