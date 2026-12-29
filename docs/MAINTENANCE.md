@@ -811,11 +811,14 @@ them public.
 
 ## Maintenance commands
 
-Run from the repository root. Local runs of the two API scripts benefit
-from a token (see [`.env.example`](../.env.example)) but work without one.
-All Python utilities retain their shebangs and executable bits, so they may be
-invoked directly (`./.github/scripts/report-advisory-triage.py`); CI uses
-explicit `python3` invocation for interpreter clarity.
+Run the six executable Python scripts from the repository root. The
+[file inventory](#file-inventory) also lists two imported modules,
+`gh_api.py` and `pr_scope.py`. Neither is a standalone command.
+
+Authentication is optional for public repository validation and Action
+freshness checks, but recommended for full scans (see [`.env.example`](../.env.example)).
+The [settings verifier](#verify-repository-settingspy) requires an authenticated
+account with repository administration read access.
 
 | Command                                                      | Purpose                                          |
 | ------------------------------------------------------------ | ------------------------------------------------ |
@@ -1215,6 +1218,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: distinguish the six executable scripts from two helper modules
+  and clarify the monthly settings check's access requirement.
 - 2026-12-29: document scheduled run checks and recovery, distinguish
   maintainer follow-up from optional personal alerts and link the README schedule.
 - 2026-12-29: document upstream questions, response verification, changes to

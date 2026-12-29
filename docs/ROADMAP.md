@@ -31,10 +31,9 @@ is not a record; it is documented drift.
 ## Current Automation State
 
 As of 2026-12-29, two workflows and Dependabot run from `.github/`.
-The per-file reference — what each automation file does, how the scripts
-work, and the maintenance commands — lives in
-[MAINTENANCE.md](MAINTENANCE.md), which must be updated alongside this
-roadmap whenever automation changes.
+The [file inventory](MAINTENANCE.md#file-inventory) covers the workflow
+files, executable scripts and imported modules. See the [maintenance commands](MAINTENANCE.md#maintenance-commands)
+for usage and access requirements. Update both guides when automation changes.
 
 | Automation                 | Trigger                                                                               | What it does                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -361,6 +360,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the script inventory and command access requirements.
 - 2026-12-29: link the weekly run checks and record the decision to keep
   editorial reminders out of scheduled workflows.
 - 2026-12-29: add weekly thread review and event-driven checks for changed
