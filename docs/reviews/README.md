@@ -192,15 +192,15 @@ scanning and project checks when the contributor revises the submission.
 
 ### Clarification contact check on 29 December 2026
 
-We checked 12 upstream threads and four related drafts. Nine of the
-11 upstream requests written by CodeSigils now contain a rendered
+We checked 12 upstream threads and four related drafts. After the API Evangelist
+greeting correction, 10 of the 11 requests written by CodeSigils contain a rendered
 individual mention. All 12 threads were open without replies. This
 records visible text only. Keep the [January review dates](#december-2026-findings).
 
 | Case | Contact evidence and disposition |
 | --- | --- |
 | Preventra | The [founder-steward statement](https://github.com/Preventra/preventra/blob/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7/README.md#L17) and [linked commit](https://github.com/Preventra/preventra/commit/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7) identify Patrick Boudreau. Verified the rendered @fixcoreai-cloud mention in the edited [issue](https://github.com/Preventra/preventra/issues/1) and [draft #114](https://github.com/CodeSigils/awesome-agent-trust/pull/114). A reply upstream is sufficient. |
-| API Evangelist | [Issue #1](https://github.com/api-evangelist/agentic-ai-foundation/issues/1) and [draft #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) address no individual. [Kin Lane](https://github.com/kinlane) authored the [index revision](https://github.com/api-evangelist/agentic-ai-foundation/commit/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19). Direct any authorized follow-up about the index to that account, without assuming foundation authority. |
+| API Evangelist | [Kin Lane](https://github.com/kinlane) authored the [index revision](https://github.com/api-evangelist/agentic-ai-foundation/commit/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19). On 29 December we edited the greeting in [issue #1](https://github.com/api-evangelist/agentic-ai-foundation/issues/1) and verified the rendered @kinlane mention. Keep replies upstream and [draft #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) open. Authorship of the index does not establish authority to speak for the foundation. |
 | Swarm | [Issue #1](https://github.com/SwarmProtocol-fun/swarm-hedera/issues/1) addresses maintainers. The [commit](https://github.com/SwarmProtocol-fun/swarm-hedera/commit/fca8c2a66571b64f129272aa392b4e546d91843c) has no linked author account. Retain the role greeting until a contact can be verified. |
 | AgentDNAI | [Issue #48](https://github.com/smouj/agentdnai/issues/48) already mentions the repository owner. No duplicate mention needed in [draft #113](https://github.com/CodeSigils/awesome-agent-trust/pull/113). |
 | Skills tracker | [Issue #11](https://github.com/linny006/awesome-agent-skills/issues/11) was opened by a third party. Leave it intact. [Draft #120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) records our assessment. |
