@@ -62,7 +62,12 @@ determine CI failures.
 - Publication alone changes no listing, baseline or waiver. In an authorized
   public follow-up, thank the contributor, identify the exact entry and link
   the evidence. Ask the person who can clarify it a specific question. Follow
-  [community review conventions](../MAINTENANCE.md#give-a-decision-in-the-pr-conversation).
+  [upstream clarification steps](../MAINTENANCE.md#clarify-an-upstream-finding)
+  for project questions and [PR conventions](../MAINTENANCE.md#give-a-decision-in-the-pr-conversation)
+  for submission corrections.
+- On a reply or license change, [recheck the affected release](../MAINTENANCE.md#recheck-replies-and-license-changes).
+  Link the response and current grant beside the earlier evidence. Record
+  unresolved differences even if the label or comment count stayed the same.
 - Give maintainers a reasonable opportunity to respond before a contested
   removal. Apply the [removal procedure](../../contributing.md#removing-or-replacing-an-entry)
   for exceptions. Silence alone does not confirm a finding.

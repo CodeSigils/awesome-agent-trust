@@ -84,7 +84,8 @@ The [editorial reassessment](reviews/2026-12-29-editorial-reassessment.md) close
 Binance wording question. Revisit the skills tracker at monthly triage
 and Soloknuckle when the contributor revises the submission.
 
-Verify disputed claims with maintainers before deciding contested
+Use the [reply and license checks](MAINTENANCE.md#recheck-replies-and-license-changes)
+for each active case. Verify disputed claims with maintainers before deciding contested
 removals. Keep new signals visible pending the remaining decisions. Track outcomes in the
 [follow-up log](reviews/README.md#follow-up-log).
 
@@ -344,16 +345,19 @@ a current compromise or CI failure:
 | Cadence                      | Action                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Weekly                       | `dependency-freshness.yml` run — review Action freshness, external-link health, and exception-triage summaries, plus open Dependabot pull requests. Review validator/advisory drift from the weekly `validate.yml` run.                                                                                                                                                                  |
+| Weekly | Check active clarification threads and related PRs for replies or changed evidence. Follow [API recovery guidance](MAINTENANCE.md#github-api-limits-during-review) if coverage is incomplete. |
 | Monthly | Review new and overdue signals, unresolved findings, responses and corrections in the [review index](reviews/README.md). |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
 | Quarterly | [Reconcile all advisory signals and exceptions](MAINTENANCE.md#listing-reviews). Check star gains, unlisted entries and waiver dates. Update state only with authorization. |
 | Annually | Reassess inclusion, licensing and claim accuracy for every listing, including unflagged entries. |
-| Event-driven | Recheck affected listings after ownership changes, relicensing, archival, destination changes or credible complaints. |
+| Event-driven | Recheck affected listings after a substantive reply, relevant release, changed license text or packaging, ownership transfer, archival, destination change or credible complaint. |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: add weekly thread review and event-driven checks for changed
+  terms and releases, including changes that preserve a license label.
 - 2026-12-29: link five additional license requests and close the ops0 wording question.
 - 2026-12-29: close the obsolete Xucion baseline item separately from listing decisions.
 - 2026-12-29: record the unidentified-license assessment and pending component questions.

@@ -423,15 +423,63 @@ Shared client used by the validator, Action freshness report and settings verifi
 
 - `resolve_token()` — `GH_TOKEN`, then `GITHUB_TOKEN`, then falls back to
   `gh auth token` (5-second timeout). CI always provides one via
-  `${{ github.token }}`; locally, exporting a read-only token raises the
-  API rate limit from 60 to 5,000 requests/hour (see
-  [`.env.example`](../.env.example)).
+  `${{ github.token }}`. Locally, use an authenticated session or the
+  least-privileged token needed for the check (see [`.env.example`](../.env.example)).
+  Quotas depend on the resource and authentication context.
 - `fetch_json()` — GET with GitHub headers and optional Bearer auth.
   Retries transient failures (URLError, timeout, connection resets) up to
   `max_retries` total attempts; `HTTPError` is never retried because
   403/429/5xx are server-side decisions.
 - `mask_token()` replaces exact occurrences of the supplied token with
   `***` in messages passed to it. Keep raw credentials out of diagnostics.
+
+### GitHub API limits during review
+
+Use the [REST limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api),
+[request guidance](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api)
+and [GraphQL limits](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api)
+to interpret a failed request. Record the endpoint, status, resource,
+remaining quota and reset time from the affected response. Omit tokens,
+cookies and private payloads. A 403 alone can also mean missing access.
+
+| Observation | Action |
+| --- | --- |
+| `x-ratelimit-remaining: 0` | Pause requests to that resource until after `x-ratelimit-reset` (UTC epoch seconds). Honor any longer `retry-after` delay. Use the affected response if a separate quota lookup disagrees. |
+| Secondary limit or abuse warning | Pause related work across REST and GraphQL. Honor `retry-after` in seconds and any exhausted quota. Without a stated delay or exhausted quota, wait at least a minute. Increase delays exponentially on repeats and stop after bounded retries. |
+| Access denial without a limit message | Verify the signed-in account, repository, visibility and permissions. Use only a client already authorized for the action. Do not retry blindly or rotate credentials to evade limits. |
+| Uncertain write outcome | Read the destination and match author, thread, title and body before retrying. If verification is unavailable, leave the action unconfirmed. |
+
+Reduce demand first. Reuse pinned evidence and recent CI results for the
+same revision, prefer existing notifications for replies, and scope live
+checks to changed entries during review. Preserve required full scans.
+An incomplete scan cannot establish a clean result, a removal or resolution.
+Rerun the affected check after recovery and report remaining gaps.
+
+REST and GraphQL have separate primary budgets and share some secondary
+limits. When only REST's primary budget is exhausted, an authorized,
+bounded [GraphQL read via GitHub CLI](https://cli.github.com/manual/gh_api)
+can still check independent questions. For example, check two existing
+threads in one request from an authenticated session.
+
+```bash
+gh api graphql -f query='
+  query {
+    scanner: repository(owner: "getagentseal", name: "agentseal") {
+      issue(number: 42) { url updatedAt closed comments { totalCount } }
+    }
+    sdk: repository(owner: "mishrasanjeev", name: "grantex") {
+      discussion(number: 2452) {
+        url updatedAt closed answer { url } comments { totalCount }
+      }
+    }
+    rateLimit { cost remaining resetAt }
+  }'
+```
+
+Check for errors and missing objects even on HTTP 200. Compare timestamps
+and state with the last successful check. Counts alone miss edits and
+nested replies. Read changed conversations, including replies and further
+pages, before reporting an outcome. This query does not validate listings.
 
 ### verify-repository-settings.py
 
@@ -766,8 +814,8 @@ earlier findings under the current and former names. Verify owner and history
 before carrying a finding forward. Check linked threads before any authorized
 follow-up to avoid duplicate requests. For license questions, verify the
 contact against the relevant file history or project ownership records.
-Record the name, handle and thread in the register. At monthly triage, check each open row
-against current files, linked discussions and the listing on `main`.
+Use the [clarification procedure](#clarify-an-upstream-finding) to record the contact and thread.
+At monthly triage, check each open row against current files, linked discussions and the listing on `main`.
 Record the response or next question. A draft removal remains a proposal.
 
 Compare each signal with the baseline, the current README and the evidence
@@ -879,6 +927,67 @@ rule. For a client, check which operations run on a remote service.
 Treat missing detection as a prompt to investigate. If no qualifying grant
 exists, explain which criterion the software fails. Do not use the advisory
 baseline or a standards exception to bypass this review.
+
+### Clarify an upstream finding
+
+1. **Identify the right person.** A submitter can correct PR wording.
+   For a project-wide question, verify the upstream owner and relevant
+   maintainer using public project guidance, ownership records and file
+   history. A commit alone cannot establish licensing authority. Use the
+   verified public name and @handle when available. If uncertain, address
+   the project maintainers without guessing an identity.
+2. **Choose one conversation.** Search the [register](reviews/README.md#eligibility-register),
+   related PRs, open and closed issues and discussions, including former
+   names. Reuse a relevant thread. Keep submission corrections in the PR.
+   For an upstream question follow the project's contact policy and templates,
+   including Q&A where requested. Keep [security reports](../SECURITY.md)
+   private. Obtain authorization before sending messages or reminders.
+3. **Make the question answerable.** Thank the recipient, identify this
+   list and the exact claim, link the pinned evidence and criterion, then
+   ask for the release, source path or terms that would settle the question.
+   Link any related draft and explain the proposed action. Accept clarification
+   of existing terms without requesting relicensing. For example:
+
+   > Hi {public name} (@{handle}), thank you for maintaining {project}.
+   > We're reviewing {feature} for Awesome Agent Trust. The {linked package}
+   > names Apache-2.0, but {linked section} differs from the published text.
+   > Which terms apply to {component and version}? A release link would help
+   > us decide whether to narrow {linked draft} to the client.
+
+4. **Verify and record.** Check the published URL, sender, recipient and
+   text. Record the date, contact evidence, thread, related PR and next
+   review in the register. Use **Awaiting response** only after verification.
+   Describe each authorized listing change in its own PR with evidence,
+   scope and validation. Keep contested changes in draft while material
+   questions remain. Update the PR description with the upstream link.
+   Keep registry changes separately authorized.
+
+### Recheck replies and license changes
+
+Review active threads and related PRs using the [review calendar](ROADMAP.md#review-cadence).
+Include edited comments, nested replies, accepted answers, closed threads,
+PR body changes and new commits. Link the response, verify the responder's
+role and compare the cited release with the actual grant. A thread closure,
+a promise to change terms or a green check cannot settle eligibility.
+
+On a reply, relevant release or change of ownership, and before merging a
+pending decision, compare the pinned revision with the current destination.
+Check root and nested licenses, notices, file headers, package metadata,
+published artifacts and the feature path even if the SPDX label is unchanged.
+Distinguish a future conversion from a grant effective for that release.
+If terms changed, record the affected versions, changed clause, remaining
+uncertainty and next action in a dated follow-up. Preserve earlier evidence.
+
+For client software, trace what leaves the machine during normal operation
+and separately check optional reporting. In [ops0 validation](https://github.com/ops0-ai/ops0-cli/blob/f2b8c9eb0a7a7c9d8391fc0ec9a8fecbc361fba8/internal/cmd/validate.go#L103-L148),
+the client submits files for validation before checking the telemetry setting
+for a separate report. Disabling that report does not make validation local.
+
+Use the [reminder guidance](#give-a-decision-in-the-pr-conversation) as
+review points. Monitoring is read-only. Report new evidence, incomplete
+checks and decisions due to the maintainer. Never infer consent from silence.
+After an authorized decision, verify the listing on `main` and update the
+[follow-up log](reviews/README.md#follow-up-log).
 
 ### Validate the reviewed change
 
@@ -1048,6 +1157,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document upstream questions, response verification, changes to
+  license terms, client data flows and recovery from GitHub rate limits.
 - 2026-12-29: document how to verify and record license contacts.
 - 2026-12-29: retire the unlisted Xucion LOW_STARS record after verifying
   the removal and successor. Keep the 25 new signals outside the baseline.

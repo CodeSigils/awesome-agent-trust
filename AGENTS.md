@@ -63,6 +63,22 @@ eligibility requirement through a baseline entry or specification exception.
   A review alone gives no authority to contact contributors, remove entries
   or change the advisory registries. Follow the authorization rules below.
 
+## Clarifications and replies
+
+- Follow [upstream clarification steps](docs/MAINTENANCE.md#clarify-an-upstream-finding)
+  before opening a related PR, issue or discussion. Verify the public name
+  and @handle, distinguish submitter from maintainer, search for existing
+  threads and link the exact evidence. Obtain authorization for outreach.
+- Keep one project per listing PR. Link the outstanding question in the
+  draft and record verified correspondence in the register. A read-only
+  watch gives no authority to post reminders or change a listing.
+- [Check replies and license changes](docs/MAINTENANCE.md#recheck-replies-and-license-changes)
+  before deciding. Recheck the relevant version even if GitHub's label
+  stayed the same. Distinguish required remote processing from telemetry.
+- On 403, 429 or an uncertain write, follow the [API recovery guide](docs/MAINTENANCE.md#github-api-limits-during-review).
+  Respect reset and retry times, verify the destination before resending
+  and never report a partial scan as complete.
+
 ## Community PR review
 
 Read [the review procedure](docs/MAINTENANCE.md#community-pr-review),
