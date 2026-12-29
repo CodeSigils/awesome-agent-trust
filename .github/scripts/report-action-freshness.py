@@ -13,6 +13,20 @@ PINNED = re.compile(r"^\s*(?:-\s*)?uses:\s*([\w.-]+/[\w.-]+)@([0-9a-f]{40})\s+#\
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def tag_target(data: object) -> tuple[str, str]:
+    target = data.get("object") if isinstance(data, dict) else None
+    if not isinstance(target, dict) or "type" not in target:
+        raise ValueError("missing Git tag target")
+    kind, sha = target.get("type"), target.get("sha")
+    if (
+        kind not in ("commit", "tag")
+        or not isinstance(sha, str)
+        or not re.fullmatch(r"[0-9a-f]{40}", sha)
+    ):
+        raise ValueError("invalid Git tag target")
+    return kind, sha
+
+
 def latest_sha(repo: str, major: str, token: str) -> str:
     """Resolve the latest commit SHA for a major version tag."""
     data = fetch_json(
@@ -20,20 +34,18 @@ def latest_sha(repo: str, major: str, token: str) -> str:
         token=token,
         timeout=20,
     )
-    target = data["object"]
-    if target["type"] == "commit":
-        return target["sha"]
-    if target["type"] != "tag":
-        raise ValueError(f"unexpected tag object type: {target['type']}")
+    kind, sha = tag_target(data)
+    if kind == "commit":
+        return sha
     tag_data = fetch_json(
-        f"https://api.github.com/repos/{repo}/git/tags/{target['sha']}",
+        f"https://api.github.com/repos/{repo}/git/tags/{sha}",
         token=token,
         timeout=20,
     )
-    tag = tag_data["object"]
-    if tag["type"] != "commit":
+    kind, sha = tag_target(tag_data)
+    if kind != "commit":
         raise ValueError("annotated action tag does not resolve to a commit")
-    return tag["sha"]
+    return sha
 
 
 def main() -> int:

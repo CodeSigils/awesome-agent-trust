@@ -145,6 +145,23 @@ class ActionFreshnessReportTests(unittest.TestCase):
             ],
         )
 
+    def test_malformed_tag_responses_do_not_suggest_an_update(self) -> None:
+        annotated = {"object": {"type": "tag", "sha": "a" * 40}}
+        for responses in (
+            [[]],
+            [{"object": None}],
+            [{"object": {}}],
+            [{"object": {"type": "commit", "sha": ""}}],
+            [annotated, {"object": {"type": "commit", "sha": None}}],
+            [annotated, annotated],
+        ):
+            with (
+                self.subTest(responses=responses),
+                patch.object(freshness_reporter, "fetch_json", side_effect=responses),
+                self.assertRaises(ValueError),
+            ):
+                freshness_reporter.latest_sha("owner/action", "1", "t")
+
     def test_latest_sha_rejects_an_unexpected_tag_object_type(self) -> None:
         with patch.object(freshness_reporter, "fetch_json") as fetch:
             fetch.return_value = {"object": {"type": "tree", "sha": "d" * 40}}

@@ -297,6 +297,9 @@ See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
 automated — every workflow, script, and advisory file, what it does and how it
 works, plus the maintenance commands.
 
+Use Python 3.11 or newer. See the [test and coverage guide](docs/CODE-COVERAGE.md)
+for the regression suite and how to reproduce coverage measurements.
+
 The validation workflow runs the first two checks below. On pull requests,
 live GitHub lookups cover added or changed entries and newly linked projects.
 Pushes to `main`, scheduled runs and manual validation scan the full list.

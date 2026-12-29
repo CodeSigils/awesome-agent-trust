@@ -1,7 +1,20 @@
 # AGENTS.md
 
-Guidance for AI agents working on this repository. Humans: `contributing.md`
-is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
+Start with `git status` and `git fetch origin`. Read the
+[maintenance directive](docs/MAINTENANCE.md#maintenance-directive) and
+[roadmap directive](docs/ROADMAP.md#directive) before making changes.
+Revisit both after the work, including after a merge.
+
+## Where to look
+
+| Task | Start here | Check alongside it |
+| --- | --- | --- |
+| Run checks or diagnose CI | [Maintenance commands](docs/MAINTENANCE.md#maintenance-commands) and [exit codes](docs/MAINTENANCE.md#exit-code-contract) | [Workflow details](docs/MAINTENANCE.md#workflows), [script inventory](docs/MAINTENANCE.md#file-inventory) and [failure triage](docs/MAINTENANCE.md#failure-triage-and-ownership) |
+| Change tooling or tests | [Testing](#testing) and [coverage research rule](docs/CODE-COVERAGE.md#research-first-rule) | [Measurement commands](docs/CODE-COVERAGE.md#reproduce) and [issue register](docs/CODE-COVERAGE.md#issue-register) |
+| Review policy or plan work | [Current automation](docs/ROADMAP.md#current-automation-state) and [closed decisions](docs/ROADMAP.md#closed-items) | [Future considerations](docs/ROADMAP.md#future-considerations) and [review cadence](docs/ROADMAP.md#review-cadence) |
+| Review a listing | [List](README.md), [criteria](CRITERIA.md), [contributor guide](contributing.md) and [PR review](docs/MAINTENANCE.md#community-pr-review) | [PR checklist](.github/pull_request_template.md#checklist), [proposal form](.github/ISSUE_TEMPLATE/project-proposal.yml) and [community standards](CODE_OF_CONDUCT.md) |
+| Review advisories or settings | [Advisory state](docs/MAINTENANCE.md#advisory-state-files) and [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review) | [Handover](docs/MAINTENANCE.md#new-maintainer-handover) and [protection checks](docs/MAINTENANCE.md#verify-repository-settingspy) |
+| Report a vulnerability or credential exposure | [Security policy](SECURITY.md) | [Private reporting](SECURITY.md#reporting-a-vulnerability) and [credential response](SECURITY.md#accidental-credential-exposure) |
 
 ## Git workflow — `main` is protected
 
@@ -12,7 +25,6 @@ is the contributor guide; `docs/MAINTENANCE.md` is the operations manual.
   fail, including for admins.
 - Never push directly to `main`. Squash-merge through a PR. Reserve auto-merge
   for reviewed maintainer work. Review community submissions before merging.
-- Run `git status` and `git fetch origin` first, before starting any work.
 - Being behind `main` alone requires no sync. Test the combined changes locally.
   Ask for an update only for conflicts or a concrete dependency on the new base.
   Never rewrite a contributor's branch. See [Git workflow hygiene](docs/MAINTENANCE.md#git-workflow-hygiene).
@@ -54,17 +66,34 @@ workflow approvals, contributor edits and delivery unless already given.
    Preserve attribution, verify the result on `main` and report post-merge
    failures separately. Leave the contributor's fork intact.
 
-## Before editing anything
+## Testing
 
-- Read `docs/MAINTENANCE.md` — daily operations, the verification gate,
-  branch-protection facts, and revision-history conventions. It is
-  authoritative.
-- Read `docs/ROADMAP.md` before documentation or policy work — it is a
-  dated decision record; add a dated change-log row when policy changes.
-- Read the relevant modules in `tests/` and `docs/CODE-COVERAGE.md` before
-  changing tests or a measured script. The suite is the behavioral record;
-  the register holds coverage evidence, official guidance, and test-quality
-  decisions. Review both with `docs/MAINTENANCE.md`.
+Before editing a script, read the matching `test_*.py` module in [tests/](tests/).
+Use the [module guide](docs/MAINTENANCE.md#python-quality-expectations) to
+find related cases, including [CLI exit codes](tests/test_cli_contracts.py).
+Import scripts through [the shared loader](tests/_support.py), for example
+`from _support import validator`.
+
+For a bug fix, reproduce the failure and add a regression test that fails
+before the fix. Cover new branches and failure modes in the relevant module.
+Follow the [research-first rule](docs/CODE-COVERAGE.md#research-first-rule)
+when changing tests or coverage evidence.
+
+From the repository root, run one module with
+`python3 -m unittest discover -s tests -p 'test_advisories.py'`.
+Replace the filename to focus on another module. Run `npm test` before
+committing to discover and run the full suite.
+
+## Keep the guides synchronized
+
+- [MAINTENANCE](docs/MAINTENANCE.md) owns current operations. Update affected
+  commands, diagrams, inventory and dated history with the implementation.
+- [ROADMAP](docs/ROADMAP.md) owns decisions. Record policy changes and move
+  completed work out of future considerations. Keep historical context.
+- [CODE-COVERAGE](docs/CODE-COVERAGE.md) owns measurements and test evidence.
+  Follow its [review protocol](docs/CODE-COVERAGE.md#review-protocol) when
+  changing scripts or tests. Update the links above if a guide moves or a
+  heading changes. The local link checker skips fragments.
 - Verification gate before any commit: `npm run lint`, `npm test`,
   `python3 .github/scripts/check-markdown-links.py` (plus
   `.github/scripts/validate-repos.py` for repository-list changes).

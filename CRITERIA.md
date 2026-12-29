@@ -49,10 +49,9 @@ severity levels exist:
 
 **Hard failures** in the PR's validation scope must be fixed before it can
 merge. Full scans also report existing list debt for maintainers to address.
-If a repository is
-deleted or archived, remove it or replace it with a verified successor. API,
-authentication, and network failures are reported separately and fail closed;
-they are not evidence that a project was deleted.
+If a repository is confirmed deleted, non-public or archived, remove it or
+replace it with a verified successor. API, authentication and network failures
+also block validation. Confirm the repository's status before removing it.
 
 **License detection.** Reviewers [verify the license](#software-licensing)
 for every software entry, even when GitHub supplies a license label.
@@ -78,9 +77,10 @@ so scheduled runs emphasize new and resolved signals. It is derived monitoring
 state, not an approval or exception. `.github/repo-exceptions.json` is the only
 place where a reviewed signal may be waived.
 
-The scheduled dependency-freshness workflow reports pinned GitHub Action SHA
-drift, repository advisory drift, non-GitHub README-link health, and exception
-triage. These freshness and advisory reports are non-blocking and do not
+The [validation workflow](.github/workflows/validate.yml) reports live
+repository advisory drift on full scans. The [freshness workflow](.github/workflows/dependency-freshness.yml)
+reports pinned Action revisions, non-GitHub README links, baseline counts
+and exception review dates. These freshness and advisory reports are non-blocking and do not
 replace Dependabot review or maintainer decisions.
 
 ## Software licensing

@@ -97,15 +97,20 @@ historical baseline; this measurement is not a CI coverage threshold.
 
 ## Validation review measurement: 2026-12-29
 
-The branch-mode command above passed 138 tests. The total includes all
-eight scripts. The rows below isolate the three changed modules.
+The branch-mode command above passed 140 tests across eight scripts.
+The percentage combines statements and branches.
 
 | Script | Statements | Missed | Branches | Partial | Cover (branch mode) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
+| `check-markdown-links.py` | 36 | 1 | 22 | 2 | 95% |
+| `gh_api.py` | 41 | 0 | 12 | 0 | 100% |
+| `report-action-freshness.py` | 60 | 1 | 24 | 1 | 98% |
+| `report-advisory-triage.py` | 85 | 1 | 30 | 1 | 98% |
+| `report-external-links.py` | 90 | 1 | 16 | 1 | 98% |
 | `pr_scope.py` | 42 | 0 | 14 | 0 | 100% |
 | `validate-repos.py` | 403 | 1 | 186 | 2 | 99% |
 | `verify-repository-settings.py` | 50 | 1 | 18 | 1 | 97% |
-| **All scripts** | **795** | **6** | **318** | **8** | **99%** |
+| **All scripts** | **807** | **6** | **322** | **8** | **99%** |
 
 ## Remaining gaps and why
 
@@ -158,6 +163,8 @@ Current entries:
 | CC-014 | Authenticated access could admit non-public projects or score malformed metadata. | [GitHub repository fields](https://docs.github.com/en/rest/repos/repos#get-a-repository) and local private and incomplete fixtures. | Require public visibility and check field types before scoring. | implemented 2026-12-29 | `test_non_public_repositories_fail_even_when_authenticated` and `test_malformed_metadata_fails_without_quality_signals`. |
 | CC-015 | Case changes could duplicate requests or falsely clear a baseline signal. | [GitHub repository parameters](https://docs.github.com/en/rest/repos/repos#get-a-repository) ignore case. | Normalize repository comparisons and retain link labels. | implemented 2026-12-29 | `test_case_only_changes_preserve_repository_signals_but_not_link_labels`. |
 | CC-016 | Malformed protection contexts raised a type error. | Local fixture with an object in the context array. | Report drift without crashing. | implemented 2026-12-29 | `test_malformed_check_names_report_drift_without_crashing`. |
+| CC-017 | Malformed HTTP destinations could abort the weekly report. | [Python URL parsing](https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlsplit) documents unmatched brackets raising ValueError. Local reproduction stopped extraction before checking a valid sibling. | Report unknown and continue without requesting the invalid host. | implemented 2026-12-29 | `test_malformed_http_targets_do_not_interrupt_valid_checks` |
+| CC-018 | A malformed Action tag could crash the report or imply a stale pin. | GitHub [references](https://docs.github.com/en/rest/git/refs#get-a-reference) and [annotated tags](https://docs.github.com/en/rest/git/tags#get-a-tag) identify the target by object type and SHA. A local null target raised TypeError. | Validate both responses before comparing pins. Report unknown on invalid targets. | implemented 2026-12-29 | `test_malformed_tag_responses_do_not_suggest_an_update` and `test_main_reports_unknown_for_every_lookup_failure_it_catches` |
 
 ## Review protocol
 
@@ -173,6 +180,7 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-29: add CC-017 and CC-018. Record all eight scripts after 140 tests.
 - 2026-12-29: verified all 138 test names and bodies across eight modules
   after the split. [Unittest discovery](https://docs.python.org/3/library/unittest.html#test-discovery)
   and branch-mode coverage remained unchanged.

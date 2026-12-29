@@ -18,8 +18,9 @@ the repository owner via [GitHub's security advisory tool](https://github.com/Co
 
 ## Accidental Credential Exposure
 
-`secret-scan` runs on every push and pull request and is required before a
-pull request can merge. It is a detection control, not a guarantee: a scan
+[`secret-scan`](.github/workflows/validate.yml) runs on pushes to `main`
+and pull requests targeting `main`, as well as scheduled and manual runs.
+It must pass before a pull request can merge. It is a detection control, not a guarantee: a scan
 runs after a push reaches GitHub and may not recognize every credential.
 
 If a credential is committed or appears in CI output, revoke or rotate it
@@ -30,8 +31,9 @@ already taken.
 
 ## Commit Signing
 
-Maintainer commits from 2026-07-05 onward are SSH-signed. Earlier commits may
-be unsigned and are retained to avoid rewriting public history.
+The maintainer uses SSH signing for local commits. GitHub creates a separate
+commit for a squash merge. Recent squash commits on `main` carry OpenPGP
+signatures. Earlier history may contain unsigned commits.
 
 ## Review cadence
 
@@ -43,4 +45,4 @@ repository controls.
 See the [maintenance guide](docs/MAINTENANCE.md) for detailed review
 procedures and verification commands.
 
-Last reviewed: 2026-09-15.
+Workflow scope and signing reviewed 2026-12-29.
