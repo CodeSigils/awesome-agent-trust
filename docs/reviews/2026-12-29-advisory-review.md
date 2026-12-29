@@ -16,6 +16,10 @@ This assessment records proposals. See the [follow-up log](README.md#follow-up-l
 
 The full validator checked 143 GitHub repositories with zero hard failures. 73 active signals cover 57 GitHub repositories and four external entries. Twelve repositories have both low stars and no detected license. The separate star audit found 38 still below five, zero threshold crossings, zero unavailable, zero API errors and one unlisted. A refreshed snapshot at these counts would have 47 low-star, 3 inactive, 19 missing-license and 4 external signals. Recheck after editorial changes.
 
+> **2026-12-29 follow-up.** See the [project register](README.md#december-2026-findings)
+> for current decisions and the [foundation profile correction](README.md#foundation-profile-correction).
+> The original recommendations below are preserved for reference.
+
 ## Proposed actions
 
 Apply the [editorial priorities](README.md#evidence-and-decisions). Prioritize evidence that conflicts with [eligibility](../../CRITERIA.md#exclusion-criteria), then [license scope](../../CRITERIA.md#software-licensing) and [accuracy](../../CRITERIA.md#assessing-evidence).

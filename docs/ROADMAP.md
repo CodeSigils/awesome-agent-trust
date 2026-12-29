@@ -73,7 +73,9 @@ individual links or Action pins. Unreadable inputs fail the reporting job.
 
 The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
 identified priority questions about licensing, implementation and listing
-accuracy. Verify disputed claims with maintainers before deciding contested
+accuracy. The [eligibility register](reviews/README.md#eligibility-register)
+tracks each priority finding and the evidence needed to close it.
+Verify disputed claims with maintainers before deciding contested
 removals. Handle the [unlisted record](reviews/2026-12-29-advisory-review.md#unlisted-baseline-record)
 during a separately authorized reconciliation. Track decisions in the
 [follow-up log](reviews/README.md#follow-up-log).
@@ -83,6 +85,8 @@ during a separately authorized reconciliation. Track decisions in the
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
 
+- 2026-12-29: track all seven priority findings individually. Limit Cullis
+  to its separately licensed SDK and [correct the profile assessment](reviews/README.md#foundation-profile-correction).
 - 2026-12-29: keep weekly reports usable when a link has an invalid host or
   the GitHub tag response is malformed. Record the affected row as unknown.
 - 2026-12-29: clarify DID control and the draft status and scope of ERC-8004.
@@ -336,6 +340,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link project-level review outcomes and outstanding eligibility work.
 - 2026-12-29: reconcile workflow scope, report failure handling, external
   link inventory and completed verifier coverage with the maintenance guide.
 - 2026-12-29: record both standards corrections in the review log.
