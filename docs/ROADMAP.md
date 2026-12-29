@@ -87,7 +87,8 @@ Binance wording question. Revisit the skills tracker at monthly triage
 and Soloknuckle when the contributor revises the submission.
 
 Use the [reply and license checks](MAINTENANCE.md#recheck-replies-and-license-changes)
-for each active case. Verify disputed claims with maintainers before deciding contested
+for each active case. [Verify the recipient](MAINTENANCE.md#verify-a-clarification-mention)
+when requesting clarification. Verify disputed claims with maintainers before deciding contested
 removals. Keep new signals visible pending the remaining decisions. Track outcomes in the
 [follow-up log](reviews/README.md#follow-up-log).
 
@@ -398,6 +399,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: make recipient verification explicit for authorized clarification requests.
 - 2026-12-29: separate maintenance submissions, keep case evidence in the
   review log, document conflicts and record the complexity baseline.
 - 2026-12-29: flag blank or null SPDX identifiers and reject malformed fields in populated objects.

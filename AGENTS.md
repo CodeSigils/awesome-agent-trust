@@ -73,6 +73,11 @@ eligibility requirement through a baseline entry or specification exception.
   before opening a related PR, issue or discussion. Verify the public name
   and @handle, distinguish submitter from maintainer, search for existing
   threads and link the exact evidence. Obtain authorization for outreach.
+- For an authorized clarification, address the verified person by public
+  name when available and include a live @mention in the request. If the
+  account is uncertain, use a role greeting and record why. Follow the
+  [mention checks](docs/MAINTENANCE.md#verify-a-clarification-mention)
+  before reporting success. Never infer notification delivery or consent.
 - Keep one project per listing PR. Link the outstanding question in the
   draft and record verified correspondence in the register. A read-only
   watch gives no authority to post reminders or change a listing.
