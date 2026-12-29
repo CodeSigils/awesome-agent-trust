@@ -190,6 +190,21 @@ scanning and project checks when the contributor revises the submission.
 | chokonaira/permitrail | Awaiting response | [Asked 2026-12-29](https://github.com/chokonaira/permitrail/issues/20). [Package metadata](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/package.json#L7) says Apache-2.0. The [root](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/LICENSE#L68-L78) and [core](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/packages/core/LICENSE#L68-L78) texts omit the patent grant qualification in [section 3](https://www.apache.org/licenses/LICENSE-2.0.html#patent). Compare any corrected copies with the standard text. |
 | veldtlabs/veldt-kya | Awaiting response | [Asked 2026-12-29](https://github.com/veldtlabs/veldt-kya/discussions/140). [Package metadata](https://github.com/veldtlabs/veldt-kya/blob/edafd9d1f2392e7a6c0ecf39a472f78b25ec4c64/pyproject.toml#L17) says Apache-2.0. The [license](https://github.com/veldtlabs/veldt-kya/blob/edafd9d1f2392e7a6c0ecf39a472f78b25ec4c64/LICENSE#L138-L173) differs in sections 6 and 9, including language about fees for support. Verify which grant applies to the listed package. |
 
+### Clarification contact check on 29 December 2026
+
+We checked 12 upstream threads and four related drafts. Nine of the
+11 upstream requests written by CodeSigils now contain a rendered
+individual mention. All 12 threads were open without replies. This
+records visible text only. Keep the [January review dates](#december-2026-findings).
+
+| Case | Contact evidence and disposition |
+| --- | --- |
+| Preventra | The [founder-steward statement](https://github.com/Preventra/preventra/blob/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7/README.md#L17) and [linked commit](https://github.com/Preventra/preventra/commit/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7) identify Patrick Boudreau. Verified the rendered @fixcoreai-cloud mention in the edited [issue](https://github.com/Preventra/preventra/issues/1) and [draft #114](https://github.com/CodeSigils/awesome-agent-trust/pull/114). A reply upstream is sufficient. |
+| API Evangelist | [Issue #1](https://github.com/api-evangelist/agentic-ai-foundation/issues/1) and [draft #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) address no individual. [Kin Lane](https://github.com/kinlane) authored the [index revision](https://github.com/api-evangelist/agentic-ai-foundation/commit/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19). Direct any authorized follow-up about the index to that account, without assuming foundation authority. |
+| Swarm | [Issue #1](https://github.com/SwarmProtocol-fun/swarm-hedera/issues/1) addresses maintainers. The [commit](https://github.com/SwarmProtocol-fun/swarm-hedera/commit/fca8c2a66571b64f129272aa392b4e546d91843c) has no linked author account. Retain the role greeting until a contact can be verified. |
+| AgentDNAI | [Issue #48](https://github.com/smouj/agentdnai/issues/48) already mentions the repository owner. No duplicate mention needed in [draft #113](https://github.com/CodeSigils/awesome-agent-trust/pull/113). |
+| Skills tracker | [Issue #11](https://github.com/linny006/awesome-agent-skills/issues/11) was opened by a third party. Leave it intact. [Draft #120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) records our assessment. |
+
 ### Foundation profile correction
 
 On 2026-12-29 we rechecked the [profile](https://github.com/api-evangelist/agentic-ai-foundation/blob/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19/README.md#L65-L100).

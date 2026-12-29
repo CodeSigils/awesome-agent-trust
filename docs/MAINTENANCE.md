@@ -1005,7 +1005,8 @@ baseline or a standards exception to bypass this review.
    For a project-wide question, verify the upstream owner and relevant
    maintainer using public project guidance, ownership records and file
    history. A commit alone cannot establish licensing authority. Use the
-   verified public name and @handle when available. If uncertain, address
+   verified public name when available and [mention the verified account](#verify-a-clarification-mention)
+   in the request. If uncertain, address
    the project maintainers without guessing an identity.
 2. **Choose one conversation.** Search the [register](reviews/README.md#eligibility-register),
    related PRs, open and closed issues and discussions, including former
@@ -1032,6 +1033,25 @@ baseline or a standards exception to bypass this review.
    scope and validation. Keep contested changes in draft while material
    questions remain. Update the PR description with the upstream link.
    Keep registry changes separately authorized.
+
+### Verify a clarification mention
+
+- For a direct question, put the verified person's @handle in ordinary
+  text in the greeting. Use the handle alone if no public name is known.
+  A profile link, organization name or cross-reference alone does not
+  establish that a person was mentioned. If only a role is known, address
+  the maintainers and record the uncertainty in the review log.
+- For an authorized correction, reread the existing message, check its
+  author and edit only our own text. Preserve the evidence and discussion.
+  Keep one place to answer. Link a related draft and upstream thread to each
+  other without automatically tagging the same person twice. A contact
+  audit alone does not authorize edits or reminders.
+- Reopen the published message and check that GitHub rendered the intended
+  username as a profile mention. Record the URL, identity evidence and date.
+  [GitHub's mention guidance](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#mentioning-people-and-teams)
+  describes access and organization membership conditions. It explicitly
+  covers edited comments. A rendered mention in an issue or PR description
+  does not prove delivery or readership. Keep the existing review dates.
 
 ### Recheck replies and license changes
 
@@ -1267,6 +1287,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: verify the rendered recipient of clarification requests and distinguish delivery from publication.
 - 2026-12-29: document continuity and conflict handling, separate maintenance
   submissions, clarify guide updates and link the complexity baseline.
 - 2026-12-29: distinguish the PR-only working rule from the settings verifier's scope.
