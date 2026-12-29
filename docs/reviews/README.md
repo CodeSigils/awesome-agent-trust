@@ -75,12 +75,17 @@ determine CI failures.
 
 ### Follow-up log
 
-The following decisions address [standards entries in the December review](2026-12-29-advisory-review.md#four-external-standards-entries).
+These entries track the [December review recommendations](2026-12-29-advisory-review.md#proposed-actions),
+including the [standards entries](2026-12-29-advisory-review.md#four-external-standards-entries).
 
 | Action date | Entry | Status | Decision and evidence |
 | --- | --- | --- | --- |
 | 2026-12-29 | W3C Decentralized Identifiers | Resolved | [PR #107](https://github.com/CodeSigils/awesome-agent-trust/pull/107) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/35236c07307d6347389fb0be8cbc5171488baf36) to distinguish the subject from the controller under [DID Core B.9.2](https://www.w3.org/TR/did-core/#set-2-the-did-subject-is-not-the-did-controller). |
 | 2026-12-29 | ERC-8004 Registry | Resolved | [PR #108](https://github.com/CodeSigils/awesome-agent-trust/pull/108) [updated the listing](https://github.com/CodeSigils/awesome-agent-trust/commit/d4898c2c72ced63e5b77c31cefe7ac5a48697ed4) to identify the [draft](https://eips.ethereum.org/EIPS/eip-8004) and its three registries. |
+| 2026-12-29 | Jean-Claw-Van-Damme | Resolved | [PR #118](https://github.com/CodeSigils/awesome-agent-trust/pull/118) describes the [permission instructions](https://github.com/agenticpoa/jean-claw-van-damme/blob/8d29497dc6801eaafee2524d6baed36c8f97b47e/SKILL.md) and scripts. Require evidence of enforcement before describing a mandatory runtime gate. |
+| 2026-12-29 | Fides Protocol | Resolved | [PR #119](https://github.com/CodeSigils/awesome-agent-trust/pull/119) links the [MIT-designated protocol layer](https://github.com/edwang2006/fides_protocol/blob/9f19a7393015aae29c98672af917453b46a2ed68/README.md#license) and describes its [SDK checks](https://github.com/edwang2006/fides_protocol/blob/9f19a7393015aae29c98672af917453b46a2ed68/protocol/sdk/src/intent.rs). The listing makes no claim about the proxy or universal interception. |
+| 2026-12-29 | awesome-agent-skills | Open | [PR #120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) describes the [tracker](https://github.com/linny006/awesome-agent-skills/blob/d99f15862c104e8bc8f9ad7dd756330bd4bdd9aa/tracker.py). Verify the vetting method, applicable terms and fit for the curated catalogs section before deciding. |
+| 2026-12-29 | Binance Skills Hub | Open | [PR #121](https://github.com/CodeSigils/awesome-agent-trust/pull/121) identifies a [confirmation instruction](https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance/binance/SKILL.md) in one [MIT-licensed skill](https://github.com/binance/binance-skills-hub/blob/3e13cce63e11233006ebc6f2bbaa3a24fb5a62e3/skills/binance/binance/LICENSE.md). Decide whether the entry fits this section given the lack of evidence for hub-wide verification. |
 
 ## Eligibility register
 
