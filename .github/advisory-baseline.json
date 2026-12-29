@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-10-17",
+  "reviewed": "2026-12-29",
   "advisories": {
     "INACTIVE": [
       "go-a2a/a2a-go", "themanojdesai/python-a2a"
@@ -10,7 +10,7 @@
       "LineageLabs/awesome-ai-agent-protocols",
       "Preventra/preventra", "Scaffoldic/forgesight",
       "SwarmProtocol-fun/swarm-hedera", "TrishulaSoftware/trishula-agent-telemetry",
-      "Xucion/TEE-backed-Private-Memory-Layer-for-Agents", "agenticpoa/jean-claw-van-damme",
+      "agenticpoa/jean-claw-van-damme",
       "agentnameservice/ans-sdk-java", "api-evangelist/agentic-ai-foundation",
       "attestplane/attestplane", "azeth-protocol/awesome-machine-economy",
       "berkay-aktas/kairon-protocol", "chokonaira/permitrail",

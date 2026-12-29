@@ -67,6 +67,20 @@ class CheckRepoTests(unittest.TestCase):
             with self.subTest(license=license_info), patch.object(validator, "fetch_json", return_value=data):
                 self.assertEqual(validator.check_repo("org/repo")["errors"], expected)
 
+    def test_nullable_and_blank_spdx_ids_need_manual_review(self) -> None:
+        for identifier in (None, "", "  ", " NOASSERTION "):
+            data = dict(self.public_metadata(), license={"key": "other", "spdx_id": identifier}, pushed_at=None)
+            with self.subTest(identifier=identifier), patch.object(validator, "fetch_json", return_value=data):
+                self.assertEqual(validator.check_repo("org/repo")["errors"], ["UNKNOWN_LICENSE"])
+
+    def test_malformed_spdx_field_fails_before_scoring(self) -> None:
+        for license_info in ({"key": "other"}, {"spdx_id": 42}, {"spdx_id": False}, {"spdx_id": []}):
+            data = dict(self.public_metadata(), license=license_info, stargazers_count=0, pushed_at=None)
+            with self.subTest(license_info=license_info), patch.object(validator, "fetch_json", return_value=data):
+                result = validator.check_repo("org/repo")
+                self.assertEqual(result["errors"], ["API_ERROR"])
+                self.assertIn("license.spdx_id", result["detail"])
+
     def test_nullable_fields_do_not_invent_activity(self) -> None:
         data = dict(self.public_metadata(), pushed_at=None, description=None, license=None)
         with patch.object(validator, "fetch_json", return_value=data):

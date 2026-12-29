@@ -55,8 +55,11 @@ also block validation. Confirm the repository's status before removing it.
 
 **License detection.** Reviewers [verify the license](#software-licensing)
 for every software entry, even when GitHub supplies a license label.
-An empty license field triggers `NO_LICENSE`. An SPDX identifier of
-`NOASSERTION` triggers `UNKNOWN_LICENSE`. Both prompt manual review.
+A null or empty license object in GitHub metadata triggers
+`NO_LICENSE`. A populated object with a null, blank or `NOASSERTION` SPDX
+identifier triggers `UNKNOWN_LICENSE`. Both prompt manual review. If the
+populated object omits the identifier field or supplies an invalid type,
+validation reports an API error. This says nothing about eligibility.
 
 **Soft flags** do not block pull requests. They identify projects that may be
 early-stage, dormant, underspecified, or missing machine-detectable licensing.

@@ -1,3 +1,14 @@
+<!-- Keep the applicable section. For a listing, include its checklist.
+For tooling, documentation or policy work, keep Maintenance instead.
+Never include secrets or sensitive personal reports. -->
+
+## Maintenance
+
+- What changes and why:
+- Affected behavior, risks and rollback if applicable:
+- Checks run, results and any checks skipped:
+- Guidance or tests updated, if applicable:
+
 ## Project
 
 - Repository or specification:
@@ -14,11 +25,18 @@ Provide links or concise evidence for licensing, maintenance, adoption,
 independent verification, governance, or a recognized standards process.
 Explain any requested exception explicitly.
 
+For software, identify the component that implements the listed feature
+and link its license at a release or commit if available. Mention any
+required hosted service or uncertainty. For a standard, link the specification
+and implementation terms instead.
+
 If you wish, tell us how you are connected to the project and whether you used
 AI assistance. Independent submissions are welcome. If citing a test or
 reproduction, link the result and say which version and behavior it covers.
 
 ## Checklist
+
+For listing changes only. Mark unrelated items as inapplicable when removing an entry.
 
 - [ ] This pull request adds or changes one project.
 - [ ] I read `CRITERIA.md` and `contributing.md`.

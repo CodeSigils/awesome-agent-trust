@@ -6,7 +6,7 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Guidelines
 
-- **One project per pull request is required.** Unrelated additions or cleanup
+- **One project per listing pull request is required.** Unrelated additions or cleanup
   should use separate pull requests so each project can be reviewed on its own
   evidence.
 - **Format:** `- [Project Name](url) - Description of what it does.`
@@ -30,7 +30,13 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## Pre-Submission Checklist
 
-Before opening a pull request, confirm each item:
+For maintenance-only work, use the [Maintenance section](.github/pull_request_template.md#maintenance)
+instead of the listing checklist. Explain the change, risks, checks and any
+affected guidance. For a listing, identify the component and link its license
+at a specific revision if available. Mention any required remote service.
+You can ask for help with unclear terms.
+
+Before proposing a listing, confirm each applicable item:
 
 - [ ] The project is relevant to agent identity, trust, governance,
       security, permissions, attestation, or reputation
@@ -193,6 +199,20 @@ disagree, link the relevant evidence so we can revisit the decision.
 You needn't sync just because `main` advanced. We'll explain if a conflict
 or a change affecting validation makes an update necessary.
 
+## Reconsidering a decision
+
+Reply in the original thread with the disputed claim, relevant criterion
+and evidence that could change the decision. If the thread is locked,
+open an issue linking it. A maintainer can reconsider a factual error
+or new evidence and link any correction in the original discussion.
+If the deciding maintainer has a material personal or financial interest,
+follow the [conflict procedure](docs/MAINTENANCE.md#conflicts-and-reconsideration).
+Contributor disclosures remain optional.
+
+Keep personal reports out of public discussions. See the
+[conduct policy](CODE_OF_CONDUCT.md#enforcement) for conduct concerns and
+[security policy](SECURITY.md#reporting-a-vulnerability) for vulnerabilities.
+
 ## Reassessment after inclusion
 
 Maintainers periodically reassess listed projects and revisit changes in
@@ -201,7 +221,7 @@ links dated findings and follow-up decisions. A proposed correction or
 removal is open for discussion. If a finding affects your project, reply on
 the linked issue or PR, or open an issue referencing the review and entry.
 A link to a specific release, license file or implementation helps us check
-the claim. Use [private reporting](SECURITY.md#reporting-a-vulnerability)
+the claim. Use the [reporting guidance above](#reconsidering-a-decision)
 for sensitive matters.
 
 ## Removing or Replacing an Entry
