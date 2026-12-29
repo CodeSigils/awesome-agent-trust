@@ -94,6 +94,11 @@ removals. Keep new signals visible pending the remaining decisions. Track outcom
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
 
+- 2026-12-29: retain the two weekly workflow schedules. Use the
+  [maintainer review routine](MAINTENANCE.md#review-cadence) to follow up
+  on open questions. Reconsider automated editorial reminders if missed
+  reviews become recurring and due dates can be read reliably.
+
 - 2026-12-29: track all seven priority findings individually. Limit Cullis
   to its separately licensed SDK and [correct the profile assessment](reviews/README.md#foundation-profile-correction).
 - 2026-12-29: keep weekly reports usable when a link has an invalid host or
@@ -344,7 +349,7 @@ a current compromise or CI failure:
 
 | Cadence                      | Action                                                                                                                                                                                                                                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Weekly                       | `dependency-freshness.yml` run — review Action freshness, external-link health, and exception-triage summaries, plus open Dependabot pull requests. Review validator/advisory drift from the weekly `validate.yml` run.                                                                                                                                                                  |
+| Weekly | [Verify scheduled runs](MAINTENANCE.md#check-scheduled-runs). Review validation failures and advisory changes, pinned Actions, external links, exception deadlines, CodeQL alerts and open Dependabot PRs. |
 | Weekly | Check active clarification threads and related PRs for replies or changed evidence. Follow [API recovery guidance](MAINTENANCE.md#github-api-limits-during-review) if coverage is incomplete. |
 | Monthly | Review new and overdue signals, unresolved findings, responses and corrections in the [review index](reviews/README.md). |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
@@ -356,6 +361,8 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the weekly run checks and record the decision to keep
+  editorial reminders out of scheduled workflows.
 - 2026-12-29: add weekly thread review and event-driven checks for changed
   terms and releases, including changes that preserve a license label.
 - 2026-12-29: link five additional license requests and close the ops0 wording question.

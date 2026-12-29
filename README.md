@@ -293,19 +293,30 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 ## Maintaining
 
-See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
-automated — every workflow, script, and advisory file, what it does and how it
-works, plus the maintenance commands.
+Use the [maintenance guide](docs/MAINTENANCE.md#workflows) for workflow details
+and the [review calendar](docs/ROADMAP.md#review-cadence) for maintainer tasks.
+The times below are scheduled start times in UTC.
 
-Use Python 3.11 or newer. See the [test and coverage guide](docs/CODE-COVERAGE.md)
-for the regression suite and how to reproduce coverage measurements.
+| Check                                                              | Schedule                                                             | What to review                                                                  |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Validation](.github/workflows/validate.yml)                       | Monday 06:00, pushes to `main`, PRs targeting `main` and manual runs | List format, tests, links, repository status, advisory changes and secret scans |
+| [Dependency freshness](.github/workflows/dependency-freshness.yml) | Monday 06:30 and manual runs                                         | Pinned Actions, external links, advisory counts and exception review dates      |
+| [Dependabot version updates](.github/dependabot.yml)               | Monday 06:00 for Actions and 06:15 for npm                           | Dependency update PRs                                                           |
+| CodeQL                                                             | Weekly, pushes and PRs to `main`                                     | Code scanning alerts                                                            |
 
-The validation workflow runs the first two checks below. On pull requests,
-live GitHub lookups cover added or changed entries and newly linked projects.
-Pushes to `main`, scheduled runs and manual validation scan the full list.
-The separate weekly or manual freshness workflow runs the last three reports.
-See the maintenance guide for authentication, interpretation and the complete
-set of checks.
+PR validation limits live GitHub lookups to added or changed entries and
+newly linked projects. Other validation runs scan the full list.
+[Check the run history](docs/MAINTENANCE.md#check-scheduled-runs) if a report is missing.
+
+Maintainers decide [eligibility](CRITERIA.md#quality-gates). Check the
+[register](docs/reviews/README.md#eligibility-register) for outstanding
+questions. When a maintainer replies or a license changes,
+[verify the affected release](docs/MAINTENANCE.md#recheck-replies-and-license-changes)
+and record the outcome. The weekly reports do not send contributor reminders.
+
+Use Python 3.11 or newer. From the repository root, run the two validation
+scripts and three reports below. See the [command guide](docs/MAINTENANCE.md#maintenance-commands)
+for authentication and the [test guide](docs/CODE-COVERAGE.md) for coverage.
 
 ```bash
 python3 .github/scripts/check-markdown-links.py
@@ -315,8 +326,12 @@ python3 .github/scripts/report-external-links.py
 python3 .github/scripts/report-advisory-triage.py
 ```
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) for planned maintenance work and the
-review cadence for the list and its validation tooling.
+For the [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review),
+also check which low-star entries have crossed the threshold or left the list.
+
+```bash
+python3 .github/scripts/validate-repos.py --baseline-audit
+```
 
 ## Contributing
 
