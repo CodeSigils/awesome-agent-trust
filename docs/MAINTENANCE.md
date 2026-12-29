@@ -699,7 +699,7 @@ explicit `python3` invocation for interpreter clarity.
 | `python3 -m json.tool .github/advisory-baseline.json`        | Validate baseline JSON                           |
 | `python3 -m json.tool .github/repo-exceptions.json`          | Validate exceptions JSON                         |
 
-Expected healthy output: `npm run lint` reports successful linting; all 75 tests
+Expected healthy output: `npm run lint` reports successful linting; all tests
 pass; check-markdown-links prints `PASS: all repository-relative Markdown
 links resolve` and exits 0; validate-repos prints `SUMMARY: 0 hard failure(s)`
 with advisory counts and `ACCEPTED EXCEPTIONS` matching the exception registry,
@@ -846,9 +846,12 @@ As of 2026-10-27:
   considerations such as Layer-2 machine checks for recognized non-GitHub
   code hosts and scheduled settings verification.
 
-Last reviewed: 2026-12-12.
+Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: remove the unavailable TEE-backed Private Memory entry after
+  checking the proposed replacement. Record the evidence in the roadmap
+  and drop the stale test count from the validation instructions.
 - 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0;
   Node 24, npm caching, and the required validation checks remain unchanged
 - 2026-12-04: normalize GitHub URL queries and fragments consistently for full

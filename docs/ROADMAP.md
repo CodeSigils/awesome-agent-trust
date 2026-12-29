@@ -76,6 +76,13 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-29: remove `Xucion/TEE-backed-Private-Memory-Layer-for-Agents`
+  after the [full scan](https://github.com/CodeSigils/awesome-agent-trust/actions/runs/52520375210)
+  failed and both GitHub and its API returned 404. No successor was verified.
+  The same owner's [Memory Vault design](https://github.com/Xucion/Memory_Vault/blob/cad1cbbe50e8e66c932c48dfadeb7522e3f03a15/docs/DESIGN.md)
+  describes simulated attestation with Gramine Direct. SGX and RA-TLS remain
+  future work, so the prototype cannot substantiate the original listing.
+
 - 2026-12-12: update the pinned setup-node action from v7.1.0 to v7.2.0 after
   review and passing required checks; keep Node 24 and npm caching unchanged.
 
@@ -292,9 +299,10 @@ a current compromise or CI failure:
 | Quarterly                    | Full baseline audit (`validate-repos.py --baseline-audit`): clear from the advisory baseline entries that crossed ≥5 stars (observation-driven baseline hygiene — list entries are never removed on star count alone), re-check `review_after` dates in `repo-exceptions.json`, bump `reviewed` in `advisory-baseline.json` |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
-Last reviewed: 2026-12-12.
+Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record the unavailable Xucion entry and replacement review
 - 2026-12-12: record the reviewed setup-node action update; automation scope
   and required checks are unchanged
 - 2026-12-02: record removal of the unavailable GoPlus AgentGuard entry and
