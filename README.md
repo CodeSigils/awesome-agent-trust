@@ -207,7 +207,7 @@ Security toolkits, vulnerability scanning, skill vetting, and supply chain secur
 - [hackagent](https://github.com/AISecurityLab/hackagent) - Open-source security toolkit to detect vulnerabilities in your AI agents.
 - [hackmyagent](https://github.com/opena2a-org/hackmyagent) - Security testing toolkit for scanning AI agents and MCP servers and exercising known attack techniques.
 - [MindJack](https://github.com/7h30th3r0n3/MindJack) - Security toolkit that extracts agent memories and rewrites instructions. Red-teaming tool.
-- [ops0 CLI](https://github.com/ops0-ai/ops0-cli) - Cloud infrastructure-plan scanner and governance CLI for agent-generated infrastructure as code.
+- [ops0 CLI](https://github.com/ops0-ai/ops0-cli) - Sends infrastructure code to the ops0 service for validation and reports policy violations, security findings and cost estimates.
 - [SecOpsAgentKit](https://github.com/AgentSecOps/SecOpsAgentKit) - Security operations toolkit for AI coding agents. 25+ skills for vulnerability detection, container scanning.
 - [skillfortify](https://github.com/qualixar/skillfortify) - Security scanner for AI agent skills and plugins. Static analysis, supply chain vulnerability detection.
 
