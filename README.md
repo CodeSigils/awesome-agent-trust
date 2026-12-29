@@ -98,7 +98,7 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 - [AIGov Core](https://github.com/AIGovDev/aigov-core) - Self-hosted AGPL-3.0 runtime for policy-gated evidence admission and verification of exported audit records.
 - [Clyro](https://github.com/getclyro/clyro) - Governance platform that applies policies and controls to AI agent actions before execution.
 - [cordum](https://github.com/cordum-io/cordum) - Open agent control plane. Govern autonomous AI agents with pre-execution policy enforcement, approval gates, and audit.
-- [cullis](https://github.com/cullis-security/cullis) - Zero-trust governance for autonomous AI agents in regulated organizations. Self-hosted gateway with verified identity.
+- [cullis](https://github.com/cullis-security/cullis/tree/main/cullis_sdk) - Python SDK that loads agent identity credentials and authenticates requests to the separately licensed Cullis Mastio gateway.
 - [DashClaw](https://github.com/ucsandman/DashClaw) - Governance runtime for AI agents. Intercept actions, enforce guard policies, require approvals, produce audit trails.
 - [defenseclaw](https://github.com/cisco-ai-defense/defenseclaw) - Cisco's security governance for agentic AI.
 - [Deterministic Agent Control Protocol](https://github.com/elliot35/deterministic-agent-control-protocol) - Governance gateway for AI agents. Bounded, auditable, session-aware control with MCP proxy.
