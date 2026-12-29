@@ -198,6 +198,13 @@ def metadata_error(data: object) -> str | None:
     for field, expected in (("description", str), ("license", dict), ("pushed_at", str)):
         if field not in data or (data[field] is not None and not isinstance(data[field], expected)):
             return f"invalid {field}"
+    license_info = data["license"]
+    if license_info:
+        if "spdx_id" not in license_info:
+            return "missing license.spdx_id"
+        identifier = license_info["spdx_id"]
+        if identifier is not None and not isinstance(identifier, str):
+            return "invalid license.spdx_id"
     return None
 
 
@@ -268,9 +275,9 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
     description = (data["description"] or "").strip()
     if data["archived"]:
         result["errors"].append("ARCHIVED")
-    if not data.get("license"):
+    if not data["license"]:
         result["errors"].append("NO_LICENSE")
-    elif data["license"].get("spdx_id") == "NOASSERTION":
+    elif (data["license"]["spdx_id"] or "").strip() in {"", "NOASSERTION"}:
         result["errors"].append("UNKNOWN_LICENSE")
     if len(description) < 15:
         result["errors"].append("WEAK_DESC")

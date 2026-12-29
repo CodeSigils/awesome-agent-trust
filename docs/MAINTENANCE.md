@@ -403,7 +403,7 @@ missing public repository.
 | `MISORDERED`   | hard | category entries not alphabetized                  |
 | `CONFIG_ERROR` | hard | exception/baseline files malformed or inconsistent |
 | `NO_LICENSE`   | soft | empty GitHub license field                         |
-| `UNKNOWN_LICENSE` | soft | GitHub reports `license.spdx_id` as `NOASSERTION` |
+| `UNKNOWN_LICENSE` | soft | Populated license with a null, blank or `NOASSERTION` SPDX identifier |
 | `LOW_STARS`    | soft | stars < `STAR_THRESHOLD` (5)                       |
 | `INACTIVE`     | soft | last push > 365 days ago                           |
 | `WEAK_DESC`    | soft | description shorter than 15 characters             |
@@ -941,7 +941,11 @@ Use public evidence proportionate to the claim:
 
 Apply the [software licensing criteria](../CRITERIA.md#software-licensing)
 to every software submission. The validator flags missing GitHub license
-metadata as `NO_LICENSE` and `NOASSERTION` as `UNKNOWN_LICENSE`.
+metadata (null or empty object) as `NO_LICENSE`. A populated object with
+a null, blank or `NOASSERTION` identifier yields `UNKNOWN_LICENSE` after
+trimming whitespace. A missing `spdx_id` key or an invalid non-null type
+in a populated object yields `API_ERROR`. Check the response before
+making any decision about that project.
 Review each signal independently. The latter can appear on
 both a custom grant and a project with an eligible SDK. Compare the
 component paths and current license files before reaching a decision.
@@ -1245,6 +1249,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: distinguish unknown license identifiers from malformed GitHub responses.
 - 2026-12-29: link the comparative review of 19 curated lists.
 - 2026-12-29: link the CI sample and distinguish completion gaps from actual waits.
 - 2026-12-29: link the advisory reconciliation and clarify evidence reuse.
