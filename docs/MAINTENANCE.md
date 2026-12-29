@@ -737,7 +737,7 @@ Use public evidence proportionate to the claim:
   and maintainer records. Organization ownership and an individual's role
   are different claims. Report what you could verify. Accept independent
   submissions without asking for personal identification or private data.
-- Check the actual license and scope of the open component, recent activity,
+- Check [software licensing](#verify-software-licensing), recent activity,
   source, tests and documentation. Link to a specific revision for contested
   claims. Separate optional integrations from defaults, prototypes from
   deployed features and planned capabilities from current ones.
@@ -752,6 +752,39 @@ Use public evidence proportionate to the claim:
   [contested removal procedure](../contributing.md#removing-or-replacing-an-entry).
   Correct mistakes publicly in the original thread and update the decision
   record, as in [the Xucion follow-up](https://github.com/CodeSigils/awesome-agent-trust/pull/100#issuecomment-8185609923).
+
+### Verify software licensing
+
+Apply the [software licensing criteria](../CRITERIA.md#software-licensing)
+to every software submission. The validator flags missing GitHub license
+metadata as `NO_LICENSE`. A populated field can still describe unknown,
+restricted or unrelated terms.
+
+1. Identify the component and revision that provide the advertised feature.
+   Read the applicable license text, including subdirectory licenses, file
+   headers, exceptions and any additional restrictions.
+2. Compare the terms and version with [SPDX](https://spdx.org/licenses/)
+   and confirm approval in the [OSI directory](https://opensource.org/licenses).
+   Preserve distinctions such as `-only` and `-or-later` when reporting a
+   license. An identifier alone cannot establish eligibility.
+3. Check package metadata, release documentation and the PR against that
+   text. For example, if the submission says MIT but the license and package
+   both say ISC, request a factual correction. ISC itself qualifies.
+4. Link the evidence in the review, preferably at a pinned revision. State
+   which component qualifies and what remains uncertain. Request a correction
+   for inaccurate claims. Defer if you cannot establish applicable terms.
+
+| Situation | Review action |
+| --- | --- |
+| Multiple licenses | For alternatives (`OR`), verify a qualifying option covers the feature. For cumulative terms (`AND`), check every applicable license. |
+| Open core or paid service | Verify the listed capability in the open component. Narrow the wording if it includes proprietary features. |
+| Missing, custom or modified terms | Look for a license grant in the source or release. Ask for clarification if needed. Do not infer approval from a familiar title or a public repository. |
+| [Business Source License 1.1](https://mariadb.com/bsl11/) | Check the specific version, effective change date and change license. A future conversion cannot qualify the current release. Verify that a qualifying license applies today. |
+| [SSPL](https://opensource.org/blog/the-sspl-is-not-an-open-source-license), [Commons Clause](https://commonsclause.com/) or non-commercial restrictions | These terms alone do not qualify. Check for an alternative OSI-approved grant covering the same code. |
+
+Treat missing detection as a prompt to investigate. If no qualifying grant
+exists, explain which criterion the software fails. Do not use the advisory
+baseline or a standards exception to bypass this review.
 
 ### Validate the reviewed change
 
@@ -922,6 +955,8 @@ As of 2026-10-27:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document manual license review, component scope and conflicting
+  metadata without changing license detection or CI
 - 2026-12-29: document community review, fork safety, contributor feedback
   and verification after merge. Reconcile sync and branch cleanup guidance.
 - 2026-12-29: remove the unavailable TEE-backed Private Memory entry after

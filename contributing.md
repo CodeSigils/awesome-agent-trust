@@ -13,9 +13,6 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **Description** should be one sentence explaining what the project does
   and why it is useful or distinctive for agent trust, identity, or governance.
   Use independently checkable facts rather than copying marketing claims.
-- **Open-source licensing is normally required for software.** Standards,
-  protocols, and specifications may qualify when their terms permit public
-  review and implementation.
 - **No star counts** in the description. If a project is notable for its
   adoption, mention it qualitatively.
 - **Categories** are organized by function. If a project spans multiple
@@ -25,8 +22,10 @@ Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - **No commercial products** unless they have a meaningful open-source
   component or are an open standard.
 - **Software entries require public source on a recognized code host and
-  an open-source license.** See [CRITERIA.md](CRITERIA.md) for the separate
-  treatment of standards and specifications.
+  an [OSI-approved license](CRITERIA.md#software-licensing).** ISC, MIT,
+  Apache-2.0 and copyleft licenses such as AGPL-3.0-only are examples.
+  Standards, protocols and specifications may qualify separately when
+  their terms permit public review and implementation.
 - **Check for duplicates** before submitting.
 
 ## Pre-Submission Checklist
@@ -35,7 +34,8 @@ Before opening a pull request, confirm each item:
 
 - [ ] The project is relevant to agent identity, trust, governance,
       security, permissions, attestation, or reputation
-- [ ] The repository is public and, for software, has an open-source license
+- [ ] The listed software has public source and an OSI-approved license,
+      or the entry qualifies separately as a standard or specification
 - [ ] The project is maintained, or the submission explains why an inactive
       specification remains authoritative
 - [ ] If the repository has fewer than **5 stars**, the pull request may
@@ -59,6 +59,15 @@ Replace `<base-sha>` with the commit your branch started from. For example,
 if `upstream/main` tracks this repository and is current, use
 `git merge-base HEAD upstream/main` to find that commit. If a check cannot
 run, tell us which one and why. Never post credentials or sensitive logs.
+
+## Showing which license applies
+
+Link the license covering the code you describe, especially if GitHub
+cannot identify it or the repository contains multiple components. For a
+dual-licensed project, point to the open-source option. For an open-core
+project, identify which features are available in the public component.
+If the package metadata and license file disagree, explain the difference
+and link the relevant version so reviewers can check it.
 
 ## Quality criteria
 

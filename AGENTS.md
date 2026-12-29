@@ -27,6 +27,8 @@ workflow approvals, contributor edits and delivery unless already given.
 1. Read the diff, discussion and prior reviews. Verify the destination,
    contributor relationship where claimed, license, implementation, category,
    duplicates and evidence. Welcome third-party and AI-assisted submissions.
+   For every software entry, [verify the applicable license](docs/MAINTENANCE.md#verify-software-licensing)
+   against the actual code and features, even if CI reports no advisory.
 2. Inspect what a fork workflow will run before approving it. Validate the
    reviewed head against current `main`. Report limits and separate advisory
    findings from failures.
@@ -55,9 +57,9 @@ workflow approvals, contributor edits and delivery unless already given.
 
 ## Repo invariants
 
-- Fewer than five stars is advisory and needs no exception. Verify software
-  licensing manually when detection fails. See [CRITERIA.md](CRITERIA.md)
-  for the narrow treatment of standards and specifications.
+- Fewer than five stars is advisory and needs no exception. The
+  [license examples](CRITERIA.md#software-licensing) are illustrative.
+  Do not reject an unfamiliar license solely because it is absent there.
 - Do not edit `.github/advisory-baseline.json` or
   `.github/repo-exceptions.json` unless a maintainer explicitly asks.
 - For PR validation, distinguish changed-entry failures from existing list

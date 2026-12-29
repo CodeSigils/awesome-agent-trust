@@ -54,11 +54,8 @@ deleted or archived, remove it or replace it with a verified successor. API,
 authentication, and network failures are reported separately and fail closed;
 they are not evidence that a project was deleted.
 
-**Licensing evidence.** A missing GitHub license label calls for manual
-review. Check the license text covering the listed code and reconcile
-conflicting package or PR metadata. Software needs an open-source license.
-The standards and specifications provision below applies to the specification
-itself, not to an unlicensed implementation.
+**License detection.** Reviewers [verify the license](#software-licensing)
+for every software entry, even when GitHub supplies a license label.
 
 **Soft flags** do not block pull requests. They identify projects that may be
 early-stage, dormant, underspecified, or missing machine-detectable licensing.
@@ -85,6 +82,33 @@ The scheduled dependency-freshness workflow reports pinned GitHub Action SHA
 drift, repository advisory drift, non-GitHub README-link health, and exception
 triage. These freshness and advisory reports are non-blocking and do not
 replace Dependabot review or maintainer decisions.
+
+## Software licensing
+
+The functionality described in a software entry must be available under an
+[OSI-approved license](https://opensource.org/licenses). Use the
+[SPDX License List](https://spdx.org/licenses/) to identify the exact terms
+and version. SPDX also identifies licenses that lack OSI approval.
+
+The table gives examples. Other OSI-approved licenses qualify on the same
+terms.
+
+| Family | Example SPDX identifiers |
+| --- | --- |
+| Permissive | [ISC](https://opensource.org/license/isc), MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, Zlib |
+| Weak copyleft | MPL-2.0, LGPL-2.1-only, LGPL-3.0-only, EPL-2.0 |
+| Strong copyleft | GPL-2.0-only, GPL-3.0-only |
+| Network copyleft | AGPL-3.0-only |
+
+ISC qualifies without an exception. It permits commercial use and
+modification and requires copies to retain the copyright and permission
+notices. A project may also sell proprietary products. Describe only what
+the qualifying open-source component provides.
+
+Publicly readable code alone is insufficient. If the applicable terms are
+unclear, follow the [license review procedure](docs/MAINTENANCE.md#verify-software-licensing)
+before deciding. The separate provision for standards and specifications
+covers the specification itself, not an unlicensed implementation.
 
 ## Assessing evidence
 
@@ -119,7 +143,7 @@ Projects are excluded if they:
 - Are tutorials, samples, hackathon demos, or workshop materials, unless the
   artifact is the canonical implementation of an included specification
 - Have no public source repository on a recognized code host, or be software
-  without an open-source license (landing pages and documentation sites alone
+  without an OSI-approved license (landing pages and documentation sites alone
   do not qualify unless the entry is a standard or specification)
 - Are purely commercial products without an open-source component
 - Are duplicates of another listed project with the same scope

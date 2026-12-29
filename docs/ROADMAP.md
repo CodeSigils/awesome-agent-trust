@@ -78,6 +78,13 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-29: use OSI approval for [software eligibility](../CRITERIA.md#software-licensing)
+  and SPDX for identification. The ISC versus MIT discrepancy in
+  [PR #98](https://github.com/CodeSigils/awesome-agent-trust/pull/98#issuecomment-8185741724)
+  illustrated why reviewers must check the actual terms. Keep examples
+  non-exhaustive and review component scope manually. License detection
+  remains advisory, with no automated allowlist or retrospective removals.
+
 - 2026-12-29: document how maintainers verify project claims, communicate
   decisions and follow up on community submissions. Distinguish editorial
   approval from CI eligibility so that a green check does not obscure
@@ -312,6 +319,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record software licensing criteria and the ISC review precedent
 - 2026-12-29: record contributor review practices and correct the Xucion
   lineage finding while retaining the original removal decision
 - 2026-12-29: record the unavailable Xucion entry and replacement review
