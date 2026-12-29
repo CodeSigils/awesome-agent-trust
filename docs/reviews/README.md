@@ -39,9 +39,9 @@ for the project name, previous owners and URLs before starting.
    Look for component-specific terms. Missing metadata alone cannot establish
    that a project lacks permission to reuse the software. Conversely,
    GitHub can return a license object with `spdx_id` set to `NOASSERTION`.
-   The validator can
-   report no missing-license advisory even when the terms are unknown or
-   restricted. Inspect the grant for the exact component in either case.
+   The validator reports this as `UNKNOWN_LICENSE` and an empty license
+   field as `NO_LICENSE`. Inspect the grant for the exact component even
+   when neither advisory appears.
 4. Separate the observed fact from the open question and recommendation.
    Cite the relevant criterion. Use the priority guide below to plan follow-up.
    Keep [sensitive reports](../../SECURITY.md#reporting-a-vulnerability) private.

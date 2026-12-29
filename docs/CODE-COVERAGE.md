@@ -97,7 +97,7 @@ historical baseline; this measurement is not a CI coverage threshold.
 
 ## Validation review measurement: 2026-12-29
 
-The branch-mode command above passed 140 tests across eight scripts.
+The branch-mode command above passed 142 tests across eight scripts.
 The percentage combines statements and branches.
 
 | Script | Statements | Missed | Branches | Partial | Cover (branch mode) |
@@ -108,9 +108,9 @@ The percentage combines statements and branches.
 | `report-advisory-triage.py` | 85 | 1 | 30 | 1 | 98% |
 | `report-external-links.py` | 90 | 1 | 16 | 1 | 98% |
 | `pr_scope.py` | 42 | 0 | 14 | 0 | 100% |
-| `validate-repos.py` | 403 | 1 | 186 | 2 | 99% |
+| `validate-repos.py` | 405 | 1 | 188 | 2 | 99% |
 | `verify-repository-settings.py` | 50 | 1 | 18 | 1 | 97% |
-| **All scripts** | **807** | **6** | **322** | **8** | **99%** |
+| **All scripts** | **809** | **6** | **324** | **8** | **99%** |
 
 ## Remaining gaps and why
 
@@ -165,6 +165,7 @@ Current entries:
 | CC-016 | Malformed protection contexts raised a type error. | Local fixture with an object in the context array. | Report drift without crashing. | implemented 2026-12-29 | `test_malformed_check_names_report_drift_without_crashing`. |
 | CC-017 | Malformed HTTP destinations could abort the weekly report. | [Python URL parsing](https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlsplit) documents unmatched brackets raising ValueError. Local reproduction stopped extraction before checking a valid sibling. | Report unknown and continue without requesting the invalid host. | implemented 2026-12-29 | `test_malformed_http_targets_do_not_interrupt_valid_checks` |
 | CC-018 | A malformed Action tag could crash the report or imply a stale pin. | GitHub [references](https://docs.github.com/en/rest/git/refs#get-a-reference) and [annotated tags](https://docs.github.com/en/rest/git/tags#get-a-tag) identify the target by object type and SHA. A local null target raised TypeError. | Validate both responses before comparing pins. Report unknown on invalid targets. | implemented 2026-12-29 | `test_malformed_tag_responses_do_not_suggest_an_update` and `test_main_reports_unknown_for_every_lookup_failure_it_catches` |
+| CC-019 | A populated license object with `NOASSERTION` produced no advisory in a local `check_repo` reproduction. | GitHub’s [repository response](https://docs.github.com/en/rest/repos/repos#get-a-repository) includes `license.spdx_id`. Five [priority findings](reviews/README.md#december-2026-findings) returned this value despite differing terms. | Report `UNKNOWN_LICENSE` separately from missing metadata and leave eligibility to manual review. | implemented 2026-12-29 | `test_license_detection_distinguishes_noassertion_from_absence` and `test_unknown_license_is_nonblocking_and_has_its_own_baseline` |
 
 ## Review protocol
 
@@ -179,6 +180,8 @@ Current entries:
   after its replacement is recorded.
 
 ## Revision history
+
+- 2026-12-29: add CC-019 and refresh branch coverage after 142 tests.
 
 - 2026-12-29: add CC-017 and CC-018. Record all eight scripts after 140 tests.
 - 2026-12-29: verified all 138 test names and bodies across eight modules

@@ -32,6 +32,7 @@ UNAVAILABLE = {"NOT_FOUND", "NOT_PUBLIC", "ARCHIVED"}
 HARD_ERRORS = UNAVAILABLE | {"API_ERROR", "CONFIG_ERROR", "MISORDERED"}
 REPO_ADVISORIES = {
     "NO_LICENSE",
+    "UNKNOWN_LICENSE",
     "LOW_STARS",
     "INACTIVE",
     "WEAK_DESC",
@@ -269,6 +270,8 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
         result["errors"].append("ARCHIVED")
     if not data.get("license"):
         result["errors"].append("NO_LICENSE")
+    elif data["license"].get("spdx_id") == "NOASSERTION":
+        result["errors"].append("UNKNOWN_LICENSE")
     if len(description) < 15:
         result["errors"].append("WEAK_DESC")
     if result["stars"] < STAR_THRESHOLD:
