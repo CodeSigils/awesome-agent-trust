@@ -24,19 +24,19 @@ The project must directly address one of these domains:
 
 Projects listed on this index are checked by the repo validation script
 (`.github/scripts/validate-repos.py`). On pull requests, live GitHub checks
-cover added or changed entries and newly introduced GitHub URLs; scheduled,
+cover added or changed entries and newly linked GitHub repositories. Scheduled,
 main-branch, and default local runs check the full list. Ordering and state-file
 configuration remain list-wide. An unreadable PR base fails closed. Two
 severity levels exist:
 
 | Level            | Trigger                                                                   | Effect                                                                         |
 | ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| **Hard failure** | Repository is missing or archived, or validation cannot complete reliably | CI fails — fix the entry or rerun after the infrastructure problem is resolved |
+| **Hard failure** | Repository is missing, non-public or archived, or validation cannot complete reliably | CI fails — fix the entry or rerun after the infrastructure problem is resolved |
 | **Soft flag**    | Below star threshold, no detected license, inactive, or weak description  | Advisory signal for human review — never blocks a pull request                 |
 
 | Gate                       | Threshold                                                                 | Severity                                                                       |
 | -------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Repository exists          | GitHub API returns 200                                                    | **Hard failure**                                                               |
+| Public repository          | GitHub returns 200 with public visibility and `private: false`             | **Hard failure**                                                               |
 | Not archived               | `archived: false` in API response                                         | **Hard failure**                                                               |
 | License detection          | GitHub detects a license, or a documented specification exception applies | Missing detection is advisory. Reviewers verify software licensing manually. |
 | Star count                 | Below five stars                                                          | Advisory observation only. Never blocks inclusion or replaces reviewer judgment. |
@@ -44,7 +44,7 @@ severity levels exist:
 | Meaningful description     | ≥15 characters describing what it does                                    | Soft flag                                                                      |
 | List entry format          | `- [Name](url) - Description` (must include description after link)       | Soft flag                                                                      |
 | Entry code host            | Entry links a recognized non-GitHub code host (GitLab, Codeberg, sr.ht, Bitbucket, or similar) | Advisory soft flag; existence, license, and activity are not machine-validated the way GitHub entries are |
-| External link              | Entry links a website or unrecognized host                               | Advisory soft flag; requires maintainer review of the destination                    |
+| External or unsupported link | Website, unrecognized host or GitHub entry without a usable repository path | Advisory flag requiring manual destination review |
 | Category ordering          | Display names are alphabetical within each category                       | **Hard failure**                                                               |
 
 **Hard failures** in the PR's validation scope must be fixed before it can

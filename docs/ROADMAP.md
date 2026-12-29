@@ -78,6 +78,16 @@ and none is reopened. Work that is genuinely outstanding is held in
 [Future considerations](#future-considerations); promoting an item from there
 into planned work means starting a new entry here, not reviving an old one.
 
+- 2026-12-29: reject non-public repositories, validate API metadata before
+  scoring and match repository identities case-insensitively across audits.
+  Treat malformed protection data as a failed verification.
+- 2026-12-29: share HTTP(S) GitHub parsing across full and PR scans, flag
+  unsupported entry destinations and exclude our contributor graph from
+  project counts. Distinguish unlisted baseline records from star gains and
+  unavailable projects. Verify linear history and resolved conversations
+  in the read-only settings check. Keep live scans in `validate.yml` and
+  the three advisory reports in `dependency-freshness.yml`.
+
 - 2026-12-29: use OSI approval for [software eligibility](../CRITERIA.md#software-licensing)
   and SPDX for identification. The ISC versus MIT discrepancy in
   [PR #98](https://github.com/CodeSigils/awesome-agent-trust/pull/98#issuecomment-8185741724)
@@ -297,8 +307,10 @@ a current compromise or CI failure:
   Python with alerts only (enabled 2026-10-20); consider Ruff or another
   focused analyzer if the standard-library Python scripts grow beyond
   their current scope.
-- **Settings verification.** Consider a periodic or policy-backed check for
-  branch protection, Actions restrictions, required checks, and permissions.
+- **Settings verification.** The manual check covers required contexts,
+  strictness, administrator enforcement, linear history and resolved
+  conversations. Scheduling, Actions restrictions and permissions remain
+  possible extensions.
 - **Scope and external destinations.** Keep the non-endorsement boundary
   explicit and consider separate monitoring or review for external links and
   listed projects, which this repository does not security-audit.
@@ -313,12 +325,15 @@ a current compromise or CI failure:
 | Weekly                       | `dependency-freshness.yml` run — review Action freshness, external-link health, and exception-triage summaries, plus open Dependabot pull requests. Review validator/advisory drift from the weekly `validate.yml` run.                                                                                                                                                                  |
 | Monthly                      | Triage new and overdue advisories from reported runs: resolve to baseline, exception, or removal                                                                                                                                                                                                                             |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
-| Quarterly                    | Full baseline audit (`validate-repos.py --baseline-audit`): clear from the advisory baseline entries that crossed ≥5 stars (observation-driven baseline hygiene — list entries are never removed on star count alone), re-check `review_after` dates in `repo-exceptions.json`, bump `reviewed` in `advisory-baseline.json` |
+| Quarterly                    | Run `validate-repos.py --baseline-audit`. Review star gains separately from unlisted records, verify removals or renames, and check exception review dates. Update the baseline review date only during an authorized reconciliation. |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
 
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record visibility, response validation and identity fixes.
+- 2026-12-29: reconcile URL selection, baseline lifecycle, workflow scope
+  and the expanded manual protection audit
 - 2026-12-29: record software licensing criteria and the ISC review precedent
 - 2026-12-29: record contributor review practices and correct the Xucion
   lineage finding while retaining the original removal decision

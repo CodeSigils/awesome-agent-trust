@@ -26,6 +26,44 @@ SPEC.loader.exec_module(validator)
 
 
 class ChangedRepositoryTests(unittest.TestCase):
+    def test_case_variants_share_one_lookup_and_retain_a_display_spelling(self) -> None:
+        urls = ["https://github.com/Acme/Tool", "https://github.com/acme/tool"]
+        self.assertEqual(pr_scope.repositories_from_urls(urls), {"Acme/Tool"})
+
+    def test_full_and_changed_scope_agree_on_github_links(self) -> None:
+        graph = "https://github.com/CodeSigils/awesome-agent-trust/graphs/contributors"
+        base = f"See [contributors]({graph}).\n"
+        current = (
+            base + "- [One](http://GitHub.com/Acme/One) - Updated.\n"
+            "- [Two](HTTPS://GITHUB.COM/Acme/Two#readme) - New.\n"
+            "[Docs](https://github.com/Acme/Other/tree/main)\n"
+        )
+        expected = {"Acme/One", "Acme/Two", "Acme/Other"}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "README.md"
+            path.write_text(current, encoding="utf-8")
+            self.assertEqual(validator.extract_repos(path), expected)
+            entries = validator.extract_entry_links(path)
+            self.assertEqual([name for _, name, _ in entries], ["One", "Two"])
+            self.assertEqual(validator.entry_flags_for(entries), {})
+        self.assertEqual(pr_scope.changed_repositories("", current), expected)
+        edited = current.replace("Updated", "Changed")
+        self.assertEqual(pr_scope.changed_repositories(current, edited), {"Acme/One"})
+        self.assertEqual(
+            pr_scope.changed_repositories("", f"- [List]({graph}) - Entry."),
+            {"CodeSigils/awesome-agent-trust"},
+        )
+
+    def test_unsupported_destinations_are_visible_to_reviewers(self) -> None:
+        for url in (
+            "https://github.com/org", "http://github.com/org//file", "https://github.com/",
+            "https://github.com.example.org/org/project", "https://github.com:443/org/project",
+            "https://[invalid",
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(pr_scope.changed_repositories("", f"- [Bad]({url}) - Example."), set())
+                self.assertIn("UNVALIDATED_LINK", validator.entry_flags_for([(1, "Bad", url)]))
+
     def test_fragment_and_query_do_not_change_repository_identity(self) -> None:
         base = "- [RFCs](https://github.com/capiscio/capiscio-rfcs) - RFCs.\n"
         for suffix in ("#readme", "?tab=readme-ov-file", "/?tab=readme-ov-file#readme"):
@@ -81,7 +119,7 @@ class ChangedRepositoryTests(unittest.TestCase):
 class ScopedValidatorTests(unittest.TestCase):
     def test_fragment_preserves_listed_exception_in_full_and_pr_scans(self) -> None:
         original = "## Projects\n- [RFCs](https://github.com/acme/rfcs) - RFCs.\n"
-        updated = original.replace("acme/rfcs)", "acme/rfcs#readme)")
+        updated = original.replace("acme/rfcs)", "ACME/Rfcs#readme)")
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             readme = root / "README.md"
@@ -89,7 +127,7 @@ class ScopedValidatorTests(unittest.TestCase):
             baseline = root / "baseline.json"
             readme.write_text(updated, encoding="utf-8")
             exceptions.write_text(json.dumps({"exceptions": [{
-                "repo": "acme/rfcs", "checks": ["NO_LICENSE"],
+                "repo": "Acme/RFCs", "checks": ["NO_LICENSE"],
                 "reason": "A standards document with reviewed licensing.",
                 "review_after": "9999-12-31",
             }]}), encoding="utf-8")
@@ -124,7 +162,9 @@ class ScopedValidatorTests(unittest.TestCase):
                 "- [Old](https://github.com/acme/old) - Old.\n", encoding="utf-8"
             )
             exceptions.write_text(json.dumps({"exceptions": []}), encoding="utf-8")
-            baseline.write_text(json.dumps({"reviewed": "2026-01-01", "advisories": {}}), encoding="utf-8")
+            baseline.write_text(json.dumps({"reviewed": "2026-01-01", "advisories": {
+                "LOW_STARS": ["other/removed"],
+            }}), encoding="utf-8")
             base = "## Projects\n- [Old](https://github.com/acme/old) - Old.\n"
             def result(repo: str, **_kwargs: str) -> dict[str, object]:
                 return {"repo": repo, "errors": new_errors if repo == "acme/new" else ["NOT_FOUND"], "detail": ""}
@@ -148,6 +188,7 @@ class ScopedValidatorTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertNotIn("acme/old", output)
         self.assertNotIn("RESOLVED ADVISORIES", output)
+        self.assertNotIn("UNLISTED", output)
 
     def test_missing_new_repo_and_api_error_fail(self) -> None:
         for error in ("NOT_FOUND", "API_ERROR"):

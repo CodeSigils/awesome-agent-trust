@@ -112,17 +112,19 @@ Every pull request is checked by three CI jobs:
 - Valid table of contents
 - Repository-relative Markdown links resolve
 
-**validate-repos** — checks added or changed entries and newly introduced
-GitHub URLs on pull requests; scheduled, main-branch, and default local runs
+**validate-repos** — checks added or changed entries and newly linked
+GitHub repositories on pull requests. Scheduled, main-branch, and default local runs
 check every listed GitHub repository. Ordering and configuration are always
 checked for the entire list:
-- Exists and is not archived (hard failure — blocks merge)
+- Is public, exists and is not archived (hard failure — blocks merge)
 - Missing license detection prompts manual review of the license
 - Fewer than five stars triggers an advisory only
 - Has a meaningful description (soft flag)
 - List entry in README includes a description after the link (soft flag)
 - Repository pushed to within the last 12 months (advisory soft flag;
   GitHub's `pushed_at` value is a maintenance proxy)
+- Link directly to the repository. A GitHub profile or organization URL
+  alone triggers manual review because it does not identify a repository.
 - Non-GitHub entry links surface as advisory soft flags instead of passing
   silently: a recognized code host (GitLab, Codeberg, sr.ht, Bitbucket) is
   flagged for minimal manual validation, and any other external destination is

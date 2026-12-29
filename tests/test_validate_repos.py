@@ -12,7 +12,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Self
+from typing import ClassVar, Self
 from unittest.mock import call, patch
 from urllib.error import HTTPError, URLError
 
@@ -78,9 +78,44 @@ class ExtractReposTests(unittest.TestCase):
 
 
 class CheckRepoTests(unittest.TestCase):
+    def public_metadata(self) -> dict[str, object]:
+        return {
+            "visibility": "public", "private": False, "archived": False,
+            "stargazers_count": 10, "description": "Meaningful public repository",
+            "license": {"spdx_id": "MIT"}, "pushed_at": "2026-09-01T00:00:00Z",
+        }
+
+    def test_non_public_repositories_fail_even_when_authenticated(self) -> None:
+        for visibility, private in (("internal", False), ("private", True), ("public", True)):
+            data = dict(self.public_metadata(), visibility=visibility, private=private)
+            with self.subTest(data=data), patch.object(validator, "fetch_json", return_value=data):
+                result = validator.check_repo("org/repo", token="test-token")
+                self.assertEqual(result["errors"], ["NOT_PUBLIC"])
+
+    def test_malformed_metadata_fails_without_quality_signals(self) -> None:
+        valid = self.public_metadata()
+        cases = [None, [], {}, *({k: v for k, v in valid.items() if k != field} for field in valid)]
+        for field, value in (
+            ("visibility", "unknown"), ("private", 0), ("archived", "false"),
+            ("stargazers_count", None), ("stargazers_count", True), ("stargazers_count", -1),
+            ("description", 42), ("license", "MIT"), ("pushed_at", ""), ("pushed_at", []),
+        ):
+            cases.append({**valid, field: value})
+        for data in cases:
+            with self.subTest(data=data), patch.object(validator, "fetch_json", return_value=data):
+                result = validator.check_repo("owner/repo")
+                self.assertEqual(result["errors"], ["API_ERROR"])
+                self.assertTrue(result["detail"])
+
+    def test_nullable_fields_do_not_invent_activity(self) -> None:
+        data = dict(self.public_metadata(), pushed_at=None, description=None, license=None)
+        with patch.object(validator, "fetch_json", return_value=data):
+            result = validator.check_repo("org/repo")
+        self.assertEqual(set(result["errors"]), {"NO_LICENSE", "WEAK_DESC"})
+        self.assertIsNone(result["last_commit_days_ago"])
+
     def test_timezone_missing_is_api_error(self) -> None:
-        metadata = {"stargazers_count": 10, "description": "Meaningful description",
-                    "license": {"spdx_id": "MIT"}, "pushed_at": "2026-09-01T00:00:00"}
+        metadata = dict(self.public_metadata(), pushed_at="2026-09-01T00:00:00")
         with patch.object(validator, "fetch_json", return_value=metadata):
             result = validator.check_repo("owner/repo")
         self.assertEqual(result["errors"], ["API_ERROR"])
@@ -94,12 +129,7 @@ class CheckRepoTests(unittest.TestCase):
     def test_token_scoped_404_retries_without_credentials(self) -> None:
         scoped_404 = HTTPError("url", 404, "not visible to token", {}, None)
         self.addCleanup(scoped_404.close)
-        metadata = {
-            "stargazers_count": 10,
-            "description": "Meaningful public repository",
-            "license": {"spdx_id": "MIT"},
-            "pushed_at": "2026-09-01T00:00:00Z",
-        }
+        metadata = self.public_metadata()
         with patch.object(validator, "fetch_json", side_effect=[scoped_404, metadata]) as fetch:
             result = validator.check_repo(
                 "owner/repo",
@@ -147,21 +177,16 @@ class CheckRepoTests(unittest.TestCase):
         with patch.object(validator, "fetch_json", side_effect=URLError("offline")):
             self.assertEqual(validator.check_repo("owner/repo")["errors"], ["API_ERROR"])
 
-    def test_non_string_pushed_at_is_ignored_not_crashing(self) -> None:
-        metadata = {
-            "stargazers_count": 10,
-            "description": "a description long enough",
-            "pushed_at": 12345,
-            "archived": False,
-            "license": {"spdx_id": "MIT"},
-        }
+    def test_non_string_pushed_at_is_api_error(self) -> None:
+        metadata = dict(self.public_metadata(), pushed_at=12345)
         with patch.object(validator, "fetch_json", return_value=metadata):
             result = validator.check_repo("owner/repo")
-        self.assertNotIn("INACTIVE", result["errors"])
+        self.assertEqual(result["errors"], ["API_ERROR"])
         self.assertEqual(result["last_commit_days_ago"], None)
 
     def test_quality_and_archive_signals(self) -> None:
         metadata = {
+            **self.public_metadata(),
             "stargazers_count": 2,
             "description": "short",
             "pushed_at": "2024-01-01T00:00:00Z",
@@ -326,6 +351,22 @@ class ExceptionTests(unittest.TestCase):
 
 
 class BaselineTests(unittest.TestCase):
+    def test_case_only_changes_preserve_repository_signals_but_not_link_labels(self) -> None:
+        baseline = {("LOW_STARS", "Acme/Project"), ("UNVALIDATED_LINK", "Example (example.org)")}
+        flags = {"LOW_STARS": ["acme/project"], "UNVALIDATED_LINK": ["example (example.org)"]}
+        self.assertEqual(validator.unlisted_advisories(baseline, {"acme/project"}), set())
+        _, new, resolved = validator.compare_advisories(flags, baseline, complete=True)
+        self.assertEqual(new, {("UNVALIDATED_LINK", "example (example.org)")})
+        self.assertEqual(resolved, {("UNVALIDATED_LINK", "Example (example.org)")})
+
+    def test_duplicate_baseline_identifiers_are_case_insensitive(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "baseline.json"
+            path.write_text(json.dumps({"reviewed": "2026-01-01", "advisories": {
+                "LOW_STARS": ["org/project", "Org/Project"]}}), encoding="utf-8")
+            _, errors = validator.load_advisory_baseline(path)
+        self.assertIn("duplicate repository", errors[0])
+
     def test_loads_advisories_as_observed_pairs(self) -> None:
         payload = {
             "reviewed": "2026-08-16",
@@ -586,26 +627,50 @@ class FreshnessWorkflowTests(unittest.TestCase):
 
 
 class RepositorySettingsTests(unittest.TestCase):
-    protection = {
+    protection: ClassVar[dict[str, object]] = {
         "required_status_checks": {
             "contexts": ["secret-scan", "validate-repos", "awesome-lint"],
             "strict": False,
         },
         "enforce_admins": {"enabled": True},
+        "required_linear_history": {"enabled": True},
+        "required_conversation_resolution": {"enabled": True},
     }
 
     def test_accepts_expected_protection(self) -> None:
-        protection = {
-            "required_status_checks": {
-                "contexts": ["secret-scan", "validate-repos", "awesome-lint"],
-                "strict": False,
-            },
-            "enforce_admins": {"enabled": True},
-        }
-        self.assertEqual(settings_verifier.evaluate_protection(protection), [])
+        self.assertEqual(settings_verifier.evaluate_protection(self.protection), [])
+
+    def test_unusable_protection_response_is_incomplete(self) -> None:
+        with (
+            patch.object(settings_verifier, "resolve_token", return_value="test"),
+            patch.object(settings_verifier, "fetch_json", return_value=[]),
+            redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(settings_verifier.main(), 2)
+
+    def test_malformed_check_names_report_drift_without_crashing(self) -> None:
+        data = dict(self.protection, required_status_checks={"contexts": [{}], "strict": False})
+        self.assertIn("required checks differ", settings_verifier.evaluate_protection(data)[0])
+
+    def test_linear_history_and_resolution_are_required_independently(self) -> None:
+        for field, label in (
+            ("required_linear_history", "linear history"),
+            ("required_conversation_resolution", "conversations"),
+        ):
+            for value in (None, {}, {"enabled": False}, {"enabled": "true"}):
+                with self.subTest(field=field, value=value):
+                    protection = self.protection.copy()
+                    if value is None:
+                        del protection[field]
+                    else:
+                        protection[field] = value
+                    errors = settings_verifier.evaluate_protection(protection)
+                    self.assertEqual(len(errors), 1)
+                    self.assertIn(label, errors[0])
 
     def test_reports_missing_checks_and_admin_enforcement(self) -> None:
         protection = {
+            **self.protection,
             "required_status_checks": {"contexts": ["awesome-lint"], "strict": True},
             "enforce_admins": {"enabled": False},
         }
@@ -1101,6 +1166,7 @@ class ExitCodeContractTests(unittest.TestCase):
     def test_baseline_audit_exits_2_when_api_metadata_is_incomplete(self) -> None:
         out = io.StringIO()
         with (
+            patch.object(validator, "extract_repos", return_value={"org/repo"}),
             patch.object(
                 validator,
                 "load_advisory_baseline",
@@ -1192,6 +1258,18 @@ class ExitCodeContractTests(unittest.TestCase):
 
 
 class ValidateReposMainTests(unittest.TestCase):
+    def test_invalid_cli_arguments_stop_before_network(self) -> None:
+        for args in (["--unknown"], ["--pr-base"], ["--other", "value"]):
+            with (
+                self.subTest(args=args),
+                patch.object(sys, "argv", ["validate-repos.py", *args]),
+                patch.object(validator, "resolve_token") as resolve,
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                self.assertEqual(validator.main(), 2)
+                self.assertIn("COULD NOT RUN", output.getvalue())
+                resolve.assert_not_called()
+
     def _run_main(
         self,
         *,
@@ -1215,10 +1293,12 @@ class ValidateReposMainTests(unittest.TestCase):
             patch.object(validator, "check_readme_ordering", return_value=misordered or []),
             patch.object(validator, "extract_entry_links", return_value=[]),
             patch.object(validator, "entry_flags_for", return_value=entry_flags or {}),
-            patch.object(validator, "compare_advisories", return_value=comparison or (set(), set(), set())),
+            patch.object(validator, "compare_advisories", wraps=validator.compare_advisories) as compare,
             patch.object(sys, "argv", ["validate-repos.py"]),
             redirect_stdout(out),
         ):
+            if comparison is not None:
+                compare.return_value = comparison
             return validator.main(), out.getvalue()
 
     def test_clean_run_returns_0_and_summarizes(self) -> None:
@@ -1268,16 +1348,43 @@ class ValidateReposMainTests(unittest.TestCase):
     def test_known_and_resolved_advisories_are_printed(self) -> None:
         code, out = self._run_main(
             check_result={"repo": "owner/repo", "errors": [], "detail": ""},
+            baseline={("NO_LICENSE", "owner/repo")},
             comparison=(
                 {("LOW_STARS", "owner/repo"), ("LOW_STARS", "other/repo")},
                 {("LOW_STARS", "owner/repo")},
-                {("NO_LICENSE", "resolved/repo")},
+                {("NO_LICENSE", "owner/repo")},
             ),
         )
         self.assertEqual(code, 0)
         self.assertIn("KNOWN ADVISORIES: 1", out)
         self.assertIn("RESOLVED ADVISORIES: 1", out)
-        self.assertIn("NO_LICENSE: resolved/repo", out)
+        self.assertIn("NO_LICENSE: owner/repo", out)
+
+    def test_full_scan_distinguishes_unlisted_from_improved_and_external(self) -> None:
+        code, out = self._run_main(
+            check_result={"repo": "owner/repo", "errors": [], "detail": ""},
+            baseline={("LOW_STARS", "removed/project"), ("LOW_STARS", "owner/repo"),
+                      ("UNVALIDATED_LINK", "Standard (example.org)")},
+        )
+        self.assertEqual(code, 0)
+        self.assertIn("UNLISTED (1,", out)
+        self.assertIn("LOW_STARS: removed/project", out)
+        self.assertIn("RESOLVED ADVISORIES: 2", out)
+        resolved = out.split("RESOLVED ADVISORIES:")[1]
+        self.assertNotIn("removed/project", resolved)
+        self.assertIn("LOW_STARS: owner/repo", resolved)
+        self.assertIn("Standard (example.org)", resolved)
+
+    def test_unavailable_and_incomplete_checks_never_resolve_repository_flags(self) -> None:
+        for error in ("NOT_FOUND", "NOT_PUBLIC", "ARCHIVED", "API_ERROR"):
+            with self.subTest(error=error):
+                code, out = self._run_main(
+                    check_result={"repo": "owner/repo", "errors": [error], "detail": ""},
+                    baseline={("LOW_STARS", "owner/repo")},
+                )
+                self.assertEqual(code, 1)
+                self.assertNotIn("RESOLVED ADVISORIES", out)
+                self.assertNotIn("UNLISTED", out)
 
     def test_hard_failure_without_detail_prints_no_detail_line(self) -> None:
         code, out = self._run_main(
@@ -1313,9 +1420,41 @@ class ValidateReposMainTests(unittest.TestCase):
         self.assertIn("MISORDERED (1):", out)
         self.assertIn("NEW_UNVALIDATED_HOST (1):", out)
 
+    def test_star_audit_skips_unlisted_and_checks_only_listed_projects(self) -> None:
+        out = io.StringIO()
+        with (
+            patch.object(validator, "extract_repos", return_value={"owner/repo"}),
+            patch.object(validator, "load_advisory_baseline", return_value=({
+                ("LOW_STARS", "removed/project"), ("LOW_STARS", "owner/repo"),
+                ("NO_LICENSE", "other/project"),
+            }, [])),
+            patch.object(validator, "resolve_token", return_value=None),
+            patch.object(validator, "check_repo", return_value={
+                "repo": "owner/repo", "stars": 2, "errors": ["LOW_STARS"],
+            }) as check,
+            redirect_stdout(out),
+        ):
+            self.assertEqual(validator.run_baseline_audit(), 0)
+        check.assert_called_once()
+        self.assertEqual(check.call_args.args[0], "owner/repo")
+        self.assertIn("LOW_STARS: removed/project", out.getvalue())
+        self.assertIn("0 resolved, 1 still below, 0 unavailable, 0 api error(s), 1 unlisted", out.getvalue())
+        self.assertNotIn("other/project", out.getvalue())
+
+    def test_star_audit_requires_readable_readme(self) -> None:
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(validator, "README_PATH", Path(tmp) / "missing.md"),
+            patch.object(validator, "check_repo") as check,
+            redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(validator.run_baseline_audit(), 2)
+            check.assert_not_called()
+
     def test_baseline_audit_renders_every_result_section(self) -> None:
         out = io.StringIO()
         with (
+            patch.object(validator, "extract_repos", return_value={"owner/repo"}),
             patch.object(validator, "read_required_inputs", return_value=None),
             patch.object(
                 validator,
@@ -1339,7 +1478,7 @@ class ValidateReposMainTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("RESOLVED (>= 5 stars, clear from baseline):", out.getvalue())
         self.assertIn("STILL BELOW 5 stars:", out.getvalue())
-        self.assertIn("UNAVAILABLE (gone, renamed, or archived; do not clear):", out.getvalue())
+        self.assertIn("UNAVAILABLE (missing, non-public or archived; verify before clearing):", out.getvalue())
         self.assertIn(
             "SUMMARY: 1 resolved, 1 still below, 1 unavailable, 0 api error(s)",
             out.getvalue(),

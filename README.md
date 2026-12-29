@@ -297,12 +297,12 @@ See [docs/MAINTENANCE.md](docs/MAINTENANCE.md) for how this repository is
 automated — every workflow, script, and advisory file, what it does and how it
 works, plus the maintenance commands.
 
-The validation workflow runs the first two checks below. On PRs it scopes live
-repository lookups to added or changed entries; other validation runs scan the
-full list. The weekly or manual freshness workflow runs the validator and the
-three advisory reports. The live
-GitHub checks benefit from authentication; see the maintenance guide for setup,
-interpretation, and the complete gate.
+The validation workflow runs the first two checks below. On pull requests,
+live GitHub lookups cover added or changed entries and newly linked projects.
+Pushes to `main`, scheduled runs and manual validation scan the full list.
+The separate weekly or manual freshness workflow runs the last three reports.
+See the maintenance guide for authentication, interpretation and the complete
+set of checks.
 
 ```bash
 python3 .github/scripts/check-markdown-links.py
@@ -325,7 +325,7 @@ See the [contributors graph](https://github.com/CodeSigils/awesome-agent-trust/g
 See [CRITERIA.md](CRITERIA.md) for the full inclusion criteria —
 relevance domains, quality signals (star count, activity, and description are
 advisory observations, never blocking), categorization rules, and exclusion
-policies. Validation CI blocks missing, archived, or unverifiable repositories
+policies. Validation CI blocks missing, non-public, archived, or unverifiable repositories
 and reports other quality signals for human review.
 
 [![CC0 1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)

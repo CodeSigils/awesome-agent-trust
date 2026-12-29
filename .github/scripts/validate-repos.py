@@ -28,12 +28,15 @@ BASELINE_PATH = REPO_ROOT / ".github" / "advisory-baseline.json"
 NOW = datetime.now(timezone.utc)
 MAX_WORKERS = 8
 
-HARD_ERRORS = {"NOT_FOUND", "ARCHIVED", "API_ERROR", "CONFIG_ERROR", "MISORDERED"}
-SOFT_ERRORS = {
+UNAVAILABLE = {"NOT_FOUND", "NOT_PUBLIC", "ARCHIVED"}
+HARD_ERRORS = UNAVAILABLE | {"API_ERROR", "CONFIG_ERROR", "MISORDERED"}
+REPO_ADVISORIES = {
     "NO_LICENSE",
     "LOW_STARS",
     "INACTIVE",
     "WEAK_DESC",
+}
+SOFT_ERRORS = REPO_ADVISORIES | {
     "BARE_ENTRY",
     "UNVALIDATED_HOST",
     "UNVALIDATED_LINK",
@@ -43,13 +46,13 @@ CODE_HOSTS = {"gitlab.com", "codeberg.org", "git.sr.ht", "bitbucket.org"}
 # Match awesome-list bullet entries only: `- [Name](https://...) ...`.
 # Intentionally narrow (not a general Markdown parser); assumes the controlled
 # README format uses inline http(s) destinations without titles/whitespace/`)`.
-ENTRY_LINK_RE = re.compile(r"^- \[([^]]+)\]\((https?://[^)\s]+)")
+ENTRY_LINK_RE = re.compile(r"^- \[([^]]+)\]\((https?://[^)\s]+)", re.IGNORECASE)
 
 
 def extract_repos(path: Path) -> set[str]:
     """Extract normalized GitHub owner/repository pairs from Markdown links."""
     text = path.read_text(encoding="utf-8")
-    return pr_scope.repositories_from_urls(pr_scope.GITHUB_URL.findall(text))
+    return pr_scope.repositories_from_urls(pr_scope.project_urls(text))
 
 
 def extract_entry_links(path: Path) -> list[tuple[int, str, str]]:
@@ -68,8 +71,11 @@ def extract_entry_links(path: Path) -> list[tuple[int, str, str]]:
 
 def classify_entry_link(url: str) -> tuple[str, str]:
     """Return (category, host) for an entry URL: github / code_host / external."""
-    host = (urlsplit(url).hostname or "unknown").lower()
-    if host == "github.com":
+    try:
+        host = urlsplit(url).hostname or "unknown"
+    except ValueError:
+        return "external", "invalid URL"
+    if host == "github.com" and pr_scope.github_repository(url):
         return "github", host
     if host in CODE_HOSTS:
         return "code_host", host
@@ -79,9 +85,9 @@ def classify_entry_link(url: str) -> tuple[str, str]:
 def entry_flags_for(entries: list[tuple[int, str, str]]) -> dict[str, list[str]]:
     """Map entry links to advisory flags for hosts that skip automated checks.
 
-    GitHub links are validated in full by extract_repos(); recognized
+    GitHub repository URLs are selected by extract_repos(); recognized
     non-GitHub code hosts and other external sites get advisory flags so a
-    maintainer reviews them instead of letting them pass silently. For
+    maintainer reviews them. Unsupported GitHub entries are also flagged. For
     recognized code hosts (UNVALIDATED_HOST) the maintainer should verify
     existence, license, and activity by hand; for other external sites
     (UNVALIDATED_LINK) a full destination review is expected.
@@ -122,7 +128,7 @@ def load_exceptions(path: Path, *, today: date | None = None) -> tuple[dict[str,
 
         if not isinstance(repo, str) or not re.fullmatch(r"[^/\s]+/[^/\s]+", repo):
             errors.append(f"{label}: invalid repository name")
-        elif repo in exceptions:
+        elif repo.casefold() in exceptions:
             errors.append(f"{label}: duplicate exception")
         if not isinstance(raw_checks, list):
             errors.append(f"{label}: checks must be a list")
@@ -146,7 +152,7 @@ def load_exceptions(path: Path, *, today: date | None = None) -> tuple[dict[str,
             errors.append(f"{label}: review_after must be an ISO date")
 
         if isinstance(repo, str) and len(errors) == entry_errors_before:
-            exceptions[repo] = checks
+            exceptions[repo.casefold()] = checks
     return exceptions, errors
 
 
@@ -172,8 +178,26 @@ def load_advisory_baseline(path: Path) -> tuple[set[tuple[str, str]], list[str]]
         if not isinstance(repos, list) or not all(isinstance(repo, str) for repo in repos):
             errors.append(f"{path}: {check} must be a list of repositories")
             continue
+        if check in REPO_ADVISORIES and len({repo.casefold() for repo in repos}) != len(repos):
+            errors.append(f"{path}: duplicate repository in {check}")
         pairs.update((check, repo) for repo in repos)
     return pairs, errors
+
+
+def metadata_error(data: object) -> str | None:
+    if not isinstance(data, dict):
+        return "expected a repository object"
+    if data.get("visibility") not in ("public", "private", "internal"):
+        return "invalid visibility"
+    if not isinstance(data.get("private"), bool) or not isinstance(data.get("archived"), bool):
+        return "invalid private or archived flag"
+    stars = data.get("stargazers_count")
+    if not isinstance(stars, int) or isinstance(stars, bool) or stars < 0:
+        return "invalid stargazers_count"
+    for field, expected in (("description", str), ("license", dict), ("pushed_at", str)):
+        if field not in data or (data[field] is not None and not isinstance(data[field], expected)):
+            return f"invalid {field}"
+    return None
 
 
 def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> dict[str, Any]:
@@ -201,9 +225,9 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
                     result["errors"].append("API_ERROR")
                     result["detail"] = f"GitHub returned HTTP {fallback_exc.code} without credentials"
                 return result
-            except (URLError, TimeoutError, OSError, json.JSONDecodeError) as fallback_exc:
+            except (URLError, TimeoutError, OSError, ValueError) as fallback_exc:
                 result["errors"].append("API_ERROR")
-                result["detail"] = str(fallback_exc)
+                result["detail"] = mask_token(str(fallback_exc), token)
                 return result
         else:
             if exc.code == 404:
@@ -212,16 +236,36 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
                 result["errors"].append("API_ERROR")
                 result["detail"] = mask_token(f"GitHub returned HTTP {exc.code}", token)
             return result
-    except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+    except (URLError, TimeoutError, OSError, ValueError) as exc:
         result["errors"].append("API_ERROR")
         result["detail"] = mask_token(str(exc), token)
         return result
 
-    result["stars"] = data.get("stargazers_count", 0)
-    description = (data.get("description") or "").strip()
-    pushed_at = data.get("pushed_at") or ""
+    if problem := metadata_error(data):
+        result["errors"].append("API_ERROR")
+        result["detail"] = f"GitHub returned invalid repository metadata: {problem}"
+        return result
+    if data["private"] or data["visibility"] != "public":
+        result["errors"].append("NOT_PUBLIC")
+        return result
 
-    if data.get("archived", False):
+    pushed_at = data["pushed_at"]
+    if pushed_at is not None:
+        try:
+            pushed = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
+            if pushed.tzinfo is None:
+                raise ValueError("pushed_at must include a timezone")
+            result["last_commit_days_ago"] = (now - pushed).days
+        except ValueError:
+            result["errors"].append("API_ERROR")
+            result["detail"] = "GitHub returned an invalid pushed_at timestamp"
+            return result
+        if result["last_commit_days_ago"] > 365:
+            result["errors"].append("INACTIVE")
+
+    result["stars"] = data["stargazers_count"]
+    description = (data["description"] or "").strip()
+    if data["archived"]:
         result["errors"].append("ARCHIVED")
     if not data.get("license"):
         result["errors"].append("NO_LICENSE")
@@ -230,17 +274,6 @@ def check_repo(repo: str, *, token: str | None = None, now: datetime = NOW) -> d
     if result["stars"] < STAR_THRESHOLD:
         result["errors"].append("LOW_STARS")
 
-    if isinstance(pushed_at, str) and pushed_at:
-        try:
-            pushed = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
-            if pushed.tzinfo is None:
-                raise ValueError("pushed_at must include a timezone")
-            result["last_commit_days_ago"] = (now - pushed).days
-            if result["last_commit_days_ago"] > 365:
-                result["errors"].append("INACTIVE")
-        except ValueError:
-            result["errors"].append("API_ERROR")
-            result["detail"] = "GitHub returned an invalid pushed_at timestamp"
     return result
 
 
@@ -259,8 +292,8 @@ def audit_low_stars(
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
         for result in executor.map(lambda repo: check_repo(repo, token=token, now=now), repos):
             entry = {"repo": result["repo"], "stars": result["stars"]}
-            if "NOT_FOUND" in result["errors"] or "ARCHIVED" in result["errors"]:
-                entry["reason"] = "NOT_FOUND" if "NOT_FOUND" in result["errors"] else "ARCHIVED"
+            if reasons := UNAVAILABLE.intersection(result["errors"]):
+                entry["reason"] = min(reasons)
                 unavailable.append(entry)
             elif "API_ERROR" in result["errors"]:
                 entry["detail"] = result["detail"]
@@ -281,7 +314,7 @@ def check_readme_descriptions(path: Path) -> list[tuple[int, str]]:
     bare: list[tuple[int, str]] = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         stripped = line.strip()
-        if not stripped.startswith("- [") or "](http" not in stripped:
+        if not ENTRY_LINK_RE.match(stripped):
             continue
         match = re.match(r"^- \[[^]]+\]\([^)]+\)(.*)$", stripped)
         if match and not match.group(1).startswith((" - ", " — ")):
@@ -308,7 +341,7 @@ def check_readme_ordering(path: Path) -> list[str]:
             names = []
             continue
         if section:
-            match = re.match(r"^- \[([^]]+)\]\(https?://", line)
+            match = ENTRY_LINK_RE.match(line.strip())
             if match:
                 names.append(match.group(1))
     finish_section()
@@ -328,7 +361,16 @@ def compare_advisories(
         if error in SOFT_ERRORS
         for repo in items
     }
-    return current, current - baseline, baseline - current if complete else set()
+
+    def key(item: tuple[str, str]) -> tuple[str, str]:
+        signal, name = item
+        return signal, name.casefold() if signal in REPO_ADVISORIES else name
+
+    known_keys = {key(item) for item in baseline}
+    current_keys = {key(item) for item in current}
+    new = {item for item in current if key(item) not in known_keys}
+    resolved = {item for item in baseline if key(item) not in current_keys} if complete else set()
+    return current, new, resolved
 
 
 def read_required_inputs(paths: tuple[Path, ...]) -> str | None:
@@ -346,9 +388,26 @@ def read_required_inputs(paths: tuple[Path, ...]) -> str | None:
     return None
 
 
+def unlisted_advisories(
+    baseline: set[tuple[str, str]], repositories: set[str]
+) -> set[tuple[str, str]]:
+    listed = {repo.casefold() for repo in repositories}
+    return {
+        (signal, repo) for signal, repo in baseline
+        if signal in REPO_ADVISORIES and repo.casefold() not in listed
+    }
+
+
+def report_unlisted(items: set[tuple[str, str]]) -> None:
+    if items:
+        print(f"UNLISTED ({len(items)}, verify removal or rename):")
+        for signal, repo in sorted(items):
+            print(f"  {signal}: {repo}")
+
+
 def run_baseline_audit() -> int:
     """Print which LOW_STARS baseline entries have crossed the star threshold."""
-    unreadable = read_required_inputs((BASELINE_PATH,))
+    unreadable = read_required_inputs((BASELINE_PATH, README_PATH))
     if unreadable:
         print(f"COULD NOT RUN: {unreadable}")
         return 2
@@ -357,11 +416,13 @@ def run_baseline_audit() -> int:
         for error in config_errors:
             print(error)
         return 1
-    low_stars = {repo for check, repo in baseline if check == "LOW_STARS"}
+    low_stars = {item for item in baseline if item[0] == "LOW_STARS"}
+    unlisted = unlisted_advisories(low_stars, extract_repos(README_PATH))
     print(f"=== LOW_STARS baseline audit: {len(low_stars)} repositories ===\n")
     resolved, still_below, unavailable, api_errors = audit_low_stars(
-        baseline, token=resolve_token()
+        low_stars - unlisted, token=resolve_token()
     )
+    report_unlisted(unlisted)
     if resolved:
         print(f"RESOLVED (>= {STAR_THRESHOLD} stars, clear from baseline):")
         for entry in resolved:
@@ -373,7 +434,7 @@ def run_baseline_audit() -> int:
             print(f"  {entry['repo']} ({entry['stars']} stars)")
         print()
     if unavailable:
-        print("UNAVAILABLE (gone, renamed, or archived; do not clear):")
+        print("UNAVAILABLE (missing, non-public or archived; verify before clearing):")
         for entry in unavailable:
             print(f"  {entry['repo']} ({entry['reason']})")
         print()
@@ -384,7 +445,7 @@ def run_baseline_audit() -> int:
         print()
     print(
         f"SUMMARY: {len(resolved)} resolved, {len(still_below)} still below, "
-        f"{len(unavailable)} unavailable, {len(api_errors)} api error(s)"
+        f"{len(unavailable)} unavailable, {len(api_errors)} api error(s), {len(unlisted)} unlisted"
     )
     if api_errors:
         print("COULD NOT RUN: API metadata is incomplete; re-check later.")
@@ -416,7 +477,7 @@ def main() -> int:
     exceptions, config_errors = load_exceptions(EXCEPTIONS_PATH)
     baseline, baseline_errors = load_advisory_baseline(BASELINE_PATH)
     config_errors.extend(baseline_errors)
-    unknown_repos = sorted(set(exceptions) - all_repos)
+    unknown_repos = sorted(set(exceptions) - {repo.casefold() for repo in all_repos})
     config_errors.extend(f"{repo}: exception refers to an unlisted repository" for repo in unknown_repos)
 
     scope = "changed PR" if args else "all"
@@ -429,7 +490,7 @@ def main() -> int:
     accepted_count = 0
     hard_failures: list[dict[str, Any]] = []
     for result in results:
-        waived = exceptions.get(result["repo"], set())
+        waived = exceptions.get(result["repo"].casefold(), set())
         accepted_count += len(set(result["errors"]) & waived)
         result["errors"] = [error for error in result["errors"] if error not in waived]
         if any(error in HARD_ERRORS for error in result["errors"]):
@@ -449,9 +510,15 @@ def main() -> int:
         active_flags.setdefault(flag, []).extend(items)
 
     comparison_complete = not args and not any("API_ERROR" in result["errors"] for result in results)
+    unlisted = unlisted_advisories(baseline, all_repos) if comparison_complete else set()
+    unavailable = {result["repo"].casefold() for result in hard_failures}
     current_advisories, new_advisories, resolved_advisories = compare_advisories(
         active_flags, baseline, complete=comparison_complete
     )
+    resolved_advisories = {
+        (signal, repo) for signal, repo in resolved_advisories - unlisted
+        if signal not in REPO_ADVISORIES or repo.casefold() not in unavailable
+    }
     report_flags = {
         error: items for error, items in active_flags.items() if error in HARD_ERRORS
     }
@@ -469,6 +536,7 @@ def main() -> int:
         print("ADVISORY COMPARISON PARTIAL: PR-scoped scan does not resolve baseline entries")
     elif not comparison_complete:
         print("ADVISORY COMPARISON INCOMPLETE: repository metadata incomplete; resolution skipped; new advisories may be partial")
+    report_unlisted(unlisted)
     if resolved_advisories:
         print(f"RESOLVED ADVISORIES: {len(resolved_advisories)} (update the baseline)")
         for error, repo in sorted(resolved_advisories):

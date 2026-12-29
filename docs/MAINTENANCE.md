@@ -162,7 +162,7 @@ reports when a pin falls behind its major tag.
 
 For `pull_request`, the validator compares the checked-out README to the exact
 event base SHA and checks GitHub repositories in added or changed list entries
-and newly introduced GitHub URLs. Missing base history or an invalid base SHA
+and newly introduced GitHub project URLs. Missing base history or an invalid base SHA
 fails with exit 2. The check still runs when no repositories changed; ordering
 and configuration remain list-wide. PR-scoped scans do not report baseline
 advisories as resolved. Push, scheduled, manual, and default local runs retain
@@ -329,9 +329,17 @@ any nonzero code fails the job regardless of which code it is.
 
 The core validator and the heart of the review system.
 
-**Input.** Parses every `https://github.com/...` URL from
-[README.md](../README.md) and normalizes it to `owner/repo` pairs. Only
-GitHub URLs are machine-checked in full; recognized non-GitHub code hosts
+**Input.** Full and PR scans share the [URL parser](../.github/scripts/pr_scope.py).
+It accepts HTTP and HTTPS with case-insensitive scheme and GitHub host,
+retains owner and repository spelling, and ignores query strings, fragments
+and paths below the repository. A GitHub entry without a usable owner and
+repository pair goes to manual review as `UNVALIDATED_LINK`.
+
+Additional GitHub project links in [README.md](../README.md) remain in scope.
+The list's own contributor graph outside GitHub entries is administrative
+navigation. Excluding it keeps this repository out of its own star report.
+The scan count measures distinct GitHub repositories, not Markdown rows.
+Recognized non-GitHub code hosts
 (GitLab, Codeberg, sr.ht, Bitbucket) and other external destinations surface
 as `UNVALIDATED_HOST` / `UNVALIDATED_LINK` advisory soft flags so a
 maintainer reviews them instead of letting them pass silently.
@@ -343,7 +351,8 @@ produces:
 | Signal         | Kind | Condition                                          |
 | -------------- | ---- | -------------------------------------------------- |
 | `NOT_FOUND`    | hard | Authenticated and anonymous API checks both return 404 |
-| `API_ERROR`    | hard | other HTTP errors, timeouts, malformed `pushed_at` |
+| `NOT_PUBLIC`   | hard | Private or internal repository, even when accessible to the token |
+| `API_ERROR`    | hard | HTTP or transport errors, invalid response structure, missing fields or invalid timestamps |
 | `ARCHIVED`     | hard | `archived: true`                                   |
 | `MISORDERED`   | hard | category entries not alphabetized                  |
 | `CONFIG_ERROR` | hard | exception/baseline files malformed or inconsistent |
@@ -353,12 +362,13 @@ produces:
 | `WEAK_DESC`    | soft | description shorter than 15 characters             |
 | `BARE_ENTRY`   | soft | list entry lacks a ` - `/` — ` description         |
 | `UNVALIDATED_HOST` | soft | entry links a recognized non-GitHub code host; maintainer verifies existence, license, and activity |
-| `UNVALIDATED_LINK` | soft | entry links a website or unrecognized host; maintainer reviews the destination |
+| `UNVALIDATED_LINK` | soft | website, unrecognized host or unsupported GitHub entry, including profile-only URLs |
 
 Hard signals exit with status 1 and block the merge; soft signals are
 advisories that never block. `compare_advisories` refuses to claim
-"resolved" advisories when any API call failed, so partial metadata never
-produces false resolutions.
+"resolved" advisories when any API call failed. A listed repository that is
+missing or archived remains a hard failure. Its old quality flags cannot be
+reported as improvements based on that failure.
 
 Before any API call, the script confirms that `README.md` and both state files
 exist and decode. An unreadable required input prints `COULD NOT RUN`, names the
@@ -369,7 +379,7 @@ is a real defect in a maintainer-owned file. The same preflight guards
 `--baseline-audit`.
 
 **Report sections.** The script prints hard errors, `NEW_<SOFT>` advisories
-(baseline additions), `KNOWN ADVISORIES`, `RESOLVED ADVISORIES (update the
+(review candidates), `KNOWN ADVISORIES`, `UNLISTED`, `RESOLVED ADVISORIES (update the
 baseline)`, `ACCEPTED EXCEPTIONS`, then a `SUMMARY` line and exit code.
 
 **Examples.**
@@ -380,10 +390,28 @@ python3 .github/scripts/validate-repos.py --pr-base <base-sha>  # changed PR ent
 python3 .github/scripts/validate-repos.py --baseline-audit      # LOW_STARS star audit
 ```
 
-`--baseline-audit` iterates every `LOW_STARS` entry in the baseline and
-groups them into `RESOLVED` (>= 5 stars, clear from baseline), `STILL
-BELOW`, `UNAVAILABLE` (gone/renamed/archived; do not clear), and `API
-ERRORS` (re-check later).
+**Unlisted and unavailable repositories.** A complete full scan reports
+`UNLISTED` for repository signals whose owner/repo pair no longer occurs
+in the scanned README. This includes star, activity, license and description
+signals. It excludes line-number and external-link advisories. PR scans do
+not infer removals or resolutions. Counts in this section are signal pairs.
+
+Repository lookups, exceptions and baseline comparisons ignore owner and
+repository case. Preserve display spelling and exact link labels. Duplicate
+repository identities under one baseline signal are configuration errors.
+Check visibility, flags, star count and nullable description, license and push
+time before interpreting quality signals. Retry malformed responses before
+changing the baseline.
+
+The quarterly `--baseline-audit` requires both the baseline and README. It
+reports `UNLISTED` low-star entries separately and skips their API lookups.
+Among remaining entries, `RESOLVED` means at least five stars, `STILL BELOW`
+means fewer than five, `UNAVAILABLE` means a listed project returned 404,
+was non-public or was archived, and `API ERRORS` means the audit needs a retry.
+
+Check the removal PR, spelling and possible renames before retiring a stale
+baseline record. Never infer adoption from disappearance. Neither command
+edits the baseline or exceptions.
 
 ### gh_api.py
 
@@ -406,6 +434,8 @@ Shared client used by `validate-repos.py` and `report-action-freshness.py`.
 Reads `main` branch protection and verifies that `awesome-lint`,
 `validate-repos`, and `secret-scan` are required status checks, strict
 up-to-date-before-merge is disabled, and protection applies to administrators.
+It also requires linear history and resolved review conversations. Missing
+or disabled protection flags are drift. The check reads settings only.
 It never changes a repository setting, creates a commit, or opens a pull
 request.
 
@@ -483,7 +513,7 @@ with that extension would be skipped silently.
 
 The maintenance scripts use only the Python standard library at runtime. They
 use type annotations, docstrings, defensive input/API error handling, and a
-regression suite in `tests/test_validate_repos.py`. CI currently enforces
+regression suite in `tests/test_validate_repos.py` and `tests/test_pr_scope.py`. CI currently enforces
 Python behavior through `npm test` and the live validator; it does **not** run
 a Python formatter, linter, or static type checker. Do not imply that a clean
 CI run provides those additional guarantees. The scripts are executable
@@ -509,10 +539,9 @@ changing the repository:
 uvx ruff check .github/scripts tests
 ```
 
-The 2026-09-15 audit found no script lint findings after executable bits and
-UTC date handling were corrected, and the subsequent test cleanup leaves Ruff
-clean across scripts and tests. Ruff, mypy, or pyright should not become
-required CI checks unless
+The 2026-09-15 audit was clean under the rules used then. Record the tool
+version and configuration when comparing later findings. Ruff, mypy, or
+pyright should not become required CI checks unless
 their configuration, version pin, and maintenance cost are explicitly
 reviewed first.
 
@@ -584,7 +613,8 @@ process for replacing them when needed.
    pull requests. Grant the minimum required organization/team permissions.
 2. In **Settings → Branches**, verify that `main` protection requires
    `awesome-lint`, `validate-repos`, and `secret-scan`, including for
-   administrators. Run `verify-repository-settings.py` with an authenticated
+   administrators, linear history and resolved conversations. Run
+   `verify-repository-settings.py` with an authenticated
    GitHub CLI session. Confirm whether direct pushes are permitted; the
    preferred path is a pull request.
 3. In **Settings → General**, confirm `delete_branch_on_merge` matches the
@@ -714,9 +744,9 @@ python3 .github/scripts/validate-repos.py --baseline-audit
 python3 .github/scripts/report-advisory-triage.py
 ```
 
-Update `.github/advisory-baseline.json` only when the audit provides evidence
-that an advisory is genuinely resolved; a temporary star increase alone is not
-enough to remove a list entry. Update `.github/repo-exceptions.json` only for
+Review baseline changes separately. Confirm any `UNLISTED` entry against
+the list history and distinguish it from a resolved signal. Never remove a
+list entry based on star count alone. Update `.github/repo-exceptions.json` only for
 an expired exception after a deliberate retain, revise, or remove decision.
 This keeps the list current while avoiding tokens, workflow complexity, and
 frequent maintenance merges.
@@ -923,12 +953,14 @@ evidence is invited but never required (star counts are advisory-only). The
 
 ## State facts
 
-As of 2026-10-27:
+Validation and merge procedures reviewed 2026-12-29. Other settings
+retain their previously recorded scope.
 
 - `validate.yml` runs 3 jobs (awesome-lint, validate-repos, secret-scan).
   `main` requires all three checks and applies branch protection to
-  administrators; no approving-review requirement is configured for the solo
-  maintainer. Every repository-managed workflow job uses the pinned
+  administrators. Linear history and resolved conversations are required.
+  Strict synchronization is disabled and the solo maintainer needs no
+  independent approval. Every repository-managed workflow job uses the pinned
   `ubuntu-26.04` runner label.
 - Merge settings: `allow_auto_merge` is `true` and `delete_branch_on_merge` is
   `true` (enabled 2026-10-05), so a merged same-repo head branch is removed
@@ -936,8 +968,8 @@ As of 2026-10-27:
 - GitHub Actions are enabled with SHA pinning required; the allow-list permits
   only `actions/checkout`, `actions/setup-node`, and
   `gitleaks/gitleaks-action`.
-- `dependency-freshness.yml` reports action SHA drift, advisory drift,
-  external README-link health, and exception triage every Monday;
+- `dependency-freshness.yml` reports action SHA drift, external README-link
+  health and exception triage every Monday. `validate.yml` checks live advisory drift.
   `dependabot.yml` opens weekly update PRs.
 - Validator baseline: 2 INACTIVE, 39 LOW_STARS, 19 NO_LICENSE, and 4
   UNVALIDATED_LINK entries;
@@ -955,6 +987,10 @@ As of 2026-10-27:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document visibility failures, malformed API responses and
+  case-insensitive repository comparisons.
+- 2026-12-29: align full and PR URL selection, separate unlisted signals
+  from resolutions, expand read-only protection checks and clarify workflow roles
 - 2026-12-29: document manual license review, component scope and conflicting
   metadata without changing license detection or CI
 - 2026-12-29: document community review, fork safety, contributor feedback
