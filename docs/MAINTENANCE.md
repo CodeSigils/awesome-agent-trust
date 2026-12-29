@@ -1190,6 +1190,10 @@ either registry.
 
 ### Architecture reassessment
 
+Use the [peer comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
+for examples of validation and review practices. Check current GitHub
+documentation and live settings before adopting another project's controls.
+
 Before expanding the toolchain, compare the proposed change with the
 [engineering baseline](research/2026-12-29-maintenance-architecture-and-sustainability.md) and its
 [proposed complexity budget](research/2026-12-29-maintenance-architecture-and-sustainability.md#proposed-complexity-budget).
@@ -1241,6 +1245,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the comparative review of 19 curated lists.
 - 2026-12-29: link the CI sample and distinguish completion gaps from actual waits.
 - 2026-12-29: link the advisory reconciliation and clarify evidence reuse.
 - 2026-12-29: index the engineering baseline and link reassessment triggers.

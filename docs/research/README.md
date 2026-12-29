@@ -12,6 +12,14 @@ The [30-day follow-up](2026-12-29-ci-and-maintenance-costs.md) compares 40 PRs w
 complete, comparable checks. It also examines npm dependency paths, lint
 coverage and the scope of a recent validator change.
 
+The [comparative assessment](2026-12-29-awesome-list-comparative-assessment.md)
+compares review volume, licensing practices, dependencies and CI times
+across 19 peers, including [all four related lists](2026-12-29-awesome-list-comparative-assessment.md#related-awesome-lists).
+The [governance review](2026-12-29-governance-and-maintainer-review.md)
+examines reporting routes, owner workload, enforcement and a license
+metadata edge case. Both are dated December 29, 2026. Revisit them with
+the baseline or sooner if roles, access or reporting routes change.
+
 ## Where decisions belong
 
 - Use [listing reviews](../reviews/README.md) for individual projects,
