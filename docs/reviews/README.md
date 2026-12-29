@@ -12,6 +12,27 @@ A review records evidence as of its date. Check the [current list](../../README.
 | [2026-12-29](2026-12-29-editorial-reassessment.md) | Binance Skills Hub, awesome-agent-skills and Soloknuckle | Binance wording corrected. Tracker eligibility and Soloknuckle wording remain open in the [follow-up log](#follow-up-log). |
 | [2026-12-29](2026-12-29-license-review.md) | All 15 unidentified licenses and a separate skills tracker check | Nine license requests pending across the [new](#new-license-questions) and [earlier](#december-2026-findings) threads. Five entries retained and [ops0 corrected](#follow-up-log). |
 
+### 2026-12-29 reconciliation
+
+The full scan of [3fe714a](https://github.com/CodeSigils/awesome-agent-trust/tree/3fe714a4202579e6c4ee4b21cee5b47c962e1793)
+covered 143 GitHub repositories with zero hard failures, 63 known flags
+and 25 flags outside the baseline. All 25 default-branch tips matched
+the revisions cited in the linked reviews. Reuse those component and
+license checks while the reviewed revisions and claims remain unchanged.
+
+| Signals | Disposition | Next action |
+| --- | --- | --- |
+| [Nine low-star projects](2026-12-29-advisory-review.md#new-signals) | All still below five stars. Retain all nine. | Recheck counts at baseline review. |
+| [One inactive collection](2026-12-29-advisory-review.md#new-signals) | The [A2A catalog](https://github.com/isekOS/awesome-a2a-agents/blob/2651bc92a674fd7376e424a30366891ec63efde9/README.md) includes CrewAI and LangGraph examples alongside A2A resources. Last push 2025-09-27. | Keep the historical scope. Require project-level evidence before claiming protocol support throughout. |
+| [15 unidentified licenses](2026-12-29-license-review.md) | Five scoped entries retained, [ops0 corrected](#follow-up-log), [five new](#new-license-questions) and [four earlier](2026-12-29-license-review.md#six-previously-reviewed-projects) requests unresolved. | Recheck the affected components and grants on reply or revision. |
+
+All nine license threads were open with zero comments. The separate
+Preventra, foundation profile and skills tracker threads were also open
+without replies. On [PR #98](https://github.com/CodeSigils/awesome-agent-trust/pull/98)
+the latest conversation comment remained the maintainer request.
+Keep the [January review dates](#december-2026-findings). No baseline
+or exception changes follow from this reconciliation.
+
 ## When to review
 
 Follow the [review calendar](../ROADMAP.md#review-cadence). Check automated

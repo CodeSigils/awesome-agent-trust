@@ -849,6 +849,11 @@ For the weekly check, use the [scheduled run history command](#check-scheduled-r
 
 ## Listing reviews
 
+Use the [December reconciliation](reviews/README.md#2026-12-29-reconciliation)
+as an example of matching flags to earlier reviews. Compare the upstream
+commit and listed claim before reusing prior evidence. A flag can remain
+outside the baseline after editorial review.
+
 Start with the [review index](reviews/README.md), previous decisions and
 [calendar](ROADMAP.md#review-cadence). For a list-wide assessment, record
 the reviewed commit with `git rev-parse HEAD`, disclose local changes and run
@@ -1232,6 +1237,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the advisory reconciliation and clarify evidence reuse.
 - 2026-12-29: index the engineering baseline and link reassessment triggers.
   Existing operating procedures remain in effect.
 - 2026-12-29: distinguish the six executable scripts from two helper modules
