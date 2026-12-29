@@ -164,14 +164,13 @@ Record the evidence and next step even if the question remains open.
 These dates are review points. Silence alone never triggers removal.
 
 For the January review, start with the [five new license questions](#new-license-questions)
-and the six open threads below. At the December 29 recheck all eleven
+and the five unanswered requests below. At the earlier December 29 recheck all eleven
 threads and the [skills tracker request](https://github.com/linny006/awesome-agent-skills/issues/11)
 were open without comments. All twelve project tips matched the reviewed
-revisions. Keep the four drafts open pending the following evidence.
+revisions. [Kin Lane later replied](#foundation-profile-correction). The remaining drafts need the following evidence.
 
 | Draft | Question for the next review |
 | --- | --- |
-| [#112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) | Does the independent profile qualify for the standards category, or is a primary source available? |
 | [#113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) | Which grant covers the AgentDNAI implementation? |
 | [#114](https://github.com/CodeSigils/awesome-agent-trust/pull/114) | Is there now working Preventra code or an implementable specification? |
 | [#120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) | Do selection and release records support the skills curation category? Check at monthly triage. Draft `0a34068` conflicts with the adjacent [Binance correction](https://github.com/CodeSigils/awesome-agent-trust/pull/121). Preserve that correction when refreshing the draft. |
@@ -184,7 +183,7 @@ scanning and project checks when the contributor revises the submission.
 | --- | --- | --- |
 | smouj/agentdnai | Awaiting response | [Asked 2026-12-29](https://github.com/smouj/agentdnai/issues/48). [Root restrictions](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/LICENSE#L1-L32) and [package declaration](https://github.com/smouj/agentdnai/blob/1056acdd1e58d8fb5d2bb5a3fd115a52a9e0f893/package.json#L6) conflict with software eligibility. [PR #113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) proposes removal. Verify any qualifying grant for the identity and audit components before deciding. |
 | Preventra/preventra | Awaiting response | [Asked 2026-12-29](https://github.com/Preventra/preventra/issues/1). [Project status](https://github.com/Preventra/preventra/blob/8d7db0771fdeebb54eb5d1d31c389f62cb2f24c7/README.md#L56-L62) describes work preceding code. [PR #114](https://github.com/CodeSigils/awesome-agent-trust/pull/114) proposes removal. Check for working infrastructure or an implementable public specification. |
-| api-evangelist/agentic-ai-foundation | Awaiting response | [Asked 2026-12-29](https://github.com/api-evangelist/agentic-ai-foundation/issues/1). [Correction below](#foundation-profile-correction). [PR #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) proposes accurate attribution. Assess whether the directory qualifies in the standards category or needs a primary replacement. |
+| api-evangelist/agentic-ai-foundation | Open | [Kin Lane replied](https://github.com/api-evangelist/agentic-ai-foundation/issues/1#issuecomment-8191072173) on 2026-12-29. [PR #112](https://github.com/CodeSigils/awesome-agent-trust/pull/112) replaces the independent directory with a [primary specification](#foundation-profile-correction). Verify the listing and advisory changes on main. |
 | cullis-security/cullis | Resolved | [PR #111](https://github.com/CodeSigils/awesome-agent-trust/pull/111) [narrowed the entry](https://github.com/CodeSigils/awesome-agent-trust/commit/124aa6eee6343698e2a0ebd7c1b654ac9b62272c) to the [Python client](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/cullis_sdk/README.md). The [SDK grant](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/cullis_sdk/LICENSE) and [upstream packaging decision](https://github.com/cullis-security/cullis/pull/1075) identify Apache-2.0 separately from the [gateway terms](https://github.com/cullis-security/cullis/blob/7adce695606f9309127c81337138fc20fe78b1af/LICENSE). Verified on `main`. |
 | SwarmProtocol-fun/swarm-hedera | Awaiting response | [Asked 2026-12-29](https://github.com/SwarmProtocol-fun/swarm-hedera/issues/1). The [custom license](https://github.com/SwarmProtocol-fun/swarm-hedera/blob/fca8c2a66571b64f129272aa392b4e546d91843c/LICENSE#L26-L70) addresses IP transfers and expressly permits non-exclusive commercial licensing. Verify which OSI-approved grant covers the implementation. Do not equate this clause with a general commercial ban. |
 | chokonaira/permitrail | Awaiting response | [Asked 2026-12-29](https://github.com/chokonaira/permitrail/issues/20). [Package metadata](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/package.json#L7) says Apache-2.0. The [root](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/LICENSE#L68-L78) and [core](https://github.com/chokonaira/permitrail/blob/b35d2c238bd7370c064330bfa1e7a3bc0dc332a0/packages/core/LICENSE#L68-L78) texts omit the patent grant qualification in [section 3](https://www.apache.org/licenses/LICENSE-2.0.html#patent). Compare any corrected copies with the standard text. |
@@ -214,7 +213,19 @@ the [MCP profile](https://apis.io/apis/agentic-ai-foundation/model-context-proto
 and [authentication page](https://apis.io/security/agentic-ai-foundation/agentic-ai-foundation-authentication/).
 That supports describing a third-party index. It does not establish that the
 foundation maintains the index or that every linked artifact is current.
-The scope question remains open under the [exclusion criteria](../../CRITERIA.md#exclusion-criteria).
+The following clarification settles the [scope question](../../CRITERIA.md#exclusion-criteria).
+
+On 2026-12-29, [Kin Lane](https://github.com/api-evangelist/agentic-ai-foundation/issues/1#issuecomment-8191072173), author of the
+[index revision](https://github.com/api-evangelist/agentic-ai-foundation/commit/d67fb381179ecd1a78e7448ffca0fbbbb8e06f19),
+confirmed that API Evangelist independently maintains the directory.
+[We thanked him](https://github.com/api-evangelist/agentic-ai-foundation/issues/1#issuecomment-8192222405).
+Use the [foundation website](https://aaif.io/) for its projects and the
+[API Evangelist directory](https://github.com/api-evangelist/agentic-ai-foundation)
+for third-party profiles. For implementers, the [MCP authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+describes how clients obtain and present access tokens for protected HTTP
+resources. We reviewed that destination and recorded its external-link flag
+in place of the directory's low-star and missing-license flags. No exception
+is required.
 
 ## Review template
 

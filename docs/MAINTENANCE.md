@@ -666,8 +666,8 @@ and bumps `reviewed`.
 Structure: `advisories` keyed by soft-check name (`INACTIVE`, `LOW_STARS`,
 `NO_LICENSE`, `UNKNOWN_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
 entries the `owner/repo` pair; for non-GitHub entry links, the display name
-and host). As of 2026-12-29 it holds 2 INACTIVE, 38 LOW_STARS, 19
-NO_LICENSE, and 4 UNVALIDATED_LINK entries.
+and host). As of 2026-12-29 it holds 2 INACTIVE, 37 LOW_STARS, 18
+NO_LICENSE, and 5 UNVALIDATED_LINK entries.
 
 ### repo-exceptions.json
 
@@ -1281,7 +1281,7 @@ retain their previously recorded scope.
 - `dependency-freshness.yml` reports action SHA drift, external README-link
   health and exception triage every Monday. `validate.yml` checks live advisory drift.
   `dependabot.yml` opens weekly update PRs.
-- Validator baseline: 2 INACTIVE, 38 LOW_STARS, 19 NO_LICENSE, and 4
+- Validator baseline: 2 INACTIVE, 37 LOW_STARS, 18 NO_LICENSE, and 5
   UNVALIDATED_LINK entries;
   the single registered exception waives two soft flags. Live repository state
   is refreshed by the scheduled validator run.
@@ -1310,6 +1310,7 @@ Last reviewed: 2026-12-29.
   Existing operating procedures remain in effect.
 - 2026-12-29: distinguish the six executable scripts from two helper modules
   and clarify the monthly settings check's access requirement.
+- 2026-12-29: reconcile the [foundation profile replacement](reviews/README.md#foundation-profile-correction) with the advisory baseline.
 - 2026-12-29: move validation to 06:17 UTC, preserve independent reports
   after failures and disable checkout credential persistence in both workflows.
 - 2026-12-29: document scheduled run checks and recovery, distinguish

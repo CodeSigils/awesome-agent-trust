@@ -11,7 +11,7 @@
       "Preventra/preventra", "Scaffoldic/forgesight",
       "SwarmProtocol-fun/swarm-hedera", "TrishulaSoftware/trishula-agent-telemetry",
       "agenticpoa/jean-claw-van-damme",
-      "agentnameservice/ans-sdk-java", "api-evangelist/agentic-ai-foundation",
+      "agentnameservice/ans-sdk-java",
       "attestplane/attestplane", "azeth-protocol/awesome-machine-economy",
       "berkay-aktas/kairon-protocol", "chokonaira/permitrail",
       "cullis-security/cullis", "enchanter-ai/mimir",
@@ -29,7 +29,7 @@
       "AgnesDevita/DecisionNotary", "DAMONBLUE2021/Agentoes",
       "Eyadkelleh/awesome-skills-security", "NY1024/ClawGuard",
       "Preventra/preventra", "TrishulaSoftware/trishula-agent-telemetry",
-      "aiskillstore/marketplace", "api-evangelist/agentic-ai-foundation",
+      "aiskillstore/marketplace",
       "azeth-protocol/awesome-machine-economy", "berkay-aktas/kairon-protocol",
       "binance/binance-skills-hub", "edwang2006/fides_protocol",
       "joyshmitz/ampersona", "linny006/awesome-agent-skills", "logpose-dev/logpose",
@@ -39,6 +39,7 @@
     "UNVALIDATED_LINK": [
       "A2A Agent Cards (a2a-protocol.org)",
       "ERC-8004 Registry (eips.ethereum.org)",
+      "Model Context Protocol Authorization (modelcontextprotocol.io)",
       "W3C Decentralized Identifiers (DIDs) (www.w3.org)",
       "W3C Verifiable Credentials (www.w3.org)"
     ]

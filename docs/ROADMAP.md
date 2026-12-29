@@ -76,7 +76,7 @@ includes general agent examples alongside protocol resources.
 The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
 identified priority questions about licensing, implementation and listing
 accuracy. The [eligibility register](reviews/README.md#eligibility-register)
-tracks each priority finding. Follow the [six upstream threads](reviews/README.md#december-2026-findings)
+tracks each priority finding. Follow the [five remaining upstream requests](reviews/README.md#december-2026-findings)
 for replies and review dates.
 The [license review](reviews/2026-12-29-license-review.md) assessed all 15
 `UNKNOWN_LICENSE` results. Follow the [five additional requests](reviews/README.md#new-license-questions)
@@ -97,6 +97,8 @@ removals. Keep new signals visible pending the remaining decisions. Track outcom
 Preserve past decisions. When a later change supersedes one, add a dated
 entry and link it to the earlier decision.
 
+- 2026-12-29: choose the [MCP authorization specification](reviews/README.md#foundation-profile-correction)
+  for the standards section after the directory author clarified its scope.
 - 2026-12-29: keep the two weekly workflows and move validation to 06:17 UTC
   for a [four-Monday trial](research/2026-12-29-ci-and-maintenance-costs.md#weekly-schedule-trial).
   Allow independent reports to finish after a failed report and disable
@@ -355,8 +357,8 @@ formally promoting an item into planned work.
    real submission needs them; website-only links stay under manual review.
    The weekly reporter checks only README links. The 2026-12-29 review
    found seven non-GitHub destinations there and additional external links in
-   [maintenance](MAINTENANCE.md) and [coverage](CODE-COVERAGE.md). The older
-   six-link count no longer describes the repository. Keep documentation
+   [maintenance](MAINTENANCE.md) and [coverage](CODE-COVERAGE.md). The README
+   count rose to eight with the MCP replacement. Keep documentation
    monitoring deferred. If revisited, evaluate [lychee](https://github.com/lycheeverse/lychee)
    as an advisory check on tracked documents and avoid duplicating GitHub API
    validation.

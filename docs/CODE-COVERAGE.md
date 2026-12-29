@@ -171,6 +171,7 @@ Current entries:
 | CC-018 | A malformed Action tag could crash the report or imply a stale pin. | GitHub [references](https://docs.github.com/en/rest/git/refs#get-a-reference) and [annotated tags](https://docs.github.com/en/rest/git/tags#get-a-tag) identify the target by object type and SHA. A local null target raised TypeError. | Validate both responses before comparing pins. Report unknown on invalid targets. | implemented 2026-12-29 | `test_malformed_tag_responses_do_not_suggest_an_update` and `test_main_reports_unknown_for_every_lookup_failure_it_catches` |
 | CC-019 | A populated license object with `NOASSERTION` produced no advisory in a local `check_repo` reproduction. | GitHub’s [repository response](https://docs.github.com/en/rest/repos/repos#get-a-repository) includes `license.spdx_id`. Five [priority findings](reviews/README.md#december-2026-findings) returned this value despite differing terms. | Report `UNKNOWN_LICENSE` separately from missing metadata and leave eligibility to manual review. | implemented 2026-12-29 | `test_license_detection_distinguishes_noassertion_from_absence` and `test_unknown_license_is_nonblocking_and_has_its_own_baseline` |
 | CC-020 | Populated license records with null or blank IDs passed silently. | The [GitHub REST schema](https://github.com/github/rest-api-description/blob/969698b2f8d0d511d3ed208a3868d0772d4f5df6/descriptions/api.github.com/api.github.com.json) requires `spdx_id` in `nullable-license-simple` and permits null. | Flag null, blank and trimmed `NOASSERTION` as unknown. Missing or non-string, non-null fields in populated objects fail metadata validation. | implemented 2026-12-29 | Eight failing subcases passed after the fix in `test_nullable_and_blank_spdx_ids_need_manual_review` and `test_malformed_spdx_field_fails_before_scoring`. |
+| CC-021 | The external-link fixture failed after the MCP specification replaced a GitHub directory. | [mdast-util-from-markdown](https://github.com/syntax-tree/mdast-util-from-markdown#syntax) parses CommonMark independently of the Python extractor. | Regenerate the expected destinations from parsed links and definitions. | updated 2026-12-29 | Version 2.0.3 identified eight distinct external destinations. Only the MCP URL was new. Recheck with the external-link module and full suite. |
 
 ## Review protocol
 
@@ -186,6 +187,7 @@ Current entries:
 
 ## Revision history
 
+- 2026-12-29: record CC-021 and refresh the expected links without changing test count or extractor behavior.
 - 2026-12-29: add CC-020 and refresh branch coverage after 144 tests.
 
 - 2026-12-29: link the engineering assessment without changing the coverage baseline.

@@ -83,6 +83,7 @@ class ExternalLinkReportTests(unittest.TestCase):
                 "https://awesome.re",
                 "https://datatracker.ietf.org/doc/draft-narajala-courtney-ansv2/",
                 "https://eips.ethereum.org/EIPS/eip-8004",
+                "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
                 "https://www.w3.org/TR/did-core/",
                 "https://www.w3.org/TR/vc-data-model-2.0/",
             ],
