@@ -56,6 +56,17 @@ class CheckRepoTests(unittest.TestCase):
                 self.assertEqual(result["errors"], ["API_ERROR"])
                 self.assertTrue(result["detail"])
 
+    def test_license_detection_distinguishes_noassertion_from_absence(self) -> None:
+        for license_info, expected in (
+            (None, ["NO_LICENSE"]),
+            ({}, ["NO_LICENSE"]),
+            ({"spdx_id": "NOASSERTION"}, ["UNKNOWN_LICENSE"]),
+            ({"spdx_id": "MIT"}, []),
+        ):
+            data = dict(self.public_metadata(), license=license_info, pushed_at=None)
+            with self.subTest(license=license_info), patch.object(validator, "fetch_json", return_value=data):
+                self.assertEqual(validator.check_repo("org/repo")["errors"], expected)
+
     def test_nullable_fields_do_not_invent_activity(self) -> None:
         data = dict(self.public_metadata(), pushed_at=None, description=None, license=None)
         with patch.object(validator, "fetch_json", return_value=data):
@@ -318,6 +329,20 @@ class ValidateReposMainTests(unittest.TestCase):
         )
         self.assertEqual(code, 0)
         self.assertIn("0 hard failure(s), 0 new and 0 known advisory flag(s)", out)
+
+    def test_unknown_license_is_nonblocking_and_has_its_own_baseline(self) -> None:
+        for baseline, expected in (
+            (set(), "1 new and 0 known"),
+            ({("UNKNOWN_LICENSE", "Owner/Repo")}, "0 new and 1 known"),
+        ):
+            with self.subTest(baseline=baseline):
+                code, out = self._run_main(
+                    check_result={"repo": "owner/repo", "errors": ["UNKNOWN_LICENSE"], "detail": ""},
+                    exceptions={"owner/repo": {"NO_LICENSE"}},
+                    baseline=baseline,
+                )
+                self.assertEqual(code, 0)
+                self.assertIn(f"0 hard failure(s), {expected} advisory flag(s)", out)
 
     def test_hard_failure_returns_1_and_prints_detail(self) -> None:
         code, out = self._run_main(

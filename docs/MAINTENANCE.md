@@ -360,7 +360,8 @@ missing public repository.
 | `ARCHIVED`     | hard | `archived: true`                                   |
 | `MISORDERED`   | hard | category entries not alphabetized                  |
 | `CONFIG_ERROR` | hard | exception/baseline files malformed or inconsistent |
-| `NO_LICENSE`   | soft | no detected license                                |
+| `NO_LICENSE`   | soft | empty GitHub license field                         |
+| `UNKNOWN_LICENSE` | soft | GitHub reports `license.spdx_id` as `NOASSERTION` |
 | `LOW_STARS`    | soft | stars < `STAR_THRESHOLD` (5)                       |
 | `INACTIVE`     | soft | last push > 365 days ago                           |
 | `WEAK_DESC`    | soft | description shorter than 15 characters             |
@@ -582,7 +583,7 @@ ADVISORIES: N (update the baseline)`; the maintainer clears those entries
 and bumps `reviewed`.
 
 Structure: `advisories` keyed by soft-check name (`INACTIVE`, `LOW_STARS`,
-`NO_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
+`NO_LICENSE`, `UNKNOWN_LICENSE`, `UNVALIDATED_LINK`), each a list of item strings (for GitHub
 entries the `owner/repo` pair; for non-GitHub entry links, the display name
 and host). As of 2026-10-17 it holds 2 INACTIVE, 39 LOW_STARS, 19
 NO_LICENSE, and 4 UNVALIDATED_LINK entries.
@@ -833,8 +834,8 @@ Use public evidence proportionate to the claim:
 
 Apply the [software licensing criteria](../CRITERIA.md#software-licensing)
 to every software submission. The validator flags missing GitHub license
-metadata as `NO_LICENSE`. A populated field can still describe unknown,
-restricted or unrelated terms. For example, `NOASSERTION` can appear on
+metadata as `NO_LICENSE` and `NOASSERTION` as `UNKNOWN_LICENSE`.
+Review each signal independently. The latter can appear on
 both a custom grant and a project with an eligible SDK. Compare the
 component paths and current license files before reaching a decision.
 See the [December examples](reviews/README.md#december-2026-findings).
@@ -1033,6 +1034,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: distinguish unknown license terms from empty metadata in advisory triage.
 - 2026-12-29: check existing upstream requests before following up.
 - 2026-12-29: document eligibility tracking and verify the Cullis SDK scope on main.
 - 2026-12-29: reconcile workflow triggers, validation scope, local checks and

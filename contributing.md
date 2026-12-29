@@ -117,7 +117,7 @@ GitHub repositories on pull requests. Scheduled, main-branch, and default local 
 check every listed GitHub repository. Ordering and configuration are always
 checked for the entire list:
 - Is public, exists and is not archived (hard failure — blocks merge)
-- Missing license detection prompts manual review of the license
+- Missing or unidentified licenses prompt manual review without blocking CI
 - Fewer than five stars triggers an advisory only
 - Has a meaningful description (soft flag)
 - List entry in README includes a description after the link (soft flag)

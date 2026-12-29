@@ -32,8 +32,9 @@ Revisit both after the work, including after a merge.
 ## Eligibility evidence
 
 GitHub license detection supplies metadata. The [validator](.github/scripts/validate-repos.py)
-raises `NO_LICENSE` when the license field is empty. A populated object can
-contain `NOASSERTION`, cover only a dependency or describe terms that
+raises `NO_LICENSE` for an empty license field and `UNKNOWN_LICENSE`
+for `spdx_id` equal to `NOASSERTION`. Both are advisory. Even a recognized
+label can cover only a dependency or describe terms that
 restrict the feature being listed. A missing label can also coexist with a
 valid grant. Passing CI cannot answer which rights apply to that feature.
 
