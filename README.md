@@ -295,6 +295,9 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 Use the [maintenance guide](docs/MAINTENANCE.md#workflows) for workflow details
 and the [review calendar](docs/ROADMAP.md#review-cadence) for maintainer tasks.
+For code growth, dependency costs and CodeQL timings, see the
+[engineering assessment](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md).
+
 The times below are scheduled start times in UTC.
 
 | Check                                                              | Schedule                                                             | What to review                                                                  |
