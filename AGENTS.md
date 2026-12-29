@@ -34,7 +34,9 @@ Revisit both after the work, including after a merge.
 
 GitHub license detection supplies metadata. The [validator](.github/scripts/validate-repos.py)
 raises `NO_LICENSE` for an empty license field and `UNKNOWN_LICENSE`
-for `spdx_id` equal to `NOASSERTION`. Both are advisory. Even a recognized
+for a null, blank or `NOASSERTION` identifier in a populated object.
+Both are advisory. A missing field or invalid type in a populated object
+is an API error. Even a recognized
 label can cover only a dependency or describe terms that
 restrict the feature being listed. A missing label can also coexist with a
 valid grant. Passing CI cannot answer which rights apply to that feature.

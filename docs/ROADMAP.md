@@ -316,8 +316,9 @@ No language migration, new automation or shorter merge procedure is approved.
 The [19-list comparison](research/2026-12-29-awesome-list-comparative-assessment.md)
 supports retaining PR-scoped validation and manual license review.
 The [governance review](research/2026-12-29-governance-and-maintainer-review.md)
-identifies outstanding questions about continuity, confidential reporting
-and handling a nullable license identifier.
+identifies outstanding questions about continuity and confidential reporting.
+The [nullable license identifier correction](CODE-COVERAGE.md#issue-register)
+preserves manual review for valid but unidentified licenses.
 
 ## Future considerations
 
@@ -382,6 +383,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: flag blank or null SPDX identifiers and reject malformed fields in populated objects.
 - 2026-12-29: add peer evidence and record open governance and metadata questions.
 - 2026-12-29: record the 30-day CI comparison and dependency and validator findings.
 - 2026-12-29: reconcile the scan with pending requests and narrow the A2A description.
