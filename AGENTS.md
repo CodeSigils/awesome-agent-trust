@@ -11,6 +11,7 @@ Revisit both after the work, including after a merge.
 | --- | --- | --- |
 | Run checks or diagnose CI | [Maintenance commands](docs/MAINTENANCE.md#maintenance-commands) and [exit codes](docs/MAINTENANCE.md#exit-code-contract) | [Workflow details](docs/MAINTENANCE.md#workflows), [script inventory](docs/MAINTENANCE.md#file-inventory) and [failure triage](docs/MAINTENANCE.md#failure-triage-and-ownership) |
 | Change tooling or tests | [Testing](#testing) and [coverage research rule](docs/CODE-COVERAGE.md#research-first-rule) | [Measurement commands](docs/CODE-COVERAGE.md#reproduce) and [issue register](docs/CODE-COVERAGE.md#issue-register) |
+| Propose a dependency, workflow, gate or language change | [Engineering research](docs/research/README.md) and [maintenance assessment](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md) | [Operating constraints](docs/MAINTENANCE.md#architecture-reassessment) and [research priorities](docs/research/2026-12-29-maintenance-architecture-and-sustainability.md#research-priorities) |
 | Review policy or plan work | [Current automation](docs/ROADMAP.md#current-automation-state) and [closed decisions](docs/ROADMAP.md#closed-items) | [Future considerations](docs/ROADMAP.md#future-considerations) and [review cadence](docs/ROADMAP.md#review-cadence) |
 | Review a listing | [Eligibility evidence](#eligibility-evidence), [past findings](docs/reviews/README.md#eligibility-register), [list](README.md), [criteria](CRITERIA.md), [contributor guide](contributing.md) and [PR review](docs/MAINTENANCE.md#community-pr-review) | [PR checklist](.github/pull_request_template.md#checklist), [proposal form](.github/ISSUE_TEMPLATE/project-proposal.yml) and [community standards](CODE_OF_CONDUCT.md) |
 | Review advisories or settings | [Advisory state](docs/MAINTENANCE.md#advisory-state-files) and [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review) | [Handover](docs/MAINTENANCE.md#new-maintainer-handover) and [protection checks](docs/MAINTENANCE.md#verify-repository-settingspy) |
@@ -122,6 +123,13 @@ From the repository root, run one module with
 `python3 -m unittest discover -s tests -p 'test_advisories.py'`.
 Replace the filename to focus on another module. Run `npm test` before
 committing to discover and run the full suite.
+
+## Architecture proposals
+
+Consult the [research index](docs/research/README.md) before recommending
+architectural expansion or migration. Verify current evidence, compare a
+smaller alternative and explain maintenance costs and rollback. Treat
+proposed thresholds and experiments as research until explicitly adopted.
 
 ## Keep the guides synchronized
 

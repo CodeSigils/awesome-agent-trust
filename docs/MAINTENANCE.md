@@ -134,6 +134,8 @@ Editorial and operational references:
 | [SECURITY.md](../SECURITY.md)               | Reporting policy for vulnerabilities                                     |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community standards; editorial rules for inclusion/removal disagreements |
 | [Review index](reviews/README.md) | Dated assessments, evidence requirements, corrections and decisions |
+| [Engineering research](research/README.md) | Dated measurements, alternatives and decisions under investigation |
+| [Sustainability assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md) | Maintenance costs, change impact, dependency risks and CI timings |
 | [ROADMAP.md](ROADMAP.md)                    | Planned work, review cadence, revision history                           |
 
 ## Workflows
@@ -1181,6 +1183,18 @@ At the [quarterly review](#quarterly-advisory-review), compare the
 date and each exception's `review_after`. A dated report does not renew
 either registry.
 
+### Architecture reassessment
+
+Before expanding the toolchain, compare the proposed change with the
+[engineering baseline](research/2026-12-29-maintenance-architecture-and-sustainability.md) and its
+[proposed complexity budget](research/2026-12-29-maintenance-architecture-and-sustainability.md#proposed-complexity-budget).
+Check recurring failures, affected callers, update workload and measured
+wait times. Reassess on 2027-06-29 or at an [earlier trigger](research/2026-12-29-maintenance-architecture-and-sustainability.md#reassessment).
+Record the comparison in the [research index](research/README.md).
+
+The proposals do not change the [merge procedure](#merge-and-follow-through),
+required checks, Python support policy or dependency schedules.
+
 ## State facts
 
 Validation and merge procedures reviewed 2026-12-29. Other settings
@@ -1218,6 +1232,8 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: index the engineering baseline and link reassessment triggers.
+  Existing operating procedures remain in effect.
 - 2026-12-29: distinguish the six executable scripts from two helper modules
   and clarify the monthly settings check's access requirement.
 - 2026-12-29: document scheduled run checks and recovery, distinguish

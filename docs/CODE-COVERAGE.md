@@ -45,6 +45,10 @@ A coverage drop is a prompt to inspect the changed branch, not an automatic
 failure. Do not add a hard threshold without an explicit review of its version
 pin and maintenance cost.
 
+The [engineering assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md#historical-progression)
+compares suite growth with implementation size and measured runtime.
+Use this register for coverage measurements and test decisions.
+
 ## Reproduce
 
 Run the suite with branch measurement, without adding a repository dependency:
@@ -180,6 +184,8 @@ Current entries:
   after its replacement is recorded.
 
 ## Revision history
+
+- 2026-12-29: link the engineering assessment without changing the coverage baseline.
 
 - 2026-12-29: add CC-019 and refresh branch coverage after 142 tests.
 

@@ -298,6 +298,16 @@ entry and link it to the earlier decision.
   adds targeted tests for previously unmeasured failure paths, and removes a
   time-dependent test.
 
+## Engineering research
+
+The [December assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md) establishes a baseline for
+[open investigations](research/2026-12-29-maintenance-architecture-and-sustainability.md#research-priorities).
+Measure CodeQL waiting time over multiple weeks, compare npm update effort
+with lint rule coverage, then assess validator boundaries. Python remains
+the implementation. Go feasibility depends on a recurring problem and
+[comparative evidence](research/2026-12-29-maintenance-architecture-and-sustainability.md#go-feasibility).
+No language migration, new automation or shorter merge procedure is approved.
+
 ## Future considerations
 
 These are deliberately deferred improvements, not current CI failures. Each
@@ -353,6 +363,7 @@ a current compromise or CI failure:
 | Monthly | Review new and overdue signals, unresolved findings, responses and corrections in the [review index](reviews/README.md). |
 | Monthly                      | Run `verify-repository-settings.py` from an authenticated maintainer session; investigate any reported branch-protection drift                                                                                                                                                                                               |
 | Quarterly | [Reconcile all advisory signals and exceptions](MAINTENANCE.md#listing-reviews). Check star gains, unlisted entries and waiver dates. Update state only with authorization. |
+| Every six months | Compare maintenance costs, CI waits and dependency churn with the [engineering baseline](research/README.md). Next review 2027-06-29 or earlier on a material change. |
 | Annually | Reassess inclusion, licensing and claim accuracy for every listing, including unflagged entries. |
 | Event-driven | Recheck affected listings after a substantive reply, relevant release, changed license text or packaging, ownership transfer, archival, destination change or credible complaint. |
 | On PRs with advisory signals | Advisory signals are non-blocking; invite supporting evidence from the contributor when useful (for example package-registry downloads) under the advisory-only star policy in contributing.md                                                                                                                                       |
@@ -360,6 +371,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record engineering research questions and a six-month reassessment.
 - 2026-12-29: link the script inventory and command access requirements.
 - 2026-12-29: link the weekly run checks and record the decision to keep
   editorial reminders out of scheduled workflows.
