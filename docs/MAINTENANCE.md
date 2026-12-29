@@ -760,6 +760,12 @@ the reviewed commit with `git rev-parse HEAD`, disclose local changes and run
 cannot establish that a previous finding has cleared. Run the quarterly
 commands below for star and exception reconciliation.
 
+Check the [eligibility register](reviews/README.md#eligibility-register) for
+earlier findings under the current and former names. Verify owner and history
+before carrying a finding forward. At monthly triage, check each open row
+against current files, linked discussions and the listing on `main`.
+Record the response or next question. A draft removal remains a proposal.
+
 Compare each signal with the baseline, the current README and the evidence
 for that project. Investigate unavailable results before reporting a
 resolution. In the annual review, also inspect unflagged listings for
@@ -827,7 +833,10 @@ Use public evidence proportionate to the claim:
 Apply the [software licensing criteria](../CRITERIA.md#software-licensing)
 to every software submission. The validator flags missing GitHub license
 metadata as `NO_LICENSE`. A populated field can still describe unknown,
-restricted or unrelated terms.
+restricted or unrelated terms. For example, `NOASSERTION` can appear on
+both a custom grant and a project with an eligible SDK. Compare the
+component paths and current license files before reaching a decision.
+See the [December examples](reviews/README.md#december-2026-findings).
 
 1. Identify the component and revision that provide the advertised feature.
    Read the applicable license text, including subdirectory licenses, file
@@ -1023,6 +1032,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: document eligibility tracking and verify the Cullis SDK scope on main.
 - 2026-12-29: reconcile workflow triggers, validation scope, local checks and
   reporting behavior with the scripts. Link the agent routing guide.
 - 2026-12-29: verify the DID and ERC-8004 corrections on main. The external
