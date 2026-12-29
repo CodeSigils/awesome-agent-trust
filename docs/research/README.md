@@ -8,6 +8,10 @@ with a measured problem and the smallest credible alternative.
 | --- | --- | --- |
 | [2026-12-29 · Maintenance architecture and sustainability](2026-12-29-maintenance-architecture-and-sustainability.md) | Baseline for discussion. Python remains in use. Go feasibility and CodeQL wait times are open questions. | 2027-06-29 or on an [earlier trigger](2026-12-29-maintenance-architecture-and-sustainability.md#reassessment) |
 
+The [30-day follow-up](2026-12-29-ci-and-maintenance-costs.md) compares 40 PRs with
+complete, comparable checks. It also examines npm dependency paths, lint
+coverage and the scope of a recent validator change.
+
 ## Where decisions belong
 
 - Use [listing reviews](../reviews/README.md) for individual projects,
