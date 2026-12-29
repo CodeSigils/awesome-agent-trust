@@ -314,9 +314,12 @@ questions. When a maintainer replies or a license changes,
 [verify the affected release](docs/MAINTENANCE.md#recheck-replies-and-license-changes)
 and record the outcome. The weekly reports do not send contributor reminders.
 
-Use Python 3.11 or newer. From the repository root, run the two validation
-scripts and three reports below. See the [command guide](docs/MAINTENANCE.md#maintenance-commands)
+The [script inventory](docs/MAINTENANCE.md#file-inventory) covers six
+executable scripts and two helper modules. Use Python 3.11 or newer from the
+repository root. See the [command guide](docs/MAINTENANCE.md#maintenance-commands)
 for authentication and the [test guide](docs/CODE-COVERAGE.md) for coverage.
+
+These commands reproduce the two Python checks and three reports used by the workflows.
 
 ```bash
 python3 .github/scripts/check-markdown-links.py
@@ -326,12 +329,23 @@ python3 .github/scripts/report-external-links.py
 python3 .github/scripts/report-advisory-triage.py
 ```
 
+Once a month, verify branch protection with an authenticated account that has
+repository administration read access. This check is read-only.
+
+```bash
+python3 .github/scripts/verify-repository-settings.py
+```
+
 For the [quarterly review](docs/MAINTENANCE.md#quarterly-advisory-review),
 also check which low-star entries have crossed the threshold or left the list.
 
 ```bash
 python3 .github/scripts/validate-repos.py --baseline-audit
 ```
+
+The commands import two helpers as needed. [`gh_api.py`](.github/scripts/gh_api.py)
+handles GitHub requests and [`pr_scope.py`](.github/scripts/pr_scope.py)
+selects changed repository links for PR validation.
 
 ## Contributing
 
