@@ -70,6 +70,9 @@ individual links or Action pins. Unreadable inputs fail the reporting job.
 
 ## Editorial follow-up
 
+The [December reconciliation](reviews/README.md#2026-12-29-reconciliation)
+accounts for all 25 signals outside the baseline. The A2A collection
+includes general agent examples alongside protocol resources.
 The [December advisory review](reviews/2026-12-29-advisory-review.md#proposed-actions)
 identified priority questions about licensing, implementation and listing
 accuracy. The [eligibility register](reviews/README.md#eligibility-register)
@@ -371,6 +374,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: reconcile the scan with pending requests and narrow the A2A description.
 - 2026-12-29: record engineering research questions and a six-month reassessment.
 - 2026-12-29: link the script inventory and command access requirements.
 - 2026-12-29: link the weekly run checks and record the decision to keep
