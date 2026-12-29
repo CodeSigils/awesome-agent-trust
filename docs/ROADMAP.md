@@ -305,9 +305,11 @@ entry and link it to the earlier decision.
 
 The [December assessment](research/2026-12-29-maintenance-architecture-and-sustainability.md) establishes a baseline for
 [open investigations](research/2026-12-29-maintenance-architecture-and-sustainability.md#research-priorities).
-Measure CodeQL waiting time over multiple weeks, compare npm update effort
-with lint rule coverage, then assess validator boundaries. Python remains
-the implementation. Go feasibility depends on a recurring problem and
+The [30-day follow-up](research/2026-12-29-ci-and-maintenance-costs.md) found a median
+32-second gap across 40 comparable PRs. Retain the current review procedure,
+routine update groups and lint checks. If delays recur, measure reviewer
+readiness. Revisit validator boundaries when classification logic needs
+another caller. Python remains in use. Go feasibility depends on a recurring problem and
 [comparative evidence](research/2026-12-29-maintenance-architecture-and-sustainability.md#go-feasibility).
 No language migration, new automation or shorter merge procedure is approved.
 
@@ -374,6 +376,7 @@ a current compromise or CI failure:
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: record the 30-day CI comparison and dependency and validator findings.
 - 2026-12-29: reconcile the scan with pending requests and narrow the A2A description.
 - 2026-12-29: record engineering research questions and a six-month reassessment.
 - 2026-12-29: link the script inventory and command access requirements.

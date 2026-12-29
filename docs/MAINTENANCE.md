@@ -1197,6 +1197,10 @@ Check recurring failures, affected callers, update workload and measured
 wait times. Reassess on 2027-06-29 or at an [earlier trigger](research/2026-12-29-maintenance-architecture-and-sustainability.md#reassessment).
 Record the comparison in the [research index](research/README.md).
 
+Use the [30-day study](research/2026-12-29-ci-and-maintenance-costs.md#reproduce-the-sample)
+to compare CI completion gaps. Report missing runs separately and cap
+potential waiting time at the merge timestamp.
+
 The proposals do not change the [merge procedure](#merge-and-follow-through),
 required checks, Python support policy or dependency schedules.
 
@@ -1237,6 +1241,7 @@ retain their previously recorded scope.
 Last reviewed: 2026-12-29.
 
 <!-- Revision history:
+- 2026-12-29: link the CI sample and distinguish completion gaps from actual waits.
 - 2026-12-29: link the advisory reconciliation and clarify evidence reuse.
 - 2026-12-29: index the engineering baseline and link reassessment triggers.
   Existing operating procedures remain in effect.
