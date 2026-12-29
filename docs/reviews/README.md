@@ -92,6 +92,7 @@ including the [standards entries](2026-12-29-advisory-review.md#four-external-st
 | 2026-12-29 | ops0 CLI | Open | [Client and service evidence](2026-12-29-license-review.md#other-newly-assessed-projects) supports a separate wording correction. Describe plan submission and reporting without implying local policy evaluation. |
 | 2026-12-29 | SecOpsAgentKit, Awesome AI Agents Security, Ratify Protocol | Resolved | Retain the [reviewed scopes](2026-12-29-license-review.md#other-newly-assessed-projects) on list revision 92328e3. Recheck on changes to the code, directory or specification terms. |
 | 2026-12-29 | Mimir and Cullis SDK | Resolved | [Confirmed existing scope](2026-12-29-license-review.md#six-previously-reviewed-projects) on list revision 92328e3. Keep gateway licensing and scoring limits explicit. |
+| 2026-12-29 | Xucion/TEE-backed-Private-Memory-Layer-for-Agents | Resolved | [PR #100](https://github.com/CodeSigils/awesome-agent-trust/pull/100) removed the listing. Retired its [unlisted LOW_STARS row](2026-12-29-advisory-review.md#unlisted-baseline-record) after rechecking the [successor design](https://github.com/Xucion/Memory_Vault/blob/cad1cbbe50e8e66c932c48dfadeb7522e3f03a15/docs/DESIGN.md). No star gain or replacement was inferred. |
 
 ## Eligibility register
 
