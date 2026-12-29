@@ -120,14 +120,21 @@ Editorial and operational references:
 
 ## Workflows
 
+Both workflows set `persist-credentials: false` on checkout. Subsequent Git
+commands use local history. Steps that call GitHub receive tokens explicitly.
+
 ### Check scheduled runs
 
 The repository has two cron triggers in the default branch's workflow files.
 Both use UTC. [Validation](../.github/workflows/validate.yml) runs on
-`0 6 * * 1` and [dependency freshness](../.github/workflows/dependency-freshness.yml)
+`17 6 * * 1` and [dependency freshness](../.github/workflows/dependency-freshness.yml)
 on `30 6 * * 1`. Both can also run manually. Dependabot version checks
 and CodeQL default setup have independent schedules. The weekly maintainer
 review covers all four, as summarized in [Maintaining](../README.md#maintaining).
+
+For the first four Mondays after the schedule change, record each scheduled
+run's creation time and any missing runs in the [weekly schedule trial](research/2026-12-29-ci-and-maintenance-costs.md#weekly-schedule-trial).
+Measure delay from each workflow's own scheduled time in UTC.
 
 At the weekly review, check each workflow separately in
 [Actions](https://github.com/CodeSigils/awesome-agent-trust/actions) or run
@@ -161,7 +168,7 @@ done
 
 ### validate.yml — the CI gate
 
-Triggers: `workflow_dispatch`, weekly Monday 06:00 UTC, push to `main`,
+Triggers: `workflow_dispatch`, weekly Monday 06:17 UTC, push to `main`,
 pull requests against `main`. `concurrency` cancels a superseded run for the
 same ref. The workflow-wide `permissions: contents: read` is least
 privilege. Branch protection requires all three jobs to pass and applies to
@@ -205,6 +212,10 @@ reports and appends them to the workflow summary page (`$GITHUB_STEP_SUMMARY`):
    `README.md` and appends their status to the workflow summary.
 3. `report-advisory-triage.py` — groups advisory signals and shows whether
    each exception review date is current or overdue.
+
+After checkout succeeds, a failed report leaves the job red while the
+remaining reports still run. Cancellation or a failed checkout stops reporting.
+Inspect each report separately before treating the weekly review as complete.
 
 Full repository validation and advisory-drift reporting are handled by
 `validate.yml` (including its weekly scheduled run), avoiding a duplicate full
@@ -1299,6 +1310,8 @@ Last reviewed: 2026-12-29.
   Existing operating procedures remain in effect.
 - 2026-12-29: distinguish the six executable scripts from two helper modules
   and clarify the monthly settings check's access requirement.
+- 2026-12-29: move validation to 06:17 UTC, preserve independent reports
+  after failures and disable checkout credential persistence in both workflows.
 - 2026-12-29: document scheduled run checks and recovery, distinguish
   maintainer follow-up from optional personal alerts and link the README schedule.
 - 2026-12-29: document upstream questions, response verification, changes to

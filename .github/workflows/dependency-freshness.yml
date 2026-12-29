@@ -18,11 +18,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          persist-credentials: false
       - name: Report pinned action freshness
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/report-action-freshness.py
       - name: Report external README link health
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 .github/scripts/report-external-links.py
       - name: Report advisory triage
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         run: python3 .github/scripts/report-advisory-triage.py

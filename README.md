@@ -302,7 +302,7 @@ The times below are scheduled start times in UTC.
 
 | Check                                                              | Schedule                                                             | What to review                                                                  |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [Validation](.github/workflows/validate.yml)                       | Monday 06:00, pushes to `main`, PRs targeting `main` and manual runs | List format, tests, links, repository status, advisory changes and secret scans |
+| [Validation](.github/workflows/validate.yml)                       | Monday 06:17, pushes to `main`, PRs targeting `main` and manual runs | List format, tests, links, repository status, advisory changes and secret scans |
 | [Dependency freshness](.github/workflows/dependency-freshness.yml) | Monday 06:30 and manual runs                                         | Pinned Actions, external links, advisory counts and exception review dates      |
 | [Dependabot version updates](.github/dependabot.yml)               | Monday 06:00 for Actions and 06:15 for npm                           | Dependency update PRs                                                           |
 | CodeQL                                                             | Weekly, pushes and PRs to `main`                                     | Code scanning alerts                                                            |
