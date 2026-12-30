@@ -29,6 +29,9 @@ differences in context before drawing a conclusion.
 
 ## Five new high-priority findings
 
+The [December 30 follow-up](2026-12-30-license-follow-up.md) records new evidence
+for Cordum, Grantex and SkillFortify. The findings below describe December 29.
+
 | Project | Evidence | What would resolve it |
 | --- | --- | --- |
 | anthony-chaudhary/dos-kernel | [Section 2](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0a4b6ed11889666ffc297c40921ff657c9a6/LICENSE#L23-L46) excludes named parties and uses. The [package](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0a4b6ed11889666ffc297c40921ff657c9a6/pyproject.toml#L21-L22) identifies MITNC-1.0, a custom license. | Seek an alternative grant for the [commit checker](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0a4b6ed11889666ffc297c40921ff657c9a6/src/dos/commit_audit.py). The name alone cannot establish MIT eligibility. |
