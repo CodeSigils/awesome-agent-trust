@@ -107,6 +107,7 @@ Frameworks for governing autonomous agent behavior — policy enforcement, zero-
 - [HOL Guard](https://github.com/hashgraph-online/hol-guard) - Open-source local policy and approval controls for supported AI coding-agent actions, with plugin and MCP configuration security checks.
 - [Lelu](https://github.com/Lelu-ai/lelu) - Open-source authorization engine for AI agents. Confidence-aware gating, human-in-the-loop, and policy enforcement.
 - [lunar.dev](https://github.com/TheLunarCompany/lunar) - Agent-native MCP Gateway for governance and security.
+- [ODAP Gateway](https://github.com/open-data-agent-platform/odap-gateway) - Binds a delegated data read to an approved metric revision and checks the grant again before executing the query.
 - [pattern8](https://github.com/Aquifer-sea/pattern8) - AI Agent Governance Framework. Constrain how AI agents behave in your project. `pip install pattern8`.
 - [Preventra](https://github.com/Preventra/preventra) - Governance, trust, and identity for the agentic economy. Public infrastructure.
 - [superagentX](https://github.com/superagentxai/superagentx) - Policy-driven autonomous AI agents. Unified Control Plane with centralized tools, identity, and governance.
