@@ -8,9 +8,10 @@ A review records evidence as of its date. Check the [current list](../../README.
 
 | Date | Scope | Status and next step |
 | --- | --- | --- |
+| [2026-12-30](2026-12-30-license-follow-up.md) | Three upstream discussions and ODAP Gateway PR #142 | Grantex, Cordum and ODAP need license evidence. Assess whether SkillFortify 0.3.3 warrants a version-specific listing. See the [register](#eligibility-register). |
 | [2026-12-29](2026-12-29-advisory-review.md) | 73 active signals across 57 repositories and four standards, plus one unlisted record | Open. Two standards descriptions corrected. See the [eligibility register](#eligibility-register). Review the [remaining proposals](2026-12-29-advisory-review.md#proposed-actions) before reconciling the baseline. |
 | [2026-12-29](2026-12-29-editorial-reassessment.md) | Binance Skills Hub, awesome-agent-skills and Soloknuckle | Binance wording corrected. Tracker eligibility and Soloknuckle wording remain open in the [follow-up log](#follow-up-log). |
-| [2026-12-29](2026-12-29-license-review.md) | All 15 unidentified licenses and a separate skills tracker check | Nine license requests pending across the [new](#new-license-questions) and [earlier](#december-2026-findings) threads. Five entries retained and [ops0 corrected](#follow-up-log). |
+| [2026-12-29](2026-12-29-license-review.md) | All 15 unidentified licenses and a separate skills tracker check | Nine license questions opened or carried forward across the [new](#new-license-questions) and [earlier](#december-2026-findings) threads. Five entries retained and [ops0 corrected](#follow-up-log). |
 
 ### 2026-12-29 reconciliation
 
@@ -135,21 +136,28 @@ after verifying the decision on `main`, **Declined** for a documented
 decision against the proposed action, or **Superseded** with a link to the
 replacement finding. Closing a PR alone does not close an eligibility question.
 
+### Pending submissions
+
+| Project | Status | Evidence and next action |
+| --- | --- | --- |
+| open-data-agent-platform/odap-gateway | Awaiting response | [PR #142 review, 2026-12-30](https://github.com/CodeSigils/awesome-agent-trust/pull/142#pullrequestreview-6558952627). Verify the [PostgreSQL gateway grant](2026-12-30-license-follow-up.md#odap-gateway) on reply or revision. CI passed. |
+
 ### New license questions
 
 The [2026-12-29 license review](2026-12-29-license-review.md#five-new-high-priority-findings)
 records pinned terms and component evidence. Each name links to the
-license commit used to verify the contact. Follow the linked requests
-for replies and use the [December review dates](#december-2026-findings).
+license commit used to verify the contact. The [December 30 follow-up](2026-12-30-license-follow-up.md)
+records evidence from three discussions. Check the linked threads on the
+[review dates](#december-2026-findings).
 A contact’s commit history does not establish authority to change the license.
 
 | Project | Status | Evidence and next action |
 | --- | --- | --- |
 | anthony-chaudhary/dos-kernel | Awaiting response | [Asked 2026-12-29](https://github.com/anthony-chaudhary/dos-kernel/discussions/290) · [Anthony Chaudhary (@anthony-chaudhary)](https://github.com/anthony-chaudhary/dos-kernel/commit/c50a0a4b6ed11889666ffc297c40921ff657c9a6). [Terms](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0a4b6ed11889666ffc297c40921ff657c9a6/LICENSE). Which grant covers the commit checker without the named exclusions? |
-| cordum-io/cordum | Awaiting response | [Asked 2026-12-29](https://github.com/cordum-io/cordum/discussions/628) · [Yaron (@yaront1111)](https://github.com/cordum-io/cordum/commit/14cb44110254a153ea6932ee2c8dd942fb9b5b40). [Terms](https://github.com/cordum-io/cordum/blob/962c8eb90304796bcfe70e1fceb57b8fa55933d7/LICENSE). Is there a qualifying control-plane version today? Verify its release date and terms. |
+| cordum-io/cordum | Open | [Asked 2026-12-29](https://github.com/cordum-io/cordum/discussions/628) · [Yaron (@yaront1111)](https://github.com/cordum-io/cordum/commit/14cb44110254a153ea6932ee2c8dd942fb9b5b40). [Accepted community answer](https://github.com/cordum-io/cordum/discussions/628#discussioncomment-20881328) and [acknowledgment, 2026-12-30](https://github.com/cordum-io/cordum/discussions/628#discussioncomment-20907005). Reassess the [control-plane listing](2026-12-30-license-follow-up.md#cordum) at the January review. Check any alternative grant supplied by the maintainers. |
 | getagentseal/agentseal | Awaiting response | [Asked 2026-12-29](https://github.com/getagentseal/agentseal/issues/42) · [Resham Joshi (@iamtoruk)](https://github.com/getagentseal/agentseal/commit/9c441c52c4793fff05a9aaca565485b699c64ccc). [Terms](https://github.com/getagentseal/agentseal/blob/7c2a22891465ac4c00bd45f4a50c742aa4651275/LICENSE). Which scanner version, if any, has a current open-source grant? |
-| mishrasanjeev/grantex | Awaiting response | [Asked 2026-12-29](https://github.com/mishrasanjeev/grantex/discussions/2452) · [Sanjeev Kumar (@mishrasanjeev)](https://github.com/mishrasanjeev/grantex/commit/29c707d5c88d01bdaf6e347e089941eb0b57c380). [Terms](https://github.com/mishrasanjeev/grantex/blob/4573afc0ae5f0d9ba0c56f5586a967e01bc61c0d/packages/go-sdk/LICENSE). Which SDK copies carry the standard Apache terms? Confirm scope independently of the personal-use apps. |
-| qualixar/skillfortify | Awaiting response | [Asked 2026-12-29](https://github.com/qualixar/skillfortify/discussions/18) · [Varun Pratap Bhardwaj (@varun369)](https://github.com/qualixar/skillfortify/commit/0fac8a953f19ea2c4294bfd1ccad06f3cb43b47a). [Terms](https://github.com/qualixar/skillfortify/blob/5d7ac6cd9c12490005f77e8a6d5abc53b793bef2/LICENSE). Is there a qualifying grant for the scanner itself beyond the benchmark license? |
+| mishrasanjeev/grantex | Awaiting response | [Asked 2026-12-29](https://github.com/mishrasanjeev/grantex/discussions/2452) · [Sanjeev Kumar (@mishrasanjeev)](https://github.com/mishrasanjeev/grantex/commit/29c707d5c88d01bdaf6e347e089941eb0b57c380). [Owner confirmed free clients](https://github.com/mishrasanjeev/grantex/discussions/2452#discussioncomment-20898967). [Follow-up, 2026-12-30](https://github.com/mishrasanjeev/grantex/discussions/2452#discussioncomment-20907001) asks which terms govern redistribution. Verify the [three SDK copies](2026-12-30-license-follow-up.md#grantex) before narrowing the entry. |
+| qualixar/skillfortify | Open | [Asked 2026-12-29](https://github.com/qualixar/skillfortify/discussions/18) · [Varun Pratap Bhardwaj (@varun369)](https://github.com/qualixar/skillfortify/commit/0fac8a953f19ea2c4294bfd1ccad06f3cb43b47a). [Community evidence](https://github.com/qualixar/skillfortify/discussions/18#discussioncomment-20881326) and [verification reply, 2026-12-30](https://github.com/qualixar/skillfortify/discussions/18#discussioncomment-20907006). Assess the usefulness of [MIT release 0.3.3](2026-12-30-license-follow-up.md#skillfortify) separately from the current Elastic-2.0 scanner. |
 
 ### December 2026 findings
 
@@ -174,7 +182,7 @@ revisions. [Kin Lane later replied](#foundation-profile-correction). The remaini
 | --- | --- |
 | [#113](https://github.com/CodeSigils/awesome-agent-trust/pull/113) | Which grant covers the AgentDNAI implementation? |
 | [#114](https://github.com/CodeSigils/awesome-agent-trust/pull/114) | Is there now working Preventra code or an implementable specification? |
-| [#120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) | Do selection and release records support the skills curation category? Check at monthly triage. Draft `0a34068` conflicts with the adjacent [Binance correction](https://github.com/CodeSigils/awesome-agent-trust/pull/121). Preserve that correction when refreshing the draft. |
+| [#120](https://github.com/CodeSigils/awesome-agent-trust/pull/120) | Do selection and release records support the skills curation category? Check at monthly triage. [Revision 20fbffc](https://github.com/CodeSigils/awesome-agent-trust/blob/20fbffc65804c3e9147c36451defec5b1c6f9d4f/README.md) preserves the adjacent [Binance correction](https://github.com/CodeSigils/awesome-agent-trust/pull/121). |
 
 [Soloknuckle #98](2026-12-29-editorial-reassessment.md#soloknuckle) is
 separate. Recheck the license attribution and the distinction between diff
