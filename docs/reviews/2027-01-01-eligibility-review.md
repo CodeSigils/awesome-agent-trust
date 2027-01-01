@@ -96,6 +96,11 @@ clarification. Recheck [upstream #11](https://github.com/linny006/awesome-agent-
 a concrete selection decision and the applicable terms. Allow the maintainer
 a reasonable opportunity to respond before deciding.
 
+Later on January 1, [CodeSigils asked the repository owner](https://github.com/linny006/awesome-agent-skills/issues/11#issuecomment-8275716057)
+for an example of how the tracker applies its selection criteria and a link
+to the applicable license. Both drafts link to the request. See the
+[follow-up log](README.md#follow-up-log) for the January 12 review.
+
 ## Reconciliation and follow-up
 
 We compared GitHub threads, tags, license files and package metadata.
