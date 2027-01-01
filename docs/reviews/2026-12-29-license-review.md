@@ -32,6 +32,8 @@ differences in context before drawing a conclusion.
 The [December 30 follow-up](2026-12-30-license-follow-up.md) records new evidence
 for Cordum, Grantex and SkillFortify. The [January 1 follow-up](2027-01-01-dos-kernel-release.md)
 checks the dos-kernel release separately from its default branch.
+The [January 1 eligibility review](2027-01-01-eligibility-review.md) checks
+AgentSeal, Swarm Hedera, PermitRail, Veldt KYA and the skills tracker.
 The findings below describe December 29.
 
 | Project | Evidence | What would resolve it |
