@@ -6,6 +6,9 @@ The advisory baseline was dated 2026-12-29. Three discussions added evidence
 to the [previous license review](2026-12-29-license-review.md#five-new-high-priority-findings).
 [PR #142](https://github.com/CodeSigils/awesome-agent-trust/pull/142) proposed one new entry.
 
+The [January 1 recheck](2027-01-01-release-recheck.md) covers the three
+projects' releases and the current status of the Cordum discussion.
+
 ## Findings
 
 All four cases concern the [software licensing criterion](../../CRITERIA.md#software-licensing).
