@@ -169,6 +169,7 @@ Credit-score-style reputation systems and trust scoring for agents.
 - [djd-agent-score](https://github.com/jacobsd32-cpu/djd-agent-score) - Reputation scoring for AI agent wallets on Base.
 - [mnemopay-sdk](https://github.com/mnemopay/mnemopay-sdk) - Trust & reputation layer for AI agents. Agent Credit Score (300-850) + Merkle-anchored ledger.
 - [repute](https://github.com/martintopalov/repute) - Open-source reputation scoring for AI agents using Ethereum Attestation Service and Base.
+- [StunList Agent Credit Bureau](https://github.com/stunlist1/agent-credit-bureau) - Trust scores (0-100) for x402 sellers and MCP tools, built from live endpoint probes, payment-terms checks and on-chain payment history, with an open dataset and an MCP interface.
 
 ---
 
