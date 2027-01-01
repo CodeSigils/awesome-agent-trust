@@ -220,6 +220,7 @@ Curated registries, security-audited marketplaces, and vetted skill catalogs for
 
 - [Agent Skill Exchange](https://github.com/agentskillexchange/skills) - Curated, trusted open catalog of AI agent skills for OpenClaw, Claude Code, Codex, GitHub Copilot, Gemini, Cursor, MCP.
 - [AI Skill Store](https://github.com/aiskillstore/marketplace) - Marketplace of security-reviewed skills for Claude, Codex, and Claude Code.
+- [Awesome Agent Skills (thirtysix)](https://github.com/thirtysix/awesome-agent-skills) - A catalog of agent skills that compares security scanner coverage and documents human reviews of selected findings.
 - [Awesome Claude (HeyClaude)](https://github.com/JSONbored/awesome-claude) - Curated registry and distribution surface for Claude and AI-workflow assets: agents, skills, MCP servers.
 - [awesome-agent-skills](https://github.com/linny006/awesome-agent-skills) - Curated, auto-updated awesome-list of vetted AI agent skills with quality ratings.
 - [Binance Skills Hub](https://github.com/binance/binance-skills-hub) - Skill catalog with contribution rules for code and dependencies. Its MIT-licensed Binance CLI skill instructs agents to request confirmation before production transactions.
