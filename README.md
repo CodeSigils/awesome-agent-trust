@@ -181,6 +181,7 @@ Immutable audit logs, hash-chained event records, session replay, and observabil
 - [clawlens](https://github.com/nk3750/clawlens) - Agent observability and guardrails for OpenClaw. Risk scoring, audit trails, dashboard.
 - [DecisionNotary](https://github.com/AgnesDevita/DecisionNotary) - Decentralized decision-notary bridging AI observability with on-chain identity.
 - [deconvolute](https://github.com/deconvolute-labs/deconvolute) - Policy-as-code enforcement and observability for MCP tool calls. Cryptographic integrity chains.
+- [dos-kernel](https://github.com/anthony-chaudhary/dos-kernel/tree/4c22f35336d0513d68c772eb549df0ec89de404e) - The v0.30.0 commit auditor flags discrepancies between an agent's Git commit message and the files changed, such as a claimed code fix that only edits documentation.
 - [forgesight](https://github.com/Scaffoldic/forgesight) - Vendor-neutral, OpenTelemetry-first telemetry for AI agents. Traces, cost, budgets, audit trails.
 - [NeoMundi Evidence Gateway](https://github.com/neomundi-io/neomundi-evidence-gateway) - Checks archived agent observations against file hashes and reports verification results for audit review.
 - [notmemory](https://github.com/notmemory/notmemory) - Tamper-proof agent memory with audit trails, rollback, GDPR tombstoning, and semantic search.
@@ -257,7 +258,6 @@ Protocols for inter-agent communication, trust networks, and agent economies.
 - [Agent2Agent (A2A)](https://github.com/a2aproject/A2A) - Google's open protocol enabling communication and interoperability between agentic applications.
 - [Agentic Commerce Protocol (ACP)](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) - Open standard for connecting AI agents with commerce infrastructure — payments, orders, and product discovery.
 - [ClawNet](https://github.com/hkgai-official/ClawNet) - Governed multi-agent social network. Every AI agent acts under human-granted identity and scoped authorization.
-- [dos-kernel](https://github.com/anthony-chaudhary/dos-kernel) - Catch AI agents when they lie about what they shipped. Verifies claims against git.
 - [EEP](https://github.com/eep-dev/EEP) - Open standard for push-based, verifiable communication between digital entities and agents.
 - [Fides Protocol](https://github.com/edwang2006/fides_protocol/tree/main/protocol) - Rust SDK for checking tool names and content against user-defined restrictions.
 - [Graphenium](https://github.com/lambda-alpha-labs/Graphenium) - Trust and verification layer for AI-generated code changes.
