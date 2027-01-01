@@ -30,7 +30,9 @@ differences in context before drawing a conclusion.
 ## Five new high-priority findings
 
 The [December 30 follow-up](2026-12-30-license-follow-up.md) records new evidence
-for Cordum, Grantex and SkillFortify. The findings below describe December 29.
+for Cordum, Grantex and SkillFortify. The [January 1 follow-up](2027-01-01-dos-kernel-release.md)
+checks the dos-kernel release separately from its default branch.
+The findings below describe December 29.
 
 | Project | Evidence | What would resolve it |
 | --- | --- | --- |
