@@ -24,10 +24,28 @@ kept [version 0.30.0](https://github.com/anthony-chaudhary/dos-kernel/blob/c50a0
 The version number alone therefore cannot identify the applicable terms.
 
 We [replied to @yowanda](https://github.com/anthony-chaudhary/dos-kernel/discussions/290#discussioncomment-20973795)
-and verified the published reply and mention. At the January review,
-assess whether the tagged checker remains useful and maintainable for a
-pinned entry. The [eligibility question](README.md#new-license-questions)
-remains open for the current listing.
+and verified the published reply and mention. The
+[eligibility question](README.md#new-license-questions) remained open
+until we assessed the tagged checker's usefulness and maintenance status.
+
+## Listing decision
+
+On 2027-01-01 [PR #145](https://github.com/CodeSigils/awesome-agent-trust/pull/145)
+pinned the [listing on main](https://github.com/CodeSigils/awesome-agent-trust/blob/d982a7d43c39e6691a0859fa56c7b645e56cbfe3/README.md#L184)
+to the latest published release, v0.30.0. Its
+[local Git reader](https://github.com/anthony-chaudhary/dos-kernel/blob/4c22f35336d0513d68c772eb549df0ec89de404e/src/dos/commit_audit.py#L808-L850)
+and [tests](https://github.com/anthony-chaudhary/dos-kernel/blob/4c22f35336d0513d68c772eb549df0ec89de404e/tests/test_commit_audit.py#L46-L69)
+support the documentation-only example. This check helps reviewers spot
+discrepancies in agent work. It cannot establish intent or prove a fix works.
+
+[Upstream CI](https://github.com/anthony-chaudhary/dos-kernel/actions/runs/29602076587)
+passed on Python 3.11 through 3.13. The tag predates a
+[fix for a false positive](https://github.com/anthony-chaudhary/dos-kernel/issues/239)
+when a Makefile adds a test command. The project
+[guarantees fixes only for its latest release](https://github.com/anthony-chaudhary/dos-kernel/blob/4c22f35336d0513d68c772eb549df0ec89de404e/SECURITY.md#L23-L27).
+Recheck support, source and license before changing the pin. The repository
+still triggers `UNKNOWN_LICENSE`. The [decision](README.md#follow-up-log)
+requires no exception.
 
 ## PR decisions
 
