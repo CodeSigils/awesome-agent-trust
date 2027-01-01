@@ -39,6 +39,9 @@ Check that thread and any published rubric or license text at monthly triage.
 If the evidence remains insufficient, give the maintainer an opportunity to
 clarify before considering a [separate removal](../../contributing.md#removing-or-replacing-an-entry).
 
+The [January 1 follow-up](2027-01-01-eligibility-review.md#skills-tracker)
+compares two published snapshots and records the separate removal draft.
+
 ### Soloknuckle
 
 **Await the [requested corrections](https://github.com/CodeSigils/awesome-agent-trust/pull/98#issuecomment-8185741724).**
