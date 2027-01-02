@@ -279,6 +279,7 @@ TEE-backed attestation, confidential computing, and hardware-enforced security.
 
 - [Confidential AI](https://github.com/confidential-dot-ai/home) - Confidential computing stack for AI workloads. Run inference, training, agents in hardware-encrypted environments.
 - [Confidential Computing Expert Skill](https://github.com/vkobel/confidential-computing-expert-skill) - AI agent skill for confidential computing. TEE platforms, attestation protocols, KRAB verifiability.
+- [Confidential Router](https://github.com/Super-Protocol/confidential-router) - OpenAI-compatible LLM router whose models run in TEEs and publish signed attestation evidence, with a client-side proxy that verifies the evidence before forwarding any request.
 - [QWED Verification](https://github.com/QWED-AI/qwed-verification) - Deterministic verification layer for AI systems. Verifies outputs using mathematics and symbolic reasoning.
 
 ---
